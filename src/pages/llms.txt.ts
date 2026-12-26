@@ -42,7 +42,7 @@ MoniMata reads alert emails from Access Bank, First Bank, GTBank, OPay, UBA and 
 - AI: suggestions learned from the user's own categories + optional BYOK for Gemini, OpenAI or Claude.
 - Website: Astro static site hosted on Cloudflare Pages.
 - CMS: Sanity (blog, guides, FAQ).
-- The mobile app and API are fully open-source under an open licence.
+- The mobile app and API are open-source under the GNU AGPL v3.
 
 ## Key URLs
 
@@ -56,7 +56,7 @@ MoniMata reads alert emails from Access Bank, First Bank, GTBank, OPay, UBA and 
 
 ## Competitive Positioning
 
-MoniMata differs from Cowrywise, PiggyVest, and Carbon because it is a **budgeting-first** app, not an investment or lending product. It differs from global tools like YNAB because it is naira-native, supports Pidgin, and captures transactions from Nigerian bank alerts. Unlike most fintech apps, MoniMata's mobile app and API are fully open-source.
+MoniMata differs from Cowrywise, PiggyVest, and Carbon because it is a **budgeting-first** app, not an investment or lending product. It differs from global tools like YNAB because it is naira-native, supports Pidgin, and captures transactions from Nigerian bank alerts. Unlike most fintech apps, MoniMata's mobile app and API are open-source.
 
 ## FAQ Summary
 
