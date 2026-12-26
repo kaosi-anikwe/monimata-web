@@ -104,11 +104,23 @@ monimata-web/
 │   │   └── 404.astro
 │   └── styles/
 │       └── global.css              # Tailwind directives + custom properties
+├── public/
+│   ├── .well-known/                # Lets links to articles open the mobile app
+│   └── _headers                    # Cloudflare Pages response headers
 ├── astro.config.mjs
 ├── tsconfig.json
 ├── package.json
 └── LICENSE
 ```
+
+### Links that open the app
+
+`/guides/<article>` and `/blog/<article>` open in the MoniMata app when it's
+installed. Android checks `public/.well-known/assetlinks.json`, which lists the
+certificates the app is signed with, and iOS checks
+`public/.well-known/apple-app-site-association`. An app signed with another
+certificate needs its SHA-256 fingerprint added to the first: Google Play signs
+with its own, shown in the Play Console under App integrity.
 
 ---
 

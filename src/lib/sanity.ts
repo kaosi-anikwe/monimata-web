@@ -111,21 +111,11 @@ export async function getPostSlugs() {
 
 // ─── FAQs ───
 
+// Some answers are only for people already using the app, in its Help. One
+// that doesn't say is shown.
 export async function getFAQs() {
   if (!sanityClient) return null;
   return sanityClient.fetch(
-    `*[_type == "faq"] | order(order asc){ question, answer }`
-  );
-}
-
-// ─── API helpers (for mobile app consumption) ───
-
-export async function getPostsForAPI(categorySlug?: string) {
-  if (!sanityClient) return [];
-  const filter = categorySlug
-    ? `_type == "post" && category->slug.current == "${categorySlug}"`
-    : `_type == "post"`;
-  return sanityClient.fetch(
-    `*[${filter}] | order(publishedAt desc) ${postDetailProjection}`
+    `*[_type == "faq" && showOnWebsite != false] | order(order asc){ question, answer }`
   );
 }

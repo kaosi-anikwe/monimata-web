@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "JCK59Q896D.ng.monimata"
+        ],
+        "components": [
+          {
+            "/": "/guides/?*"
+          },
+          {
+            "/": "/blog/?*"
+          }
+        ]
+      }
+    ]
+  }
+}
