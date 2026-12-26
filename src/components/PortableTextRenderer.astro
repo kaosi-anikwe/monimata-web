@@ -9,6 +9,15 @@ interface Props {
 
 const { body } = Astro.props;
 
+// Each block on its own, with the items of a list kept together.
+const sections: any[] = [];
+for (const block of body || []) {
+  const last = sections.at(-1);
+  if (!block.listItem) sections.push(block);
+  else if (Array.isArray(last)) last.push(block);
+  else sections.push([block]);
+}
+
 // Shiki highlighter for code blocks
 const shikiLangs = ["javascript", "typescript", "python", "bash", "json", "html", "css", "sql", "dart", "kotlin", "swift", "plaintext"];
 const highlighter = await createHighlighter({
@@ -80,7 +89,11 @@ function renderBlockChildren(block: any): string {
 }
 ---
 
-{(body || []).map((block: any) => {
+{sections.map((section) => {
+  // ── Lists, whole, so their numbers count up ──
+  if (Array.isArray(section)) return <PortableText value={section} />;
+
+  const block = section;
   // ── Heading blocks with TOC IDs ──
   if (block._type === "block" && block.style === "h2") {
     return <h2 id={block._key} set:html={renderBlockChildren(block)} />;
@@ -160,6 +173,6 @@ function renderBlockChildren(block: any): string {
     );
   }
 
-  // ── Default: PortableText for paragraphs, lists ──
+  // ── Default: PortableText for paragraphs ──
   return <PortableText value={[block]} />;
 })}

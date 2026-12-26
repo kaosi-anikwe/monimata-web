@@ -266,6 +266,13 @@ const backLabel = category?.name ?? "Home";
     margin-bottom: 0;
   }
 
+  .prose-article p + p,
+  .prose-article ul + p,
+  .prose-article ol + p,
+  .prose-article figure + p {
+    margin-top: 1em;
+  }
+
   .prose-article a {
     color: var(--color-primary);
     text-decoration: underline;
