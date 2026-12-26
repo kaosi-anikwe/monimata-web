@@ -2,146 +2,351 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+
+// Written from what the app, the API, the auth hub and the email worker store
+// and send. A change to any of those that adds to it belongs here too.
+const updated = "26 December 2026";
 ---
 
 <BaseLayout
-  title="Privacy Policy — MoniMata"
-  description="MoniMata privacy policy. Learn how we collect, use, and protect your personal information."
+  title="Privacy Policy | MoniMata"
+  description="What MoniMata stores about you, what it never keeps, who else handles it, and how to take it out or delete it."
   ogImage="/og/privacy-policy.png"
 >
   <Header />
   <main id="main-content" class="pt-30 pb-20">
-    <div class="max-w-200 mx-auto px-8">
-      <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-8">
+    <div class="policy max-w-200 mx-auto px-8 text-text-body leading-[1.7]">
+      <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-4">
         Privacy Policy
       </h1>
-      <p class="text-sm text-text-muted mb-8">Last updated: May 2026</p>
+      <p class="text-sm text-text-muted mb-10">Last updated: {updated}</p>
 
-      <div
-        class="prose prose-lg max-w-none text-text-body leading-[1.7] space-y-6"
-      >
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          1. Introduction
-        </h2>
-        <p>
-          MoniMata ("we," "our," or "us") is committed to protecting your
-          privacy. This Privacy Policy explains how we collect, use, disclose,
-          and safeguard your information when you use our mobile application and
-          website (collectively, the "Service").
-        </p>
+      <p>
+        MoniMata helps you plan your money, so it holds some of the most private
+        information there is. This page says what we store, what we never keep,
+        who else handles it, and how to take it out or delete it. The short
+        version:
+      </p>
+      <ul>
+        <li>We store what you need to budget, and nothing to sell.</li>
+        <li>
+          We don't connect to your bank, and we never ask for your bank password
+          or PIN, or your card details.
+        </li>
+        <li>
+          We read your bank alert emails, receipts and statements, and don't
+          keep them.
+        </li>
+        <li>
+          You can export your transactions and delete your account at any time,
+          with or without a subscription.
+        </li>
+      </ul>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          2. Information We Collect
-        </h2>
-        <h3 class="text-xl font-medium text-text-heading mt-6 mb-3">
-          Personal Information
-        </h3>
-        <p>When you create an account, we may collect:</p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Name and email address</li>
-          <li>Phone number</li>
-          <li>Date of birth</li>
-          <li>Educational institution (optional)</li>
-        </ul>
+      <h2>1. Who we are</h2>
+      <p>
+        MoniMata is a product of Desktop Technologies Limited, a private company
+        limited by shares, registered with the Corporate Affairs Commission in
+        Nigeria. "We" and "us" mean that company. It decides how your
+        information is used, which makes it the data controller under the
+        Nigeria Data Protection Act 2023. Write to us about anything here at
+        <a href="mailto:privacy@monimata.ng">privacy@monimata.ng</a>.
+      </p>
 
-        <h3 class="text-xl font-medium text-text-heading mt-6 mb-3">
-          Financial Information
-        </h3>
-        <p>To provide our budgeting services, we may collect:</p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Income information you manually provide</li>
-          <li>Spending categories and amounts you log</li>
-          <li>Savings goals you set</li>
-        </ul>
-        <p>
-          We do <strong>not</strong> collect bank account numbers, passwords, or credit/debit
-          card details. MoniMata is a budgeting and tracking tool, not a payment processor.
-        </p>
+      <h2>2. What we store</h2>
+      <h3>What you give us</h3>
+      <ul>
+        <li>
+          <strong>Your account:</strong> your email address, your name if you give
+          it, the username we make for you, and a scrambled form of your password
+          that we can't read. If you sign in with Google or Apple, we store the ID
+          they give us for you, and the name and email address they share.
+        </li>
+        <li>
+          <strong>Your answers when you sign up,</strong> such as your goals and who
+          is in your household. They build your first plan.
+        </li>
+        <li>
+          <strong>Your plans:</strong> their categories, targets and the money you
+          assign, and your accounts, with their balances and account numbers.
+        </li>
+        <li>
+          <strong>Your transactions:</strong> amounts, dates, descriptions, categories
+          and any notes you add.
+        </li>
+        <li>
+          <strong>Your settings,</strong> such as which nudges you want.
+        </li>
+        <li>
+          <strong>Your own AI key,</strong> if you add one (see section 5).
+        </li>
+      </ul>
 
-        <h3 class="text-xl font-medium text-text-heading mt-6 mb-3">
-          Usage Data
-        </h3>
-        <p>
-          We automatically collect certain information about your device and
-          usage, including:
-        </p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Device type and operating system</li>
-          <li>App usage patterns and feature interactions</li>
-          <li>Crash reports and performance data</li>
-        </ul>
+      <h3>What we read from your bank's messages</h3>
+      <p>
+        If you forward your bank's alert emails, or upload a receipt or
+        statement, we read the transactions in it: the amount, date, balance,
+        account number and description, which can name the other person or
+        business. Those are saved as your transactions. When an alert is for an
+        account you haven't added, we hold what we read for up to 30 days so you
+        can add the account.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          3. How We Use Your Information
-        </h2>
-        <p>We use the collected information to:</p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Provide and maintain the Service</li>
-          <li>Personalize your budgeting experience</li>
-          <li>Send smart nudges and spending alerts</li>
-          <li>Power gamification features (points, badges, leaderboards)</li>
-          <li>Improve our app and develop new features</li>
-          <li>Communicate important updates and announcements</li>
-        </ul>
+      <h3>What MoniMata works out</h3>
+      <ul>
+        <li>
+          Which category you use for which description, so it can predict the
+          next one. This is yours alone: it isn't used for anyone else.
+        </li>
+        <li>
+          Your nudges and which ones you opened, the days that count towards
+          your streak, and when you last signed in.
+        </li>
+      </ul>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          4. Data Sharing
-        </h2>
-        <p>
-          We do <strong>not</strong> sell your personal information. We may share
-          data only with:
-        </p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>
-            Service providers who assist in operating the app (hosting,
-            analytics)
-          </li>
-          <li>Legal authorities when required by law</li>
-        </ul>
+      <h3>From your phone and the stores</h3>
+      <ul>
+        <li>
+          If you allow notifications, the address Apple or Google gives your
+          phone for them, whether it's an iPhone or Android, and its time zone.
+        </li>
+        <li>
+          Whether you have a trial or subscription, which one, from which store,
+          and when it ends. The store takes the payment: we never see your card.
+        </li>
+        <li>
+          Requests to our servers are logged for a short time to find faults and
+          stop abuse. A log can include your IP address, but not your
+          transactions.
+        </li>
+      </ul>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          5. Data Security
-        </h2>
-        <p>
-          We implement industry-standard security measures including encryption
-          in transit and at rest, secure authentication, and regular security
-          audits. However, no method of electronic storage is 100% secure.
-        </p>
+      <h2>3. What we don't keep</h2>
+      <ul>
+        <li>
+          The bank alert emails you forward, and the receipts and statements you
+          upload. We read them, and they're gone.
+        </li>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          6. Your Rights
-        </h2>
-        <p>You have the right to:</p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Access and download your data</li>
-          <li>Correct inaccurate information</li>
-          <li>Delete your account and associated data</li>
-          <li>Opt out of non-essential communications</li>
-        </ul>
+        <li>
+          Your bank login, PIN, one-time codes or card details. If anyone asks
+          you for these in MoniMata's name, it isn't us.
+        </li>
+        <li>Your location, contacts or phone number.</li>
+      </ul>
+      <p>
+        If you report an alert we read wrongly, we get the bank, what was wrong
+        and your version of the app. It doesn't say who sent it or what the
+        alert said.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          7. Children's Privacy
-        </h2>
-        <p>
-          MoniMata is designed for users aged 16 and above. We do not knowingly
-          collect information from children under 16.
-        </p>
+      <h2>4. What we use it for</h2>
+      <ul>
+        <li>
+          <strong>To run MoniMata for you,</strong> as you agreed when you signed
+          up: your plan, your transactions, your nudges, your subscription, and emails
+          such as sign-in codes.
+        </li>
+        <li>
+          <strong>To keep it safe and working,</strong> which is in your interest
+          and ours: finding faults and stopping abuse.
+        </li>
+        <li>
+          <strong>With your permission,</strong> which you can take back in the app:
+          notifications, and predictions from your own AI account.
+        </li>
+        <li><strong>To follow the law,</strong> when it requires something.</li>
+      </ul>
+      <p>
+        We don't sell your information, show you ads, or give your information
+        to advertisers. Our own admin tools don't show anyone your transactions.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          8. Changes to This Policy
-        </h2>
-        <p>
-          We may update this Privacy Policy from time to time. We will notify
-          you of any material changes through the app or via email.
-        </p>
+      <h2>5. Who else handles it</h2>
+      <p>
+        These companies do part of the work, and get only what their part needs.
+      </p>
+      <dl>
+        <dt>OVHcloud</dt>
+        <dd>Runs the servers MoniMata is on, in the United Kingdom.</dd>
+        <dt>Cloudflare</dt>
+        <dd>
+          Receives the bank alerts you forward and passes them to us, and serves
+          this website.
+        </dd>
+        <dt>Hostinger</dt>
+        <dd>Delivers the emails we send you.</dd>
+        <dt>Apple and Google</dt>
+        <dd>
+          Handle signing in, if you choose it, store payments, and
+          notifications.
+        </dd>
+        <dt>Expo</dt>
+        <dd>
+          Passes your notifications to Apple or Google. A notification can
+          include an amount and a description. Hide amounts in the app, and they
+          leave the amount out.
+        </dd>
+        <dt>RevenueCat</dt>
+        <dd>
+          Tells us about your subscription. It knows you by an ID, not by your
+          name or email.
+        </dd>
+        <dt>Sentry</dt>
+        <dd>
+          Tells us when something breaks on our servers. We leave out who you
+          are and what you sent.
+        </dd>
+        <dt>Your AI provider, if you add a key</dt>
+        <dd>
+          Google, OpenAI or Anthropic, whichever you pick. To predict a
+          category, we send it the transaction's description, with its numbers
+          removed, and the names of your categories. We never send amounts,
+          balances, dates, account numbers or your notes. A description can
+          still name a person. It's your own account with them, so their terms
+          apply too. Without a key, nothing is sent.
+        </dd>
+      </dl>
+      <p>
+        If you share a plan, the people you share it with can see everything in
+        it. We may also have to give information to an authority when the law
+        requires it.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          9. Contact Us
-        </h2>
-        <p>If you have questions about this Privacy Policy, contact us at:</p>
-        <p><strong>Email:</strong> privacy@monimata.ng</p>
-      </div>
+      <h2>6. Where it's kept, and how it's protected</h2>
+      <p>
+        Your information is kept in the United Kingdom, which has its own data
+        protection law, and some of the companies above work in other countries.
+        It's encrypted on its way between your phone and us. Account numbers and
+        AI keys are encrypted again where they're stored. On your phone,
+        MoniMata's data is encrypted, and you can lock the app with your
+        fingerprint, face or phone PIN. No system is perfectly safe. If
+        something happens to your information that puts you at risk, we'll tell
+        you and the Nigeria Data Protection Commission.
+      </p>
+
+      <h2>7. How long we keep it</h2>
+      <p>
+        For as long as you have an account. When you
+        <a href="/delete-account">delete it</a>, everything in it is erased at
+        once, and from our backups within 30 days. Three things stay:
+      </p>
+      <ul>
+        <li>
+          a one-way fingerprint of your username, so nobody else is ever given
+          it. We can't read the username back from it
+        </li>
+        <li>any plan you shared, which stays with the other people in it</li>
+        <li>
+          your reason for leaving, if you gave one, as a number in a monthly
+          count that names nobody
+        </li>
+      </ul>
+
+      <h2>8. Your rights</h2>
+      <p>The law gives you the right to:</p>
+      <ul>
+        <li>
+          <strong>see your information and take it with you.</strong> Plan settings
+          exports your transactions as a spreadsheet, and we'll send you the rest
+          if you ask
+        </li>
+        <li><strong>correct it,</strong> which you can do in the app</li>
+        <li>
+          <strong>delete it,</strong> in the app or <a href="/delete-account"
+            >on this website</a
+          >
+        </li>
+        <li>
+          <strong>object to how we use it, ask us to limit that,</strong> or take
+          back a permission you gave
+        </li>
+        <li>
+          <strong>complain</strong> to the <a href="https://ndpc.gov.ng"
+            >Nigeria Data Protection Commission</a
+          >. We'd like the chance to put it right first
+        </li>
+      </ul>
+      <p>
+        For anything the app can't do, write to
+        <a href="mailto:privacy@monimata.ng">privacy@monimata.ng</a> from the email
+        address on your account. We'll answer within 30 days.
+      </p>
+
+      <h2>9. This website</h2>
+      <p>
+        It has no ads or tracking cookies. Its fonts come from Google and the
+        pictures in its guides from Sanity, so those companies see your IP
+        address when your browser loads them. The waitlist is a form on Notion,
+        which keeps what you type there for us. The page for
+        <a href="/delete-account">deleting your account</a> sends your email and code
+        to us, and nowhere else.
+      </p>
+
+      <h2>10. Children</h2>
+      <p>
+        MoniMata is for people aged 16 and over. If you think a younger child
+        has an account, tell us and we'll delete it.
+      </p>
+
+      <h2>11. Changes to this policy</h2>
+      <p>
+        When what we store or who handles it changes, this page changes too. If
+        it matters to you, we'll tell you in the app or by email before it takes
+        effect.
+      </p>
+
+      <h2>12. Contact us</h2>
+      <p>
+        Desktop Technologies Limited, Nigeria<br />
+        Privacy:
+        <a href="mailto:privacy@monimata.ng">privacy@monimata.ng</a><br />
+        Everything else:
+        <a href="mailto:support@monimata.ng">support@monimata.ng</a>
+      </p>
     </div>
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .policy h2 {
+    margin: 3rem 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-text-heading);
+  }
+  .policy h3 {
+    margin: 1.75rem 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+  .policy p + p,
+  .policy ul + p,
+  .policy dl + p {
+    margin-top: 1rem;
+  }
+  .policy ul {
+    margin-top: 0.75rem;
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+  .policy li + li {
+    margin-top: 0.5rem;
+  }
+  .policy dl {
+    margin-top: 1rem;
+  }
+  .policy dt {
+    margin-top: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+  .policy a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

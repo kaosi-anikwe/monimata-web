@@ -2,45 +2,62 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+
+const field =
+  "w-full rounded-xl border border-black/15 bg-bg-white px-4 py-3 text-base text-text-body placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition";
+const label = "block text-sm font-medium text-text-heading mb-2";
+const link =
+  "text-primary underline underline-offset-2 hover:opacity-70 transition";
+const primary =
+  "w-full rounded-xl bg-primary-darker hover:opacity-90 disabled:opacity-50 text-white font-semibold text-sm py-3.5 transition cursor-pointer disabled:cursor-default";
+const danger =
+  "w-full rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold text-sm py-3.5 transition cursor-pointer disabled:cursor-default";
+
+// The same reasons as the app's page, in the auth hub's words.
+const reasons = [
+  ["", "Rather not say"],
+  ["not_using", "I don't use it"],
+  ["hard_to_use", "It's hard to use"],
+  ["not_working", "Something didn't work"],
+  ["too_expensive", "It costs too much"],
+  ["privacy", "I'm worried about my data"],
+  ["another_app", "I'm moving to another app"],
+  ["other", "Something else"],
+];
 ---
 
 <BaseLayout
-  title="Delete Account — MoniMata"
-  description="Request the deletion of your MoniMata account and all associated data."
+  title="Delete your account | MoniMata"
+  description="Delete your MoniMata account and everything in it, with a code sent to your email. You don't need the app."
 >
   <Header />
   <main id="main-content" class="pt-30 pb-20">
     <div class="max-w-200 mx-auto px-8">
       <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-4">
-        Delete Your Account
+        Delete your account
       </h1>
       <p class="text-text-body leading-[1.7] mb-10 max-w-2xl">
-        We're sorry to see you go. Submitting this form will queue a permanent
-        deletion of your MoniMata account and all associated data — including
-        your profile, transaction history, budgets, and any linked bank
-        connections. This action <strong>cannot be undone</strong>.
+        This deletes your MoniMata account and everything in it, at once. It
+        can't be undone. If you have the app, you can do the same there: open
+        Profile, then Delete account, where you can also export your
+        transactions first.
       </p>
 
       <div
-        class="bg-card-pink border border-[#f5c6c6] rounded-2xl px-6 py-5 mb-10 max-w-2xl"
+        class="max-w-lg rounded-2xl border border-black/10 bg-bg-white p-6 mb-14"
       >
-        <p class="text-sm text-text-body leading-[1.6]">
-          <strong class="text-text-heading">What gets deleted:</strong> your account
-          credentials, personal profile, transaction data, budgets, goals, and all
-          other data tied to your account. Deletion is processed within
-          <strong>30 days</strong> of your request.
-        </p>
-      </div>
+        <noscript>
+          <p class="text-sm text-text-body leading-[1.6] mb-4">
+            This form needs JavaScript. Without it, email
+            <a href="mailto:support@monimata.ng" class={link}
+              >support@monimata.ng</a
+            > from the address on your account.
+          </p>
+        </noscript>
 
-      <div class="max-w-lg">
-        <form id="delete-account-form" class="space-y-6" novalidate>
+        <form id="email-step" class="space-y-5">
           <div>
-            <label
-              for="email"
-              class="block text-sm font-medium text-text-heading mb-2"
-            >
-              Email address on your account
-            </label>
+            <label for="email" class={label}>Your account's email</label>
             <input
               type="email"
               id="email"
@@ -48,97 +65,158 @@ import Footer from "../components/Footer.astro";
               required
               autocomplete="email"
               placeholder="you@example.com"
-              class="w-full rounded-xl border border-black/15 bg-bg-white px-4 py-3 text-sm text-text-body placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition"
+              class={field}
             />
-            <p id="email-error" class="hidden mt-1.5 text-xs text-red-600"></p>
           </div>
+          <button type="submit" class={primary}>Email me a code</button>
+        </form>
 
+        <form id="code-step" class="space-y-5" hidden>
+          <p class="text-sm text-text-body leading-[1.6]">
+            If <strong id="sent-to" class="wrap-anywhere"></strong> has a MoniMata
+            account, a 6-digit code is on its way. It works for 10 minutes.
+          </p>
           <div>
-            <label
-              for="reason"
-              class="block text-sm font-medium text-text-heading mb-2"
-            >
-              Reason for leaving <span class="text-text-muted font-normal"
-                >(optional)</span
-              >
-            </label>
-            <select
-              id="reason"
-              name="reason"
-              class="w-full rounded-xl border border-black/15 bg-bg-white px-4 py-3 text-sm text-text-body focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition appearance-none"
-            >
-              <option value="" disabled selected>Select a reason…</option>
-              <option value="no_longer_needed">I no longer need the app</option>
-              <option value="privacy_concerns">Privacy concerns</option>
-              <option value="switching_app">Switching to another app</option>
-              <option value="too_many_issues">Too many technical issues</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              for="confirm"
-              class="block text-sm font-medium text-text-heading mb-2"
-            >
-              Type <span
-                class="font-mono bg-black/5 px-1.5 py-0.5 rounded text-xs"
-                >DELETE</span
-              > to confirm
-            </label>
+            <label for="code" class={label}>Code</label>
             <input
               type="text"
-              id="confirm"
-              name="confirm"
+              id="code"
+              name="code"
               required
-              autocomplete="off"
-              placeholder="DELETE"
-              class="w-full rounded-xl border border-black/15 bg-bg-white px-4 py-3 text-sm text-text-body placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              title="The 6 digits from the email"
+              class={field}
             />
-            <p id="confirm-error" class="hidden mt-1.5 text-xs text-red-600">
+          </div>
+          <div>
+            <label for="reason" class={label}>
+              Why are you leaving?
+              <span class="text-text-muted font-normal">(optional)</span>
+            </label>
+            <select id="reason" name="reason" class={field}>
+              {
+                reasons.map(([value, text]) => (
+                  <option value={value}>{text}</option>
+                ))
+              }
+            </select>
+            <p class="mt-1.5 text-xs text-text-muted">
+              We only count the answers.
             </p>
           </div>
-
+          <button type="submit" class={danger}>Delete my account</button>
           <button
-            type="submit"
-            id="submit-btn"
-            class="w-full rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-semibold text-sm py-3.5 transition cursor-pointer"
+            type="button"
+            id="start-again"
+            class={`text-sm cursor-pointer ${link}`}
           >
-            Submit deletion request
+            Use another email, or send a new code
           </button>
-
-          <p
-            id="form-success"
-            class="hidden text-sm text-primary font-medium text-center pt-2"
-          >
-            ✓ Your deletion request has been received. We'll process it within
-            30 days.
-          </p>
-          <p
-            id="form-error"
-            class="hidden text-sm text-red-600 text-center pt-2"
-          >
-            Something went wrong. Please email
-            <a href="mailto:support@monimata.ng" class="underline"
-              >support@monimata.ng</a
-            >
-            to request deletion.
-          </p>
         </form>
+
+        <div id="done-step" hidden>
+          <h2
+            id="done-title"
+            tabindex="-1"
+            class="text-xl font-semibold text-text-heading mb-2 focus:outline-none"
+          >
+            Your account is deleted
+          </h2>
+          <p class="text-sm text-text-body leading-[1.6]">
+            Everything in it is gone. If you subscribed, cancel in the store
+            too, and delete the Gmail filter that forwards your bank alerts. The
+            steps are below, and in the email we've sent you.
+          </p>
+        </div>
+
+        <p
+          id="problem"
+          role="alert"
+          class="mt-4 text-sm text-red-600 leading-[1.6] empty:hidden"
+        >
+        </p>
       </div>
 
-      <div class="mt-16 pt-8 border-t border-black/10 max-w-2xl">
-        <h2 class="text-lg font-semibold text-text-heading mb-3">
-          Prefer to contact us directly?
-        </h2>
-        <p class="text-sm text-text-body leading-[1.7]">
-          Email <a
-            href="mailto:support@monimata.ng"
-            class="text-primary underline underline-offset-2 hover:opacity-70 transition"
+      <div class="max-w-2xl space-y-10 text-text-body leading-[1.7]">
+        <section>
+          <h2 class="text-xl font-semibold text-text-heading mb-3">
+            What gets deleted
+          </h2>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>
+              Your name, email address, username and every way you sign in
+            </li>
+            <li>
+              Your plans, with their accounts, transactions, categories, targets
+              and the money you assigned
+            </li>
+            <li>
+              Everything else MoniMata kept for you: what it learned from your
+              transactions, nudges, your streak, your answers when you signed
+              up, your AI key, your phones' notification addresses, and bank
+              alerts waiting for an account
+            </li>
+          </ul>
+          <p class="mt-3">
+            It's gone at once. Our backups hold it for up to 30 more days, and
+            then it's gone from those too.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-text-heading mb-3">
+            What stays
+          </h2>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>
+              A one-way fingerprint of your username, so nobody else is ever
+              given it. Bank alerts may still be sent to it. We can't read the
+              username back from the fingerprint.
+            </li>
+            <li>
+              A plan you share stays with the other people in it. If you owned
+              it, the person who has been in it longest becomes its owner.
+            </li>
+            <li>
+              Your reason for leaving, if you gave one, as a number in a monthly
+              count that says nothing about who gave it
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold text-text-heading mb-3">
+            What only you can stop
+          </h2>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>
+              <strong>Your subscription.</strong> The store charges you until you
+              cancel it there, on
+              <a
+                href="https://play.google.com/store/account/subscriptions"
+                class={link}>Google Play</a
+              > or the <a
+                href="https://apps.apple.com/account/subscriptions"
+                class={link}>App Store</a
+              >.
+            </li>
+            <li>
+              <strong>Your Gmail filter.</strong> If you forward bank alerts to MoniMata,
+              open Gmail on a computer, then Settings, then Filters and Blocked Addresses,
+              and delete it. We throw away any alerts that still come.
+            </li>
+          </ul>
+        </section>
+
+        <p class="text-sm pt-8 border-t border-black/10">
+          Can't get into that email, or stuck? Write to
+          <a href="mailto:support@monimata.ng" class={link}
             >support@monimata.ng</a
-          > with the subject line <strong>"Account Deletion Request"</strong> and
-          include the email address registered to your account. We'll confirm and
-          process your request within 30 days.
+          >. More about what we keep is in our
+          <a href="/privacy-policy" class={link}>Privacy Policy</a>.
         </p>
       </div>
     </div>
@@ -147,68 +225,114 @@ import Footer from "../components/Footer.astro";
 </BaseLayout>
 
 <script>
-  const form = document.getElementById(
-    "delete-account-form",
-  ) as HTMLFormElement;
-  const emailInput = document.getElementById("email") as HTMLInputElement;
-  const confirmInput = document.getElementById("confirm") as HTMLInputElement;
-  const emailError = document.getElementById("email-error")!;
-  const confirmError = document.getElementById("confirm-error")!;
-  const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
-  const formSuccess = document.getElementById("form-success")!;
-  const formErrorMsg = document.getElementById("form-error")!;
+  // MoniMata's sign-in service. Nothing here is secret: it checks the code.
+  const HUB: string =
+    import.meta.env.PUBLIC_HUB_URL ?? "https://console.monimata.ng";
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    let valid = true;
+  const byId = <T extends HTMLElement>(id: string) =>
+    document.getElementById(id) as T;
+  const emailStep = byId<HTMLFormElement>("email-step");
+  const codeStep = byId<HTMLFormElement>("code-step");
+  const doneStep = byId("done-step");
+  const email = byId<HTMLInputElement>("email");
+  const code = byId<HTMLInputElement>("code");
+  const reason = byId<HTMLSelectElement>("reason");
+  const problem = byId("problem");
 
-    // Reset
-    emailError.classList.add("hidden");
-    confirmError.classList.add("hidden");
-    formSuccess.classList.add("hidden");
-    formErrorMsg.classList.add("hidden");
-
-    // Validate email
-    const emailVal = emailInput.value.trim();
-    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      emailError.textContent = "Please enter a valid email address.";
-      emailError.classList.remove("hidden");
-      valid = false;
+  function show(step: HTMLElement) {
+    for (const each of [emailStep, codeStep, doneStep]) {
+      each.hidden = each !== step;
     }
+    problem.textContent = "";
+  }
 
-    // Validate confirmation word
-    if (confirmInput.value.trim() !== "DELETE") {
-      confirmError.textContent = "Please type DELETE exactly to confirm.";
-      confirmError.classList.remove("hidden");
-      valid = false;
-    }
-
-    if (!valid) return;
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting…";
-
+  /** What went wrong, in words, or null when it went through. */
+  async function post(
+    path: string,
+    body: object,
+    words: Record<number, string>,
+  ): Promise<string | null> {
     try {
-      const formData = new FormData(form);
-      const res = await fetch("https://formspree.io/f/placeholder", {
+      const response = await fetch(`${HUB}${path}`, {
         method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
+        credentials: "omit",
+        body: JSON.stringify(body),
       });
-
-      if (res.ok) {
-        form.reset();
-        formSuccess.classList.remove("hidden");
-        submitBtn.classList.add("hidden");
-      } else {
-        formErrorMsg.classList.remove("hidden");
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit deletion request";
-      }
+      if (response.ok) return null;
+      return (
+        words[response.status] ??
+        (response.status === 429
+          ? "That's too many tries. Wait an hour, then try again."
+          : "Something went wrong on our side. Try again in a moment.")
+      );
     } catch {
-      formErrorMsg.classList.remove("hidden");
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit deletion request";
+      return "We couldn't reach MoniMata. Check your connection and try again.";
     }
+  }
+
+  /** Runs a step once at a time, and says what went wrong with it. */
+  function onSubmit(
+    form: HTMLFormElement,
+    send: () => Promise<string | null>,
+    then: () => void,
+  ) {
+    const button = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      problem.textContent = "";
+      const wrong = await send();
+      button.disabled = false;
+      if (wrong) problem.textContent = wrong;
+      else then();
+    });
+  }
+
+  onSubmit(
+    emailStep,
+    () =>
+      post(
+        "/auth/delete-account/code",
+        { email: email.value.trim() },
+        { 422: "That doesn't look like an email address." },
+      ),
+    () => {
+      byId("sent-to").textContent = email.value.trim();
+      code.value = "";
+      show(codeStep);
+      code.focus();
+    },
+  );
+
+  onSubmit(
+    codeStep,
+    () => {
+      const wrongCode =
+        "That code is wrong or has expired. Check the email, or send a new one.";
+      return post(
+        "/auth/delete-account",
+        {
+          email: email.value.trim(),
+          code: code.value.trim(),
+          reason: reason.value || null,
+        },
+        {
+          400: wrongCode,
+          422: wrongCode,
+          503: "We couldn't finish. Your account is still there, and the same code works if you try again in a moment.",
+        },
+      );
+    },
+    () => {
+      show(doneStep);
+      byId("done-title").focus();
+    },
+  );
+
+  byId("start-again").addEventListener("click", () => {
+    show(emailStep);
+    email.focus();
   });
 </script>
