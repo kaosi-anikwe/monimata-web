@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ng.monimata",
+      "sha256_cert_fingerprints": [
+        "4B:7E:72:4B:04:25:DB:AF:16:13:C2:7A:B0:34:BD:BB:D0:84:A1:F0:C5:E7:6A:7E:8C:22:4A:7E:C8:8F:5E:9E"
+      ]
+    }
+  }
+]

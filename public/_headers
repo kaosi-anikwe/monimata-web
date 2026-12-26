@@ -1,0 +1,3 @@
+# Apple reads which links open the app from here, and needs it as JSON.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
