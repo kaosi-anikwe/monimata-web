@@ -17,6 +17,7 @@ globally via [Cloudflare Pages](https://pages.cloudflare.com/).
 | **Blog**         | Product updates, personal finance tips, engineering deep-dives. Authored in Sanity Studio. |
 | **Guides**       | Step-by-step bank email forwarding setup, budgeting workflows. Authored in Sanity Studio.  |
 | **Legal**        | Privacy Policy, Terms of Service.                                                          |
+| **Invites**      | `/join`, for someone invited to a plan who doesn't have the app yet.                       |
 | **SEO / AEO**    | Build-time OG images, `llms.txt` for AI crawlers, sitemap, structured data (JSON-LD).      |
 
 All content pages are statically generated at build time for maximum performance
@@ -90,7 +91,8 @@ monimata-web/
 │   │   └── PostLayout.astro        # Blog/guide post layout
 │   ├── lib/
 │   │   ├── sanity.ts               # Sanity client + GROQ query helpers
-│   │   └── og.ts                   # Build-time OG image generation (satori)
+│   │   ├── og.ts                   # Build-time OG image generation (satori)
+│   │   └── stores.ts               # Where to get the app
 │   ├── pages/
 │   │   ├── index.astro             # Landing page
 │   │   ├── [category]/
@@ -98,6 +100,7 @@ monimata-web/
 │   │   │   └── [slug].astro        # Individual post
 │   │   ├── og/
 │   │   │   └── [...path].png.ts    # Dynamic OG image endpoint
+│   │   ├── join.astro              # An invite to a plan, without the app
 │   │   ├── privacy-policy.astro
 │   │   ├── terms-of-service.astro
 │   │   ├── llms.txt.ts             # AI crawler context (AEO)
@@ -115,12 +118,21 @@ monimata-web/
 
 ### Links that open the app
 
-`/guides/<article>` and `/blog/<article>` open in the MoniMata app when it's
-installed. Android checks `public/.well-known/assetlinks.json`, which lists the
-certificates the app is signed with, and iOS checks
-`public/.well-known/apple-app-site-association`. An app signed with another
-certificate needs its SHA-256 fingerprint added to the first: Google Play signs
-with its own, shown in the Play Console under App integrity.
+`/guides/<article>`, `/blog/<article>` and invites to a plan (`/join?code=…`)
+open in the MoniMata app when it's installed. Android checks
+`public/.well-known/assetlinks.json`, which lists the certificates the app is
+signed with, and iOS checks `public/.well-known/apple-app-site-association`. An
+app signed with another certificate needs its SHA-256 fingerprint added to the
+first: Google Play signs with its own, shown in the Play Console under App
+integrity.
+
+### The picture on invite links
+
+A chat shows `public/images/invite.png` with every invite link. It's a
+placeholder: to change it, replace the file with another PNG of 1200 × 630 px,
+under 300 KB so WhatsApp shows it. Apps keep a copy of the old one for links
+they've already shown. It isn't made by `og.ts`, because `robots.txt` keeps
+`/og/` from the apps that ask before showing a picture.
 
 ---
 

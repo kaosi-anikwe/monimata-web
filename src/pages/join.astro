@@ -1,0 +1,106 @@
+---
+// An invite to someone's plan, for a phone without the app: with it, the same
+// link opens there instead (public/.well-known). The code stays in the
+// address, and this page never sends it anywhere.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { APP_STORE, GOOGLE_PLAY } from "../lib/stores";
+
+const primary =
+  "inline-block w-full sm:w-auto text-center rounded-xl bg-primary-darker hover:opacity-90 text-white font-semibold text-sm px-6 py-3.5 transition";
+const secondary =
+  "inline-block w-full sm:w-auto text-center rounded-xl border border-black/15 bg-bg-white hover:opacity-80 text-primary-darker font-semibold text-sm px-6 py-3.5 transition";
+---
+
+<BaseLayout
+  title="You're invited to plan money together | MoniMata"
+  description="Open this on your phone to see who invited you and join their plan. It's free for you."
+  ogImage="/images/invite.png"
+  unlisted
+>
+  <Header />
+  <main id="main-content" class="pt-30 pb-20">
+    <div class="max-w-200 mx-auto px-8">
+      <h1
+        class="text-[36px] sm:text-[48px] font-bold leading-[1.2] text-primary-dark mb-4"
+      >
+        You're invited to plan money together
+      </h1>
+      <p class="text-text-body leading-[1.7] mb-10 max-w-2xl">
+        Someone wants to share their MoniMata plan with you, so you can both see
+        and change it, each from your own phone. It's free for you: their
+        subscription covers it.
+      </p>
+
+      <p
+        id="no-code"
+        class="max-w-lg rounded-2xl border border-black/10 bg-bg-white p-6 mb-10 text-text-body leading-[1.6]"
+        hidden
+      >
+        This link is incomplete, so it can't open the invite. Ask whoever sent
+        it to share it with you again.
+      </p>
+
+      <ol id="steps" class="space-y-8 max-w-2xl">
+        <li>
+          <h2 class="text-xl font-semibold text-primary-dark mb-2">
+            1. Get MoniMata on your phone
+          </h2>
+          <div class="flex flex-col sm:flex-row gap-3 mt-4">
+            <a href={GOOGLE_PLAY} class={primary}>Get it on Google Play</a>
+            {
+              APP_STORE && (
+                <a href={APP_STORE} class={primary}>
+                  Download on the App Store
+                </a>
+              )
+            }
+          </div>
+          {
+            !APP_STORE && (
+              <p class="text-sm text-text-body leading-[1.6] mt-3">
+                On an iPhone, search for MoniMata in the App Store.
+              </p>
+            )
+          }
+        </li>
+        <li>
+          <h2 class="text-xl font-semibold text-primary-dark mb-2">
+            2. Tap the link you were sent again
+          </h2>
+          <p class="text-text-body leading-[1.7]">
+            This time it opens in MoniMata, which shows who invited you before
+            you join.
+          </p>
+          <a id="open" href="#" class={`${secondary} mt-4`} hidden>
+            I have MoniMata, open the invite
+          </a>
+        </li>
+      </ol>
+
+      <p id="terms" class="text-sm text-text-muted leading-[1.6] mt-10">
+        An invite is for one person and lasts seven days.
+      </p>
+    </div>
+  </main>
+  <Footer />
+
+  <script>
+    const code = new URLSearchParams(location.search).get("code") ?? "";
+    const show = (id: string, shown: boolean) => {
+      document.getElementById(id)!.hidden = !shown;
+    };
+    if (/^[\w-]+$/.test(code)) {
+      // Browsers inside other apps open this page even on a phone with
+      // MoniMata, so it can be opened from here too.
+      const open = document.getElementById("open") as HTMLAnchorElement;
+      open.href = `monimata-mobile://join?code=${code}`;
+      show("open", /Android|iPhone|iPad/i.test(navigator.userAgent));
+    } else {
+      show("no-code", true);
+      show("steps", false);
+      show("terms", false);
+    }
+  </script>
+</BaseLayout>
