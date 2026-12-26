@@ -9,7 +9,9 @@ export const sanityClient = projectId
     projectId,
     dataset,
     apiVersion: "2024-01-01",
-    useCdn: true,
+    // Publishing starts a build at once, while the CDN may still answer with
+    // the text from before it.
+    useCdn: false,
   })
   : null;
 
