@@ -132,10 +132,11 @@ npm install
 cp .env.example .env
 ```
 
-| Variable            | Description                      |
-| ------------------- | -------------------------------- |
-| `SANITY_PROJECT_ID` | Sanity project ID                |
-| `SANITY_DATASET`    | Dataset name (e.g. `production`) |
+| Variable            | Description                                                                                                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SANITY_PROJECT_ID` | Sanity project ID                                                                                                                                                           |
+| `SANITY_DATASET`    | Dataset name (e.g. `production`)                                                                                                                                            |
+| `PUBLIC_HUB_URL`    | Optional: the auth hub the delete-account page calls. Defaults to production; for a local one, `http://localhost:8001` (it must allow the site: `SITE_URL` in its settings) |
 
 ### 3. Start dev server
 
