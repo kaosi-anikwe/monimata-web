@@ -71,15 +71,17 @@ function renderAnswer(answer: string | PortableTextBlock[]): string {
   return "";
 }
 
+// Shown only when Sanity has no FAQs. Keep them saying the same as those.
 const defaultFaqs = [
   {
     question: "What is MoniMata?",
     answer:
-      "MoniMata is a zero-based budgeting app built specifically for Nigerians. It helps you assign every naira to a category before you spend it — with Pidgin nudges, bill payments via Interswitch, Mono bank sync, and offline-first storage.",
+      "MoniMata is a zero-based budgeting app built for Nigerians. You give every naira a job, such as rent, food, transport or savings, before you spend it. Your transactions come in from your bank's alert emails, MoniMata suggests a category for each one, and you confirm it.",
   },
   {
-    question: "Is MoniMata free to use?",
-    answer: "Yes — MoniMata is completely free to use when it launches.",
+    question: "Is MoniMata free?",
+    answer:
+      "MoniMata starts with a free trial. After that it's a monthly or yearly subscription. You see the price before you start, and you can cancel at any time in the store you subscribed through.",
   },
   {
     question: "What platforms is MoniMata available on?",
@@ -89,17 +91,17 @@ const defaultFaqs = [
   {
     question: "What is zero-based budgeting?",
     answer:
-      "Zero-based budgeting means every naira of your income is assigned to a specific category — food, transport, savings, bills — until your unassigned balance hits ₦0. Nothing slips through the cracks.",
+      "It means giving every naira you have a job before you spend it, until there's nothing left to assign. That doesn't mean spending everything: savings and next month's rent are jobs too.",
   },
   {
-    question: "Can I pay bills inside the app?",
+    question: "Does MoniMata connect to my bank account?",
     answer:
-      "Yes. MoniMata integrates with Interswitch Quickteller so you can buy airtime, data, pay electricity, and cable TV bills directly from the app.",
+      "No. MoniMata can't see into your bank account, move your money or pay bills, and it never asks for your bank login. It only reads what you give it: the alert emails you forward, and the statements and receipts you upload.",
   },
   {
-    question: "Does it work offline?",
+    question: "Does MoniMata work offline?",
     answer:
-      "Absolutely. MoniMata uses WatermelonDB for offline-first storage. All your data is saved locally and syncs automatically when you're back online.",
+      "Partly. Without internet you can still open the app and see your plan, your accounts and your transactions. You can also add a transaction, and MoniMata sends it once you're back online. Other changes, such as assigning money, need a connection.",
   },
 ];
 
