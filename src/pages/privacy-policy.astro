@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import LegalText from "../components/LegalText.astro";
 
 // Written from what the app, the API, the auth hub and the email worker store
 // and send. A change to any of those that adds to it belongs here too.
@@ -15,7 +16,7 @@ const updated = "27 December 2026";
 >
   <Header />
   <main id="main-content" class="pt-30 pb-20">
-    <div class="policy max-w-200 mx-auto px-8 text-text-body leading-[1.7]">
+    <LegalText>
       <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-4">
         Privacy Policy
       </h1>
@@ -316,49 +317,7 @@ const updated = "27 December 2026";
         Everything else:
         <a href="mailto:support@monimata.ng">support@monimata.ng</a>
       </p>
-    </div>
+    </LegalText>
   </main>
   <Footer />
 </BaseLayout>
-
-<style>
-  .policy h2 {
-    margin: 3rem 0 1rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--color-text-heading);
-  }
-  .policy h3 {
-    margin: 1.75rem 0 0.75rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-text-heading);
-  }
-  .policy p + p,
-  .policy ul + p,
-  .policy dl + p {
-    margin-top: 1rem;
-  }
-  .policy ul {
-    margin-top: 0.75rem;
-    padding-left: 1.5rem;
-    list-style: disc;
-  }
-  .policy li + li {
-    margin-top: 0.5rem;
-  }
-  .policy dl {
-    margin-top: 1rem;
-  }
-  .policy dt {
-    margin-top: 0.875rem;
-    font-weight: 600;
-    color: var(--color-text-heading);
-  }
-  .policy a {
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-</style>

@@ -2,172 +2,261 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import LegalText from "../components/LegalText.astro";
+
+// Says what the app and the auth hub do. A change to the trial, what a
+// subscription covers, or what happens when one ends belongs here too.
+const updated = "27 December 2026";
 ---
 
 <BaseLayout
-  title="Terms of Service — MoniMata"
-  description="MoniMata terms of service. Read the terms and conditions for using our budgeting and financial literacy platform."
+  title="Terms of Service | MoniMata"
+  description="The agreement between you and MoniMata: your account, the free trial and subscription, sharing a plan, and what each of us is responsible for."
   ogImage="/og/terms-of-service.png"
 >
   <Header />
   <main id="main-content" class="pt-30 pb-20">
-    <div class="max-w-200 mx-auto px-8">
-      <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-8">
+    <LegalText>
+      <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-4">
         Terms of Service
       </h1>
-      <p class="text-sm text-text-muted mb-8">Last updated: December 2026</p>
+      <p class="text-sm text-text-muted mb-10">Last updated: {updated}</p>
 
-      <div
-        class="prose prose-lg max-w-none text-text-body leading-[1.7] space-y-6"
-      >
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          1. Acceptance of Terms
-        </h2>
-        <p>
-          By accessing or using MoniMata (the "Service"), you agree to be bound
-          by these Terms of Service. If you do not agree to these terms, please
-          do not use the Service.
-        </p>
-        <p>
-          The Service is provided by Desktop Technologies Limited, a private
-          company limited by shares, registered with the Corporate Affairs
-          Commission in Nigeria. "We" and "us" mean that company.
-        </p>
+      <p>
+        These terms are the agreement between you and us for using MoniMata: the
+        app, this website, and the service behind them. By creating an account,
+        you agree to them. The short version:
+      </p>
+      <ul>
+        <li>
+          MoniMata helps you plan your money. It isn't a bank, and it never
+          holds or moves your money.
+        </li>
+        <li>
+          It starts with a free trial, then a subscription that renews until you
+          cancel. You cancel in the store you subscribed in.
+        </li>
+        <li>What you put in MoniMata is yours, to take out or delete.</li>
+      </ul>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          2. Description of Service
-        </h2>
-        <p>
-          MoniMata is a mobile-first budgeting application that provides
-          financial tracking, savings management, and gamified financial
-          literacy tools. The Service is designed for Nigerian students and
-          young adults to help them develop healthy financial habits.
-        </p>
-        <p>
-          MoniMata is <strong>not</strong> a bank, payment processor, or financial
-          advisor. We do not hold, transfer, or manage actual funds. All financial
-          data entered is for personal tracking purposes only.
-        </p>
+      <h2>1. Who we are</h2>
+      <p>
+        MoniMata is a product of Desktop Technologies Limited, a private company
+        limited by shares, registered with the Corporate Affairs Commission in
+        Nigeria. "We" and "us" mean that company.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          3. User Accounts
-        </h2>
-        <p>To use the Service, you must:</p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Be at least 16 years of age</li>
-          <li>Provide accurate and complete registration information</li>
-          <li>Maintain the security of your account credentials</li>
-          <li>Notify us immediately of any unauthorized access</li>
-        </ul>
-        <p>
-          You are responsible for all activity that occurs under your account.
-        </p>
+      <h2>2. What MoniMata is</h2>
+      <p>
+        MoniMata lets you give your money jobs, record what you spend, and see
+        how you're doing. It can read the bank alerts you forward and the
+        receipts and statements you upload, so you type less.
+      </p>
+      <p>
+        It isn't a bank, a payment service or a financial adviser. The amounts
+        in it are records: assigning money to a category doesn't move it in your
+        bank. Nudges, reports and our articles are there to help you decide, and
+        the decisions are yours.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          4. Acceptable Use
-        </h2>
-        <p>You agree not to:</p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Use the Service for any illegal purpose</li>
-          <li>
-            Attempt to gain unauthorized access to the Service or its systems
-          </li>
-          <li>Interfere with or disrupt the Service</li>
-          <li>Upload malicious code or content</li>
-          <li>Impersonate any person or entity</li>
-          <li>
-            Use automated systems to access the Service without permission
-          </li>
-        </ul>
+      <h2>3. Your account</h2>
+      <ul>
+        <li>You must be at least 16 to have an account.</li>
+        <li>
+          Use an email address that's yours. We send sign-in codes and news of
+          your subscription to it.
+        </li>
+        <li>
+          Keep your password and your phone safe, and tell us at once if you
+          think someone else has got into your account.
+        </li>
+      </ul>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          5. Gamification & Rewards
-        </h2>
-        <p>
-          Points, badges, streaks, and leaderboard positions earned through the
-          Service have no monetary value and cannot be exchanged for cash. We
-          reserve the right to modify the gamification system at any time.
-        </p>
+      <h2>4. Free trial and subscription</h2>
+      <p>
+        MoniMata needs a subscription, by the month or by the year. The app
+        shows the price before you start, and the App Store or Google Play takes
+        the payment. We never see your card.
+      </p>
+      <ul>
+        <li>
+          <strong>Free trial.</strong> Your first subscription starts with one,
+          and the app shows how long it lasts. It's one for each person. We email
+          you 2 days before it ends. If you haven't cancelled by then, your
+          subscription starts and the store charges you.
+        </li>
+        <li>
+          <strong>Renewal.</strong> Your subscription renews by itself, and the
+          store charges you each time, until you cancel.
+        </li>
+        <li>
+          <strong>Cancelling.</strong> Cancel at any time in the store you
+          subscribed in, at least 24 hours before the trial ends or the
+          subscription renews. The app's Subscription page takes you there. You
+          keep MoniMata until the end of what you've paid for. Deleting the app
+          or your account doesn't cancel your subscription.
+        </li>
+        <li>
+          <strong>Changing between monthly and yearly.</strong> You can change at
+          any time. The store tells you what you'll pay, and when, before you
+          agree.
+        </li>
+        <li>
+          <strong>If a payment fails.</strong> The store tries again for a while,
+          and MoniMata may stop working until it goes through.
+        </li>
+        <li>
+          <strong>Refunds.</strong> The store you paid handles them, under its own
+          rules. This doesn't take away any refund the law gives you.
+        </li>
+        <li>
+          <strong>Price changes.</strong> If the price of your subscription goes
+          up, you'll be told before it does, and you can cancel first.
+        </li>
+      </ul>
+      <h3>When a subscription ends</h3>
+      <p>
+        Your plans lock. Nothing in them is deleted, and they open as you left
+        them when you subscribe again. While they're locked, we don't read bank
+        alerts you forward for them. You can still export your transactions or
+        delete your account without paying.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          6. Intellectual Property
-        </h2>
-        <p>
-          The Service, including its design, logos, content, and features, is
-          owned by Desktop Technologies Limited and protected by intellectual
-          property laws.
-        </p>
-        <p>
-          The source code of the MoniMata app and its API is
-          <a
-            href="https://github.com/kaosi-anikwe/monimata"
-            class="text-primary underline"
-            target="_blank"
-            rel="noopener noreferrer">open source</a
-          >. You may use, copy, change, and share it under the
-          <a
-            href="https://www.gnu.org/licenses/agpl-3.0.html"
-            class="text-primary underline"
-            target="_blank"
-            rel="noopener noreferrer">GNU Affero General Public License</a
-          >, version 3 or later, and nothing in these terms limits that. You may
-          not copy, modify, distribute, or create derivative works from anything
-          else in the Service without our express written permission.
-        </p>
+      <h2>5. Sharing a plan</h2>
+      <p>
+        Your subscription includes MoniMata Together: you can share your plans
+        with up to three other people, counted across all your plans, and they
+        pay nothing to use them.
+      </p>
+      <ul>
+        <li>
+          Everyone in a plan can see and change everything in it. Invite only
+          people you're happy to share it with.
+        </li>
+        <li>
+          A shared plan depends on its owner's subscription. When that ends, the
+          plan locks for everyone in it. Its owner can hand it over to someone in
+          it who has a subscription of their own.
+        </li>
+        <li>
+          Someone who joins your plan needs their own subscription to have plans
+          of their own.
+        </li>
+        <li>
+          If you leave a plan, or are removed from it, what you added stays in
+          it.
+        </li>
+      </ul>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          7. Disclaimer of Warranties
-        </h2>
-        <p>
-          The Service is provided "as is" without warranties of any kind. We do
-          not guarantee that the Service will be uninterrupted, error-free, or
-          secure. MoniMata does not provide financial advice, and any
-          information provided is for educational purposes only.
-        </p>
+      <h2>6. What you put in MoniMata</h2>
+      <p>
+        It stays yours. You let us store and use it only to run MoniMata for
+        you, as our <a href="/privacy-policy">Privacy Policy</a> describes. Add only
+        what you have the right to: your own accounts, or ones their owner is happy
+        for you to add.
+      </p>
+      <p>
+        MoniMata can read an alert, receipt or statement wrongly, miss one that
+        never reaches us, or guess a category you wouldn't choose. Banks also
+        change their messages. Check what matters against your bank, whose
+        records are the ones that count.
+      </p>
+      <p>
+        If you add your own AI key, your agreement with that company covers it,
+        and it may charge you for what MoniMata uses.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          8. Limitation of Liability
-        </h2>
-        <p>
-          To the maximum extent permitted by law, we shall not be liable for any
-          indirect, incidental, special, or consequential damages arising from
-          your use of the Service, including but not limited to financial
-          decisions made based on information provided by the app.
-        </p>
+      <h2>7. Fair use</h2>
+      <p>Please don't:</p>
+      <ul>
+        <li>use MoniMata to break the law, or to deceive someone</li>
+        <li>
+          get into another person's account or plan without their permission, or
+          pretend to be someone else
+        </li>
+        <li>
+          attack our servers, overload them, or get around their limits or the
+          subscription
+        </li>
+      </ul>
+      <p>
+        If you find a security problem, please write to
+        <a href="mailto:support@monimata.ng">support@monimata.ng</a> before telling
+        anyone else, so we can fix it.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          9. Termination
-        </h2>
-        <p>
-          We may suspend or terminate your access to the Service at any time for
-          violation of these terms. You may delete your account at any time
-          through the app settings.
-        </p>
+      <h2>8. Who owns what</h2>
+      <p>
+        Desktop Technologies Limited owns MoniMata, including its name, logo,
+        design and articles.
+      </p>
+      <p>
+        The code of the app and its API is <a
+          href="https://github.com/kaosi-anikwe/monimata"
+          target="_blank"
+          rel="noopener noreferrer">open source</a
+        >. You may use, copy, change and share it under the <a
+          href="https://www.gnu.org/licenses/agpl-3.0.html"
+          target="_blank"
+          rel="noopener noreferrer">GNU Affero General Public License</a
+        >, version 3 or later, and nothing in these terms limits that. For
+        anything else of ours, ask us first.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          10. Changes to Terms
-        </h2>
-        <p>
-          We reserve the right to modify these Terms at any time. Material
-          changes will be communicated through the app or via email. Continued
-          use after changes constitutes acceptance of the new terms.
-        </p>
+      <h2>9. Ending this agreement</h2>
+      <p>
+        You can stop at any time by <a href="/delete-account"
+          >deleting your account</a
+        >. Cancel your subscription in the store too.
+      </p>
+      <p>
+        We may suspend or close an account that breaks these terms. Unless it's
+        urgent, or the law stops us, we'll tell you why first and give you the
+        chance to put it right and export your transactions.
+      </p>
+      <p>
+        If we ever close MoniMata, we'll tell you at least 30 days before, so
+        you can take your information out.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          11. Governing Law
-        </h2>
-        <p>
-          These Terms are governed by and construed in accordance with the laws
-          of the Federal Republic of Nigeria.
-        </p>
+      <h2>10. What we're responsible for</h2>
+      <p>
+        We work to keep MoniMata running, correct and safe, but we can't promise
+        that it will never stop or make a mistake.
+      </p>
+      <p>
+        As far as the law allows, we aren't responsible for losses we couldn't
+        reasonably have expected, for decisions you make from what MoniMata
+        shows, or for what your bank, phone company or app store does.
+      </p>
+      <p>
+        Nothing in these terms takes away rights the law gives you as a
+        consumer, or limits our responsibility where the law doesn't allow it.
+      </p>
 
-        <h2 class="text-2xl font-semibold text-text-heading mt-10 mb-4">
-          12. Contact Us
-        </h2>
-        <p>For questions about these Terms of Service, contact us at:</p>
-        <p><strong>Email:</strong> legal@monimata.ng</p>
-      </div>
-    </div>
+      <h2>11. Changes to these terms</h2>
+      <p>
+        When MoniMata changes, these terms may too. If a change matters to you,
+        we'll tell you in the app or by email before it takes effect. If you
+        don't agree with it, you can cancel and delete your account.
+      </p>
+
+      <h2>12. The law, and disagreements</h2>
+      <p>
+        The law of the Federal Republic of Nigeria applies to these terms, and
+        its courts decide disagreements about them. Write to us first: we'd like
+        the chance to put it right.
+      </p>
+
+      <h2>13. Contact us</h2>
+      <p>
+        Desktop Technologies Limited, Nigeria<br />
+        These terms:
+        <a href="mailto:legal@monimata.ng">legal@monimata.ng</a><br />
+        Everything else:
+        <a href="mailto:support@monimata.ng">support@monimata.ng</a>
+      </p>
+    </LegalText>
   </main>
   <Footer />
 </BaseLayout>
