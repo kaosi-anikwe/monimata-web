@@ -1,0 +1,49 @@
+---
+/** The words of a legal page: the privacy policy and the terms. */
+---
+
+<div class="legal max-w-200 mx-auto px-8 text-text-body leading-[1.7]">
+  <slot />
+</div>
+
+<style>
+  .legal :global(h2) {
+    margin: 3rem 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-text-heading);
+  }
+  .legal :global(h3) {
+    margin: 1.75rem 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+  .legal :global(p + p),
+  .legal :global(ul + p),
+  .legal :global(dl + p) {
+    margin-top: 1rem;
+  }
+  .legal :global(ul) {
+    margin-top: 0.75rem;
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+  .legal :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .legal :global(dl) {
+    margin-top: 1rem;
+  }
+  .legal :global(dt) {
+    margin-top: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-heading);
+  }
+  .legal :global(a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>
