@@ -4,10 +4,20 @@ import { getHeaderCategories } from "../lib/sanity";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 
+interface Props {
+  /**
+   * What stands beside the logo. The homepage asks for one thing, so it has
+   * only the button, and a page made for a post has nothing to leave by.
+   */
+  beside?: "links" | "button" | "nothing";
+}
+
+const { beside = "links" } = Astro.props;
+
 const categories = await getHeaderCategories();
 const links = [
   { label: "How it works", href: "/#how-it-works" },
-  { label: "FAQs", href: "/#faqs" },
+  { label: "What people ask", href: "/#faqs" },
   ...categories.map((cat: any) => ({ label: cat.name, href: `/${cat.slug}` })),
 ];
 ---
@@ -28,85 +38,102 @@ const links = [
       />
     </a>
 
-    <ul class="mr-5 hidden items-center gap-1 text-[15px] font-medium md:flex">
-      {
-        links.map(({ label, href }) => (
-          <li>
-            <a
-              {href}
-              class="block rounded-full px-4 py-2.5 transition-colors duration-150 hover:bg-ink/6"
-            >
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      beside === "links" && (
+        <ul class="mr-5 hidden items-center gap-1 text-[15px] font-medium md:flex">
+          {links.map(({ label, href }) => (
+            <li>
+              <a
+                {href}
+                class="block rounded-full px-4 py-2.5 transition-colors duration-150 hover:bg-ink/6"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
 
-    <Button
-      href={WAITLIST}
-      target="_blank"
-      rel="noopener"
-      size="sm"
-      class="max-[22rem]:hidden">Join the waitlist</Button
-    >
+    {
+      beside !== "nothing" && (
+        <Button
+          href={WAITLIST}
+          target="_blank"
+          rel="noopener"
+          size="sm"
+          class={beside === "links" ? "max-[24rem]:hidden" : undefined}
+        >
+          Tell me when it's out
+        </Button>
+      )
+    }
 
-    <button
-      id="menu-button"
-      type="button"
-      aria-label="Menu"
-      aria-expanded="false"
-      aria-controls="menu"
-      class="-mr-2.5 grid size-11 cursor-pointer place-items-center rounded-full md:hidden"
-    >
-      <Icon name="Menu01" class="size-6 group-data-open:hidden" />
-      <Icon name="XClose" class="hidden size-6 group-data-open:block" />
-    </button>
+    {
+      beside === "links" && (
+        <button
+          id="menu-button"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+          class="-mr-2.5 grid size-11 cursor-pointer place-items-center rounded-full md:hidden"
+        >
+          <Icon name="Menu01" class="size-6 group-data-open:hidden" />
+          <Icon name="XClose" class="hidden size-6 group-data-open:block" />
+        </button>
+      )
+    }
   </nav>
 
-  <div
-    id="menu"
-    hidden
-    class="absolute inset-x-0 top-full border-b border-line bg-white shadow-art md:hidden"
-  >
-    <ul class="wrap py-2 text-lg">
-      {
-        links.map(({ label, href }) => (
-          <li class="border-line not-first:border-t">
-            <a {href} class="block py-3.5">
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+  {
+    beside === "links" && (
+      <div
+        id="menu"
+        hidden
+        class="absolute inset-x-0 top-full border-b border-line bg-white shadow-art md:hidden"
+      >
+        <ul class="wrap py-2 text-lg">
+          {links.map(({ label, href }) => (
+            <li class="border-line not-first:border-t">
+              <a {href} class="block py-3.5">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
 </header>
 
 <script>
-  const byId = (id: string) => document.getElementById(id)!;
-  const bar = byId("top-bar");
+  const byId = (id: string) => document.getElementById(id);
+  const bar = byId("top-bar")!;
   const menu = byId("menu");
   const button = byId("menu-button");
 
   // Clear over the glow, then white once the page scrolls under it.
   new IntersectionObserver(([top]) => {
     bar.toggleAttribute("data-scrolled", !top.isIntersecting);
-  }).observe(byId("page-top"));
+  }).observe(byId("page-top")!);
 
-  function open(shown: boolean) {
-    menu.hidden = !shown;
-    bar.toggleAttribute("data-open", shown);
-    button.setAttribute("aria-expanded", String(shown));
+  // Only pages with links in the bar have a menu.
+  if (menu && button) {
+    const open = (shown: boolean) => {
+      menu.hidden = !shown;
+      bar.toggleAttribute("data-open", shown);
+      button.setAttribute("aria-expanded", String(shown));
+    };
+
+    button.addEventListener("click", () => open(!!menu.hidden));
+    menu.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) open(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || menu.hidden) return;
+      open(false);
+      button.focus();
+    });
   }
-
-  button.addEventListener("click", () => open(menu.hidden));
-  menu.addEventListener("click", (event) => {
-    if ((event.target as Element).closest("a")) open(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || menu.hidden) return;
-    open(false);
-    button.focus();
-  });
 </script>

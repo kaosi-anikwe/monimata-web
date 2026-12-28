@@ -1,112 +1,79 @@
 import type { APIRoute } from "astro";
+import { supportedBanks } from "../lib/banks";
+import { GITHUB, INSTAGRAM, TIKTOK, X } from "../lib/links";
 import { getCategories, getPosts } from "../lib/sanity";
 
-const STATIC_CONTENT = `# MoniMata
+const about = (banks: string[]) => `# MoniMata
 
-> MoniMata is a zero-based budgeting app purpose-built for Nigerians. It captures transactions automatically from bank alert emails, categorises them with AI, and delivers nudges in Pidgin English.
+> MoniMata is a budgeting app for Nigerians. It turns the bank alert emails you forward into one clear picture of where your money went and what's left. It's coming to Android and iPhone, and anyone can join a list to hear when it's out.
 
-## What MoniMata Does
+## What it does
 
-MoniMata helps users practise zero-based budgeting — assigning every naira of income to a specific category (rent, transport, food, savings, etc.) so that the unassigned balance is always ₦0. Unlike spreadsheet-based approaches, MoniMata automates transaction entry by reading bank alert emails forwarded by the user, reads bank statement PDFs and receipts from some banks, and suggests a category for each transaction for the user to confirm.
+- **Records transactions from bank alerts.** You set up a Gmail filter once, and it forwards your bank's alert emails. MoniMata turns each one into a transaction and suggests what it was for. You confirm it or change it.
+- **Shows what's left for each thing.** You decide what your money is for: food, data, rent, family, savings and anything else. MoniMata keeps the count.
+- **Works for any kind of income.** You plan with the money you have now. It doesn't have to be a salary, the same amount or the same day.
+- **Takes transactions in other ways.** You can type one in, share a receipt from your bank's app, or upload a statement. Receipts and statements work for some banks so far.
+- **Shares a plan.** One person pays, and can share their plan with three others.
+- **Works partly without internet.** You can read your plan, accounts and transactions, and add a transaction that's sent later.
 
-## Core Features
+## Banks
 
-1. **Zero-Based Budgeting** — every naira gets a job; unassigned balance targets ₦0.
-2. **Email-Based Transaction Capture** — users forward bank alert emails; debits and credits from supported banks are parsed automatically. No bank credentials are shared.
-3. **Statement PDF Import** — upload a bank statement PDF; transactions are extracted and deduplicated. Some banks so far.
-4. **Receipts** — share or upload a receipt from a bank app; MoniMata fills in the transaction for the user to check. Some banks so far.
-5. **Manual Transaction Entry** — quick-add for cash payments and anything else, with or without internet.
-6. **Transaction Categorisation** — MoniMata learns from the user's own choices and suggests a category; the user confirms it. An optional Gemini, OpenAI or Claude key of the user's own covers what it can't place.
-7. **Pidgin-Language Nudges** — alerts in the way Nigerians talk, like "Airtime & Data. E don pass by ₦3,000 this month."
-8. **Targets** — give a category an amount and a date (e.g. "New Phone", "Emergency Fund"), see the progress, and fill targets in one tap.
-9. **Repeating Transactions** — set up rent, subscriptions and other repeats once; MoniMata adds each one and shows what's next.
-10. **Partly Offline** — the plan, accounts and transactions can be read without internet, and a transaction added offline is sent later. Other changes need a connection.
-11. **Reports** — spending by category and merchant, income and spending, net worth, and age of money.
-12. **Knowledge Hub** — articles and guides on saving, budgeting, and personal finance in Nigeria.
-13. **App Lock** — optional; opens with the phone's fingerprint, face or PIN.
+${banks.length ? `MoniMata reads alert emails from these banks so far, and more are being added: ${banks.join(", ")}.` : "The homepage says which banks' alert emails MoniMata reads. More are being added."} You can add an account at any other bank and record its transactions yourself.
 
-## Supported Banks (Email Alert Parsing)
+## What it doesn't do
 
-MoniMata reads alert emails from Access Bank, First Bank, GTBank, OPay, UBA and Zenith Bank so far, and more are being added. The app always shows the current list. Accounts at other banks can be added, with their transactions entered by hand.
+- It isn't a bank, a wallet or a loan app. It never holds or moves money.
+- It never asks for a bank password, PIN or card details, and it doesn't connect to bank accounts.
+- It gets only the emails forwarded to it, not the rest of an inbox. It doesn't read SMS alerts.
+- It doesn't tell anyone how to spend, save or invest.
 
-## Target Audience
+## Price
 
-- Young Nigerian professionals (22–35) budgeting their first salary.
-- University students managing allowances.
-- Small-business owners tracking personal vs business spending.
-- Anyone in Nigeria who wants a simple budget tool that never asks for a bank login.
+Free for 30 days, then ₦1,000 a month or ₦10,000 a year.
 
-## Technology
+## Who makes it
 
-- Mobile: React Native (Expo). Open-source: https://github.com/kaosi-anikwe/monimata
-- AI: suggestions learned from the user's own categories + optional BYOK for Gemini, OpenAI or Claude.
-- Website: Astro static site hosted on Cloudflare Pages.
-- CMS: Sanity (blog, guides, FAQ).
-- The mobile app and API are open-source under the GNU AGPL v3.
+Desktop Technologies Limited, registered in Nigeria. The code of the app and its API is public, under the GNU AGPL v3: ${GITHUB}
 
-## Key URLs
+## Pages
 
 - Homepage: https://monimata.ng/
+- Join the list: https://monimata.ng/#cta
 - Blog: https://monimata.ng/blog
 - Guides: https://monimata.ng/guides
-- GitHub: https://github.com/kaosi-anikwe/monimata
-- Waitlist signup: https://monimata.ng/#cta
-- Privacy Policy: https://monimata.ng/privacy-policy
-- Terms of Service: https://monimata.ng/terms-of-service
-
-## Competitive Positioning
-
-MoniMata differs from Cowrywise, PiggyVest, and Carbon because it is a **budgeting-first** app, not an investment or lending product. It differs from global tools like YNAB because it is naira-native, supports Pidgin, and captures transactions from Nigerian bank alerts. Unlike most fintech apps, MoniMata's mobile app and API are open-source.
-
-## FAQ Summary
-
-- **Is my data safe?** MoniMata never asks for bank credentials. It reads only forwarded copies of bank alert emails. The plan is stored on MoniMata's servers so it's there on a new phone; account numbers are encrypted, and so is the copy on the phone. An app lock is available.
-- **Does it work offline?** Partly. The plan, accounts and transactions can be read, and a transaction can be added and is sent later. Other changes, such as assigning money, need a connection.
-- **Is MoniMata free?** It starts with a free trial, then a monthly or yearly subscription. The optional AI suggestions use the user's own API key, which the provider may charge for.
-- **What is zero-based budgeting?** A method where every unit of income is assigned to a category so nothing is left unplanned.
-
-## Content the AI Should NOT Generate
-
-- MoniMata does NOT offer loans, investments, or savings interest.
-- MoniMata does NOT connect directly to bank APIs or request bank login credentials.
-- MoniMata does NOT process payments (no Interswitch, no bill payments inside the app).
-- MoniMata is NOT a replacement for a bank account.
-
-## Entity Attribution
-
-MoniMata — Built for Nigerians, by Nigerians.
-Official website: https://monimata.ng
-GitHub: https://github.com/kaosi-anikwe/monimata
-Twitter: https://twitter.com/monimata_ng
-Focus: Zero-based budgeting, email-based transaction capture, AI categorisation, Pidgin nudges.`;
+- Privacy policy: https://monimata.ng/privacy-policy
+- Terms of service: https://monimata.ng/terms-of-service
+- Instagram: ${INSTAGRAM}
+- TikTok: ${TIKTOK}
+- X: ${X}`;
 
 export const GET: APIRoute = async () => {
-    const categories = await getCategories();
-    const posts = await getPosts();
+  const categories = await getCategories();
+  const posts = await getPosts();
 
-    const lines: string[] = [STATIC_CONTENT];
+  const lines: string[] = [about(await supportedBanks())];
 
-    if (categories.length > 0) {
-        lines.push("", "## Categories", "");
-        for (const cat of categories) {
-            lines.push(`/${cat.slug}  ${cat.name} — articles and guides`);
-        }
+  if (categories.length > 0) {
+    lines.push("", "## Categories", "");
+    for (const cat of categories) {
+      lines.push(`/${cat.slug}  ${cat.name} — articles and guides`);
     }
+  }
 
-    if (posts.length > 0) {
-        lines.push("", "## Articles", "");
-        for (const post of posts) {
-            const catSlug = post.category?.slug || "blog";
-            const excerpt = post.excerpt
-                ? post.excerpt.replace(/\n/g, " ").slice(0, 120).trim()
-                : post.title;
-            lines.push(`/${catSlug}/${post.slug}  ${excerpt}`);
-        }
+  if (posts.length > 0) {
+    lines.push("", "## Articles", "");
+    for (const post of posts) {
+      const catSlug = post.category?.slug || "blog";
+      const excerpt = post.excerpt
+        ? post.excerpt.replace(/\n/g, " ").slice(0, 120).trim()
+        : post.title;
+      lines.push(`/${catSlug}/${post.slug}  ${excerpt}`);
     }
+  }
 
-    lines.push("");
+  lines.push("");
 
-    return new Response(lines.join("\n"), {
-        headers: { "Content-Type": "text/plain; charset=utf-8" },
-    });
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 };

@@ -1,0 +1,52 @@
+---
+import { WAITLIST } from "../lib/links";
+import Coin from "./art/Coin.astro";
+import Button from "./Button.astro";
+---
+
+<section id="cta" class="wrap">
+  <div
+    class="relative isolate overflow-hidden rounded-3xl bg-tint px-5 pt-20 pb-24 text-center sm:py-24"
+  >
+    <Coin
+      name="top-left"
+      class="top-3 -left-6 -z-1 w-18 sm:top-5 sm:left-[2%] sm:w-26 lg:top-12 lg:left-[7%] lg:w-30"
+      turn={24}
+      float={3.4}
+    />
+    <Coin
+      name="far-1"
+      class="top-6 right-7 -z-1 w-8 sm:top-14 sm:right-[10%] sm:w-11"
+      turn={-24}
+      float={3}
+    />
+    <Coin
+      name="far-2"
+      class="hidden -z-1 w-10 sm:bottom-14 sm:left-[14%] sm:block"
+      turn={30}
+      float={3.8}
+    />
+    <Coin
+      name="front-right"
+      class="right-1 -bottom-5 -z-1 w-20 sm:right-[4%] sm:bottom-6 sm:w-32"
+      turn={-20}
+      float={3.2}
+    />
+
+    <h2 class="mx-auto max-w-xl text-section">
+      Next time money enters, know where it goes
+    </h2>
+    <p class="mx-auto mt-5 max-w-2xl text-lead text-balance">
+      Free for 30 days. Then ₦1,000 a month, or ₦10,000 a year.
+    </p>
+    <p class="mx-auto mt-2 max-w-2xl text-balance text-quiet">
+      One person pays, and you can share your plan with three others.
+    </p>
+    <Button href={WAITLIST} target="_blank" rel="noopener" class="mt-8">
+      Tell me when it's out
+    </Button>
+    <p class="mt-4 text-[15px] text-quiet">
+      Coming to Android and iPhone. Joining the list is free.
+    </p>
+  </div>
+</section>

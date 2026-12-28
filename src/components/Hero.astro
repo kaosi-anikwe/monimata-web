@@ -1,56 +1,46 @@
 ---
-import { WAITLIST } from "../lib/links";
 import AlertAnswered from "./art/AlertAnswered.astro";
 import Button from "./Button.astro";
 ---
 
 <section class="overflow-x-clip">
   <div
-    class="wrap relative isolate grid gap-y-12 pt-8 pb-20 sm:pt-14 lg:grid-cols-[1fr_30rem] lg:items-center lg:gap-x-12 lg:pt-10 lg:pb-24"
+    class="wrap relative isolate grid gap-y-10 pt-4 pb-16 sm:pt-12 lg:grid-cols-[1fr_30rem] lg:items-center lg:gap-x-12 lg:pt-8 lg:pb-24"
   >
     <div>
-      <h1 class="text-hero">
-        Give every <span class="kobo">kobo</span> a job.
-      </h1>
-      <p class="mt-6 max-w-lg text-lead">
-        The open-source budgeting app built for Nigeria. Transactions captured
-        from bank alert emails, AI categorisation, and nudges in Pidgin.
+      <p class="font-medium">Budgeting app for Nigerians</p>
+      <h1 class="mt-2 text-hero sm:mt-3">Money entered. Where did it go?</h1>
+      <p class="mt-3 max-w-xl text-lead sm:mt-5">
+        MoniMata turns the alert emails from your bank into one clear picture:
+        where your money went, and what's left.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <Button
-          href={WAITLIST}
-          target="_blank"
-          rel="noopener"
-          class="w-full sm:w-auto">Join the waitlist</Button
-        >
-        <p class="text-[15px]">Coming soon to Android and iPhone</p>
+
+      <div
+        class="mt-5 sm:mt-8"
+        role="group"
+        aria-labelledby="know"
+        data-needs-js
+      >
+        <p id="know" class="text-lg leading-6 font-semibold">
+          Your last money, do you know where it went?
+        </p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <Button variant="second" class="max-sm:px-4.5" data-know="all"
+            >I know all of it</Button
+          >
+          <Button variant="second" class="max-sm:px-4.5" data-know="some"
+            >I know some</Button
+          >
+          <Button variant="second" class="max-sm:px-4.5" data-know="none"
+            >I can't even say</Button
+          >
+        </div>
       </div>
+
+      <p class="mt-4 text-[15px] sm:mt-5">
+        Not a loan app. It can't touch your money.
+      </p>
     </div>
     <AlertAnswered />
   </div>
 </section>
-
-<style>
-  /* Even a kobo gets the bar a category has: striped is spent, solid is left. */
-  .kobo {
-    position: relative;
-    display: inline-block;
-  }
-  .kobo::after {
-    content: "";
-    position: absolute;
-    right: 0.02em;
-    bottom: -0.06em;
-    left: 0.04em;
-    height: 0.1em;
-    border-radius: 1em;
-    background:
-      repeating-linear-gradient(
-          135deg,
-          var(--color-brand) 0 0.045em,
-          transparent 0.045em 0.09em
-        )
-        left / 60% 100% no-repeat,
-      linear-gradient(var(--color-brand) 0 0) right / 40.5% 100% no-repeat;
-  }
-</style>

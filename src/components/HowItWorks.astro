@@ -1,62 +1,62 @@
 ---
-import AccountCards from "./art/AccountCards.astro";
-import AssignCards from "./art/AssignCards.astro";
-import Captured from "./art/Captured.astro";
-import Welcome from "./art/Welcome.astro";
+import Forwarded from "./art/Forwarded.astro";
+import PlanCard from "./art/PlanCard.astro";
+import ReviewCard from "./art/ReviewCard.astro";
+import BankSearch from "./BankSearch.astro";
 
 const steps = [
   {
-    title: "Create your account",
-    desc: "Sign up with your email, Google or Apple. You can lock the app with your fingerprint or face.",
-    Picture: Welcome,
+    title: "Forward your bank alerts",
+    text: "We give you the Gmail filter and show you each step. You can do it on your phone. Just switch your browser to desktop mode.",
+    Picture: Forwarded,
   },
   {
-    title: "Add your banks",
-    desc: "Add your banks and transaction history. MoniMata shows exactly how much you have to assign.",
-    Picture: AccountCards,
+    title: "Confirm what each one was for",
+    text: "MoniMata suggests. You confirm it or change it.",
+    Picture: ReviewCard,
   },
   {
-    title: "Give every naira a job",
-    desc: "Assign your money to categories such as rent, food and transport. Set targets, and fill them in one tap.",
-    Picture: AssignCards,
-  },
-  {
-    title: "Track, capture & save",
-    desc: "Forward bank alert emails to capture transactions automatically, upload statements or receipts, and hit your savings targets.",
-    Picture: Captured,
+    title: "See what's left",
+    text: "For food, data, rent and everything else.",
+    Picture: PlanCard,
   },
 ];
 ---
 
-<section id="how-it-works" class="wrap py-16 sm:py-24">
-  <h2 class="text-section">How MoniMata works</h2>
-  <p class="mt-4 text-lead text-quiet">Get started in four simple steps</p>
+<section id="how-it-works" class="wrap pb-16 sm:pb-24">
+  <h2 class="text-section">Set it up once. After that, just check.</h2>
 
-  <ol
-    class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
-  >
+  <ol class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3 lg:mt-14">
     {
-      steps.map(({ title, desc, Picture }, i) => (
+      steps.map(({ title, text, Picture }, i) => (
         <li>
           <div class="scene">
-            <Picture />
+            <div>
+              <Picture />
+            </div>
           </div>
           <h3 class="mt-5 text-lg font-semibold">
             {i + 1}. {title}
           </h3>
-          <p class="mt-1.5 text-quiet">{desc}</p>
+          <p class="mt-1.5 text-quiet">{text}</p>
         </li>
       ))
     }
   </ol>
+  <p class="mt-10 max-w-2xl text-lg">
+    Not ready to set it up now? Start by adding your spending yourself, and do
+    the alerts later.
+  </p>
+
+  <BankSearch />
 </section>
 
 <style>
   /* The app's intro: white, with a haze of green coming down from the top. */
   .scene {
     display: grid;
-    place-items: center;
-    height: 15rem;
+    align-items: center;
+    height: 16rem;
     overflow: hidden;
     border: 1px solid var(--color-line);
     border-radius: 1.5rem;
@@ -66,7 +66,12 @@ const steps = [
       rgb(202 232 180 / 0)
     );
   }
-  .scene > :global(*) {
-    zoom: 0.82;
+  .scene > div {
+    width: 100%;
+    max-width: 24rem;
+    max-height: 100%;
+    margin-inline: auto;
+    padding: 1.75rem;
+    zoom: 0.8;
   }
 </style>

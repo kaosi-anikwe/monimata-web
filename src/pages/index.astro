@@ -1,104 +1,53 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import CantTouch from "../components/CantTouch.astro";
+import FinalAsk from "../components/FinalAsk.astro";
+import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import WhyMonimata from "../components/WhyMonimata.astro";
-import Features from "../components/Features.astro";
 import HowItWorks from "../components/HowItWorks.astro";
-import Gamification from "../components/Gamification.astro";
-import FAQ from "../components/FAQ.astro";
-import CTA from "../components/CTA.astro";
-import Footer from "../components/Footer.astro";
----
+import MoneyGap from "../components/MoneyGap.astro";
+import Questions from "../components/Questions.astro";
+import WhereItWent from "../components/WhereItWent.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { GITHUB, INSTAGRAM, TIKTOK, X } from "../lib/links";
 
-<BaseLayout
-  ogImage="/og/home.png"
-  glow="tall"
-  keywords="budgeting app Nigeria, zero-based budgeting Nigeria, personal finance app Nigeria, money management app Nigeria, save money Nigeria, track expenses Nigeria, naira budgeting, bank alert Nigeria, automatic transaction capture Nigeria, Nigerian budget planner, kobo budgeting, zero based budgeting, email bank alert budgeting, budget tracker Nigeria"
->
-  <Header />
-  <main id="main-content">
-    <Hero />
-    <WhyMonimata />
-    <Features />
-    <HowItWorks />
-    <Gamification />
-    <FAQ />
-    <CTA />
-  </main>
-  <Footer />
-  <script
-    type="application/ld+json"
-    set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+// The app itself isn't described here until people can get it from a store.
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
       name: "MoniMata",
+      legalName: "Desktop Technologies Limited",
       url: "https://monimata.ng",
       logo: "https://monimata.ng/images/logo-full.svg",
-      image: "https://monimata.ng/og/home.png",
       description:
-        "MoniMata is a zero-based budgeting app built for Nigerians, featuring automatic transaction capture from bank alert emails, receipt and statement import, AI-powered categorisation, and nudges in Pidgin.",
-      applicationCategory: "FinanceApplication",
-      operatingSystem: "iOS, Android",
-      featureList: [
-        "Zero-based budgeting",
-        "Email-based transaction capture",
-        "Statement PDF import",
-        "Receipt import",
-        "Pidgin nudges",
-        "AI transaction categorisation",
-        "Savings goals and targets",
-        "Repeating transactions",
-        "Open-source mobile app and API",
-      ],
-      audience: {
-        "@type": "Audience",
-        audienceType: "Nigerians",
-        geographicArea: {
-          "@type": "Country",
-          name: "Nigeria",
-        },
-      },
+        "A budgeting app for Nigerians. It turns bank alert emails into one clear picture of where your money went and what's left.",
+      address: { "@type": "PostalAddress", addressCountry: "NG" },
+      areaServed: "Nigeria",
+      sameAs: [X, INSTAGRAM, TIKTOK, GITHUB],
+    },
+    {
+      "@type": "WebSite",
+      name: "MoniMata",
+      url: "https://monimata.ng",
       inLanguage: "en-NG",
-      publisher: {
-        "@type": "Organization",
-        name: "MoniMata",
-        url: "https://monimata.ng",
-        sameAs: [
-          "https://twitter.com/monimata_ng",
-          "https://github.com/kaosi-anikwe/monimata",
-        ],
-      },
-    })}
-  />
-  <script
-    type="application/ld+json"
-    set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          name: "MoniMata",
-          url: "https://monimata.ng",
-          logo: "https://monimata.ng/images/logo-full.svg",
-          description:
-            "Open-source zero-based budgeting app built for Nigerians.",
-          address: {
-            "@type": "PostalAddress",
-            addressCountry: "NG",
-          },
-          areaServed: "Nigeria",
-          sameAs: [
-            "https://twitter.com/monimata_ng",
-            "https://github.com/kaosi-anikwe/monimata",
-          ],
-        },
-        {
-          "@type": "WebSite",
-          name: "MoniMata",
-          url: "https://monimata.ng",
-        },
-      ],
-    })}
-  />
+    },
+  ],
+};
+---
+
+<BaseLayout ogImage="/og/home.png" glow="tall">
+  <Header beside="button" />
+  <main id="main-content">
+    <Hero />
+    <MoneyGap />
+    <WhereItWent />
+    <CantTouch />
+    <HowItWorks />
+    <Questions />
+    <FinalAsk />
+  </main>
+  <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(data)} />
 </BaseLayout>

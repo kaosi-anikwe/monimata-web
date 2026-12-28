@@ -188,8 +188,8 @@ export async function generateOgImage(
       picture(LOGO, 239, 52),
       box(
         {
-          maxWidth: home ? 540 : 720,
-          fontSize: home ? 84 : title.length > 60 ? 56 : 68,
+          maxWidth: home ? 560 : 720,
+          fontSize: title.length > 60 ? 56 : 68,
           fontWeight: 600,
           letterSpacing: "-0.03em",
           lineHeight: 1.1,

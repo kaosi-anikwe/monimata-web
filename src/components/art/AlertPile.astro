@@ -1,0 +1,53 @@
+---
+/**
+ * The example month as a bank sends it: twelve alerts on top of each other.
+ * They stay grey, because the colour belongs to MoniMata's side.
+ */
+import { alerts, naira } from "../../lib/example";
+
+// Where each one lies: how far across the room it has to move in, how far
+// down in %, and how it leans.
+const spots = [
+  [0, 4, -5],
+  [0.9, 0, 4],
+  [0.4, 13, -2],
+  [1, 20, 6],
+  [0.05, 27, 3],
+  [0.7, 33, -4],
+  [0.15, 44, -6],
+  [0.95, 46, 3],
+  [0.5, 55, 2],
+  [0, 64, -3],
+  [0.9, 68, -5],
+  [0.35, 77, 4],
+];
+---
+
+<div
+  class="relative mx-auto h-92 w-full max-w-sm text-quiet [--card:11.5rem] lg:h-108 xl:max-w-md xl:[--card:13rem]"
+  role="img"
+  aria-label="Twelve bank alert emails in a pile. Some don't say who was paid."
+>
+  {
+    alerts.map(({ day, amount, name }, i) => {
+      const [x, y, turn] = spots[i];
+      return (
+        <div
+          class="absolute w-(--card) rounded-xl border border-line bg-white px-3 py-2.5 text-xs leading-4.5 shadow-art xl:text-[13px]"
+          style={{
+            left: `calc((100% - var(--card)) * ${x})`,
+            top: `${y}%`,
+            rotate: `${turn}deg`,
+          }}
+        >
+          <p class="flex justify-between gap-2 font-semibold">
+            {amount > 0 ? "Credit" : "Debit"} alert
+            <span class="font-normal">{day} Dec</span>
+          </p>
+          <p class="money mt-1">Amount: {naira(Math.abs(amount), true)}</p>
+          <p class="truncate">Details: {name ?? "–"}</p>
+        </div>
+      );
+    })
+  }
+</div>

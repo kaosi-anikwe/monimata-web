@@ -1,0 +1,69 @@
+---
+/** The example month twice: as alerts, then as the app shows it. */
+import { Picture } from "astro:assets";
+import groceries from "../assets/images/app/groceries.png";
+import plan from "../assets/images/app/plan.png";
+import AlertPile from "./art/AlertPile.astro";
+
+// The bottom of each screen goes below the section's edge.
+const screen =
+  "h-auto w-full rounded-t-3xl border border-b-0 border-line bg-white shadow-art";
+---
+
+<section
+  id="where-it-went"
+  class="-scroll-mt-8 overflow-hidden bg-tint pt-16 sm:pt-24"
+>
+  <div class="wrap">
+    <h2 class="text-section">Your alerts, but now they make sense</h2>
+    <div class="mt-6 grid gap-x-12 gap-y-5 lg:mt-8 lg:grid-cols-2">
+      <div>
+        <h3 class="text-lg font-semibold">Check what's left before you pay</h3>
+        <p class="mt-1.5 max-w-lg text-quiet">
+          An alert tells you ₦5,000 has gone. MoniMata also tells you there's
+          ₦35,000 left for groceries this month.
+        </p>
+      </div>
+      <p class="max-w-lg text-lg font-semibold">
+        You decide what your money is for. MoniMata keeps the count.
+      </p>
+    </div>
+
+    <div
+      class="mt-12 grid items-end gap-y-8 lg:mt-16 lg:grid-cols-[1fr_auto] lg:gap-x-12"
+    >
+      <figure class="lg:pb-16">
+        <AlertPile />
+        <figcaption class="mt-6 text-center text-sm text-quiet">
+          One month of alerts. Example.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <figcaption class="mb-5 text-center text-sm text-quiet lg:mb-6">
+          The same month in MoniMata. Example.
+        </figcaption>
+        <div class="flex items-end justify-center gap-6">
+          <Picture
+            src={plan}
+            alt="The Plan in MoniMata. Food & Groceries: ₦45,000 spent, ₦35,000 left. Transport: ₦18,000 spent, ₦12,000 left. Airtime & Data: ₦3,000 overspent."
+            formats={["avif", "webp"]}
+            widths={[300, 600, 900]}
+            sizes="300px"
+            pictureAttributes={{ class: "w-75 min-w-0 sm:shrink-0" }}
+            class={screen}
+          />
+          <Picture
+            src={groceries}
+            alt="Food & Groceries opened: four purchases, from ₦18,500 on 2 December to ₦5,000 on 19 December."
+            formats={["avif", "webp"]}
+            widths={[260, 520, 780]}
+            sizes="260px"
+            pictureAttributes={{ class: "hidden w-65 shrink-0 sm:block" }}
+            class={screen}
+          />
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

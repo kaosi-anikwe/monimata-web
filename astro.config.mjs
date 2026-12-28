@@ -6,8 +6,13 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://monimata.ng",
-  // Invites are only for whoever was sent one.
-  integrations: [sitemap({ filter: (page) => !page.includes("/join") })],
+  // Invites are only for whoever was sent one, and the page for posts is the
+  // homepage in short.
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(join|where-did-my-money-go)/.test(page),
+    }),
+  ],
   fonts: [
     {
       // The app's font, with a naira sign added: Manrope has none, so phones

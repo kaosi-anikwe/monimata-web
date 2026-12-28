@@ -108,14 +108,3 @@ export async function getPostSlugs() {
     `*[_type == "post"]{ "slug": slug.current, "categorySlug": category->slug.current }`
   );
 }
-
-// ─── FAQs ───
-
-// Some answers are only for people already using the app, in its Help. One
-// that doesn't say is shown.
-export async function getFAQs() {
-  if (!sanityClient) return null;
-  return sanityClient.fetch(
-    `*[_type == "faq" && showOnWebsite != false] | order(order asc){ question, answer }`
-  );
-}

@@ -9,7 +9,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
     return [
         {
             params: { path: "home" },
-            props: { title: "Give every kobo a job.", home: true },
+            props: { title: "Money entered. Where did it go?", home: true },
+        },
+        {
+            params: { path: "where-did-my-money-go" },
+            props: {
+                title: "Your last money, do you know where it went?",
+                home: true,
+            },
         },
         {
             params: { path: "privacy-policy" },
