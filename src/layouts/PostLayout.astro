@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import BackLink from "../components/BackLink.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Tags from "../components/Tags.astro";
 import { urlFor } from "../lib/sanity";
 
 interface Heading {
@@ -63,136 +65,89 @@ const backLabel = category?.name ?? "Home";
   ogImage={coverUrl || `/og/${category?.slug}/${Astro.params.slug}.png`}
 >
   <Header />
-  <main id="main-content" class="min-h-screen bg-bg">
-    <!-- Back nav -->
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-6">
-      <a
-        href={backHref}
-        class="inline-flex items-center gap-1.5 text-sm text-text-body hover:text-primary-dark transition"
-      >
-        <svg
-          class="w-4 h-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M15 19l-7-7 7-7"></path>
-        </svg>
-        {backLabel}
-      </a>
-    </div>
+  <main id="main-content" class="wrap pt-4 pb-12 sm:pt-8 sm:pb-20">
+    <BackLink href={backHref} label={backLabel} />
 
-    <!-- Article header -->
-    <header class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-10 pt-8 pb-6">
-      {
-        tags.length > 0 && (
-          <div class="flex flex-wrap gap-2 mb-4">
-            {tags.map((tag: string) => (
-              <span class="inline-block bg-accent/10 text-primary-dark rounded-full px-3 py-1 text-xs font-medium">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )
-      }
+    <header class="mt-6 max-w-3xl">
+      {tags.length > 0 && <Tags tags={tags} class="mb-5" />}
+      <h1 class="text-title">{title}</h1>
+      {excerpt && <p class="mt-5 text-lead text-quiet">{excerpt}</p>}
 
-      <h1
-        class="text-text-heading text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight"
-      >
-        {title}
-      </h1>
-
-      {
-        excerpt && (
-          <p class="mt-4 text-text-body text-lg leading-relaxed">{excerpt}</p>
-        )
-      }
-
-      <div class="mt-6 flex items-center gap-4 text-sm text-text-muted">
+      <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
         {
           author && (
             <div class="flex items-center gap-3">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
-                  alt={author.name}
-                  class="w-10 h-10 rounded-full object-cover"
+                  alt=""
+                  width="80"
+                  height="80"
+                  class="size-10 rounded-full object-cover"
                 />
               ) : (
-                <div class="w-10 h-10 rounded-full bg-primary-dark/10 flex items-center justify-center text-primary-dark font-semibold text-sm">
+                <span class="grid size-10 place-items-center rounded-full bg-lime font-semibold">
                   {author.name.charAt(0)}
-                </div>
+                </span>
               )}
-              <div>
-                <div class="font-semibold text-text-heading">{author.name}</div>
-                {author.role && (
-                  <div class="text-xs text-text-muted">{author.role}</div>
-                )}
+              <div class="leading-snug">
+                <p class="font-medium">{author.name}</p>
+                {author.role && <p class="text-sm text-quiet">{author.role}</p>}
               </div>
             </div>
           )
         }
-        <span class="text-text-subtle">·</span>
-        <time datetime={publishedAt}>{formattedDate}</time>
+        <time datetime={publishedAt} class="text-sm text-quiet">
+          {formattedDate}
+        </time>
       </div>
     </header>
 
-    {
-      coverUrl && (
-        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10 mb-10">
-          <img
-            src={coverUrl}
-            alt={mainImage?.alt || title}
-            class="w-full rounded-2xl object-cover max-h-120"
-          />
-        </div>
-      )
-    }
-
-    <!-- Main content + TOC sidebar -->
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pb-20">
-      <div class="flex gap-10 lg:gap-16 relative">
-        <!-- Article body -->
-        <article
-          id="article-body"
-          class="prose-article min-w-0 flex-1 max-w-3xl"
-        >
-          <slot />
-        </article>
-
-        <!-- TOC sidebar -->
+    <div
+      class="mt-10 grid gap-16 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20"
+    >
+      <article id="article-body" class="prose-article max-w-read">
         {
-          headings.length > 0 && (
-            <aside class="hidden lg:block w-64 shrink-0">
-              <nav id="toc" class="sticky top-24">
-                <div class="text-xs font-semibold text-text-muted uppercase tracking-wider mb-4">
-                  On this page
-                </div>
-                <ul class="flex flex-col gap-1 border-l border-primary-darker/10">
-                  {headings.map((h: Heading) => (
-                    <li>
-                      <a
-                        href={`#${h.key}`}
-                        class:list={[
-                          "toc-link block py-1.5 text-sm transition-colors border-l-2 -ml-px",
-                          h.level === "h3" ? "pl-6" : "pl-4",
-                        ]}
-                        data-heading-key={h.key}
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </aside>
+          coverUrl && (
+            <img
+              src={coverUrl}
+              alt={mainImage?.alt || title}
+              width="1200"
+              height="630"
+              class="cover"
+            />
           )
         }
-      </div>
+        <slot />
+      </article>
+
+      {
+        headings.length > 0 && (
+          <aside class="hidden lg:block">
+            <nav id="toc" aria-labelledby="toc-title" class="sticky top-28">
+              <h2 id="toc-title" class="text-sm font-semibold">
+                On this page
+              </h2>
+              <ul class="mt-3 border-l border-line">
+                {headings.map((h: Heading) => (
+                  <li>
+                    <a
+                      href={`#${h.key}`}
+                      class:list={[
+                        "toc-link -ml-px block border-l-2 border-transparent py-1.5 text-sm text-quiet transition-colors duration-150 hover:text-ink",
+                        h.level === "h3" ? "pl-7" : "pl-4",
+                      ]}
+                      data-heading-key={h.key}
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </aside>
+        )
+      }
     </div>
   </main>
   <Footer />
@@ -224,41 +179,39 @@ const backLabel = category?.name ?? "Home";
   /* ── Article typography ── */
   .prose-article {
     font-size: 1.0625rem;
-    line-height: 1.8;
-    color: var(--color-text-faq-answer);
+    line-height: 1.75;
   }
 
   .prose-article > * + * {
     margin-top: 1.5em;
   }
 
-  .prose-article h2 {
-    font-size: 1.625rem;
-    font-weight: 700;
-    color: var(--color-text-heading);
-    margin-top: 2.5em;
-    margin-bottom: 0.75em;
+  .prose-article h2,
+  .prose-article h3,
+  .prose-article h4 {
+    font-weight: 600;
     line-height: 1.3;
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .prose-article h2 {
+    margin-top: 2em;
+    margin-bottom: 0.6em;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
   }
 
   .prose-article h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--color-text-heading);
-    margin-top: 2em;
+    margin-top: 1.75em;
     margin-bottom: 0.5em;
-    line-height: 1.4;
-    scroll-margin-top: 6rem;
+    font-size: 1.3125rem;
+    letter-spacing: -0.01em;
   }
 
   .prose-article h4 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--color-text-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
-    scroll-margin-top: 6rem;
+    font-size: 1.125rem;
   }
 
   .prose-article p {
@@ -274,19 +227,20 @@ const backLabel = category?.name ?? "Home";
   }
 
   .prose-article a {
-    color: var(--color-primary);
+    color: var(--color-brand);
     text-decoration: underline;
-    text-underline-offset: 2px;
-    transition: color 0.15s;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
-  .prose-article a:hover {
-    color: var(--color-primary-dark);
+  @media (hover: hover) {
+    .prose-article a:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
   .prose-article strong {
-    font-weight: 700;
-    color: var(--color-text-heading);
+    font-weight: 600;
   }
 
   .prose-article em {
@@ -294,22 +248,17 @@ const backLabel = category?.name ?? "Home";
   }
 
   .prose-article code:not(pre code) {
-    background: var(--color-bg-subtle);
     padding: 0.15em 0.4em;
-    border-radius: 0.25rem;
+    border-radius: 0.375rem;
+    background: var(--color-track);
+    font-family: var(--font-mono);
     font-size: 0.875em;
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-    color: var(--color-primary-dark);
   }
 
   .prose-article blockquote {
-    border-left: 3px solid var(--color-accent);
     padding: 0.75em 1.25em;
-    margin-left: 0;
-    margin-right: 0;
-    background: var(--color-accent) / 5;
-    color: var(--color-text-body);
-    font-style: italic;
+    border-left: 3px solid var(--color-lime);
+    color: var(--color-quiet);
   }
 
   .prose-article ul,
@@ -330,106 +279,106 @@ const backLabel = category?.name ?? "Home";
     margin-bottom: 0.375em;
   }
 
+  .prose-article ul > li::marker {
+    color: var(--color-line-strong);
+  }
+
   .prose-article li > ul,
   .prose-article li > ol {
     margin-top: 0.375em;
   }
 
   .prose-article img {
-    border-radius: 0.75rem;
     max-width: 100%;
     height: auto;
+    border-radius: 1rem;
+  }
+
+  .prose-article .cover {
+    width: 100%;
+    margin-bottom: 2.5rem;
+    border-radius: 1.5rem;
   }
 
   .prose-article figure {
     margin: 2em 0;
   }
 
-  .prose-article figcaption {
-    text-align: center;
+  .prose-article figcaption,
+  .prose-article .video-caption {
+    margin-top: 0.75em;
+    color: var(--color-quiet);
     font-size: 0.875rem;
-    color: var(--color-text-muted);
-    margin-top: 0.5em;
+    text-align: center;
   }
 
   .prose-article hr {
-    border: none;
-    border-top: 1px solid var(--color-primary-darker) / 10;
     margin: 2.5em 0;
+    border: none;
+    border-top: 1px solid var(--color-line);
   }
 
   /* Code blocks */
   .prose-article .code-block {
     margin: 1.5em 0;
-    border-radius: 0.75rem;
     overflow: hidden;
+    border-radius: 1rem;
   }
 
   .prose-article .code-block-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.5rem 1rem;
-    background: #1e1e2e;
+    padding: 0.5rem 1.25rem;
+    background: var(--color-button);
+    color: rgb(255 255 255 / 0.65);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.5);
-    font-family: ui-monospace, SFMono-Regular, monospace;
   }
 
   .prose-article .code-block pre {
     margin: 0;
     padding: 1rem 1.25rem;
     overflow-x: auto;
+    font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.6;
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-    border-radius: 0;
   }
 
-  .prose-article .code-block .shiki {
-    border-radius: 0;
-  }
-
-  /* Callouts */
+  /* Callouts: only a warning has a colour of its own, the app's amber. */
   .prose-article .callout {
-    border-radius: 0.75rem;
-    padding: 1rem 1.25rem;
-    margin: 1.5em 0;
     display: flex;
     gap: 0.75rem;
-    font-size: 0.9375rem;
+    margin: 1.5em 0;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--color-subtle);
+    font-size: 1rem;
     line-height: 1.6;
-  }
-
-  .prose-article .callout-info {
-    background: #eff6ff;
-    border-left: 3px solid #3b82f6;
-    color: #1e40af;
-  }
-
-  .prose-article .callout-warning {
-    background: #fefce8;
-    border-left: 3px solid #eab308;
-    color: #854d0e;
   }
 
   .prose-article .callout-tip {
-    background: #f0fdf4;
-    border-left: 3px solid var(--color-accent);
-    color: var(--color-primary-dark);
+    background: var(--color-tint);
   }
 
-  .prose-article .callout-note {
-    background: var(--color-bg-subtle);
-    border-left: 3px solid var(--color-text-muted);
-    color: var(--color-text-body);
+  .prose-article .callout-warning {
+    background: var(--color-warning-tint);
   }
 
   .prose-article .callout-icon {
     flex-shrink: 0;
     width: 1.25rem;
     height: 1.25rem;
-    margin-top: 0.125rem;
+    margin-top: 0.175rem;
+    color: var(--color-quiet);
+  }
+
+  .prose-article .callout-tip .callout-icon {
+    color: var(--color-brand);
+  }
+
+  .prose-article .callout-warning .callout-icon {
+    color: var(--color-warning);
   }
 
   /* Video embeds */
@@ -440,31 +389,15 @@ const backLabel = category?.name ?? "Home";
   .prose-article .video-embed iframe {
     width: 100%;
     aspect-ratio: 16/9;
-    border-radius: 0.75rem;
     border: none;
+    border-radius: 1rem;
   }
 
-  .prose-article .video-caption {
-    text-align: center;
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-    margin-top: 0.5em;
-  }
-
-  /* ── TOC link states ── */
-  .toc-link {
-    color: var(--color-text-muted);
-    border-color: transparent;
-  }
-
-  .toc-link:hover {
-    color: var(--color-text-heading);
-  }
-
+  /* The heading being read */
   .toc-link.active {
-    color: var(--color-primary-dark);
-    border-color: var(--color-primary-dark);
-    font-weight: 600;
+    border-color: var(--color-lime);
+    color: var(--color-ink);
+    font-weight: 500;
   }
 </style>
 

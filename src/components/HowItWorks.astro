@@ -1,86 +1,72 @@
 ---
+import AccountCards from "./art/AccountCards.astro";
+import AssignCards from "./art/AssignCards.astro";
+import Captured from "./art/Captured.astro";
+import Welcome from "./art/Welcome.astro";
+
 const steps = [
   {
-    n: "1",
     title: "Create your account",
     desc: "Sign up with your email, Google or Apple. You can lock the app with your fingerprint or face.",
-    bg: "var(--color-card-pink)",
+    Picture: Welcome,
   },
   {
-    n: "2",
-    title: "Add your Banks",
+    title: "Add your banks",
     desc: "Add your banks and transaction history. MoniMata shows exactly how much you have to assign.",
-    bg: "var(--color-card-green-light)",
+    Picture: AccountCards,
   },
   {
-    n: "3",
     title: "Give every naira a job",
     desc: "Assign your money to categories such as rent, food and transport. Set targets, and fill them in one tap.",
-    bg: "var(--color-card-lavender)",
+    Picture: AssignCards,
   },
   {
-    n: "4",
     title: "Track, capture & save",
     desc: "Forward bank alert emails to capture transactions automatically, upload statements or receipts, and hit your savings targets.",
-    bg: "var(--color-card-lemon)",
+    Picture: Captured,
   },
 ];
-
-import { Image } from "astro:assets";
-import howItWorksMain from "../assets/images/how-it-works-main.png";
-import howItWorksOverlay from "../assets/images/how-it-works-overlay.png";
 ---
 
-<section id="how-it-works" class="w-full bg-bg">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <h2 class="text-text-heading text-3xl sm:text-4xl font-semibold">
-        How MoniMata works
-      </h2>
-      <p class="mt-3 text-text-body text-base">
-        Get started in four simple steps
-      </p>
-    </div>
+<section id="how-it-works" class="wrap py-16 sm:py-24">
+  <h2 class="text-section">How MoniMata works</h2>
+  <p class="mt-4 text-lead text-quiet">Get started in four simple steps</p>
 
-    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-      <div class="relative pb-8 sm:pb-12">
-        <Image
-          src={howItWorksMain}
-          alt="How MoniMata zero-based budgeting works"
-          class="w-full rounded-3xl object-cover"
-        />
-        <Image
-          src={howItWorksOverlay}
-          alt="Sample budget breakdown"
-          class="hidden sm:block absolute -bottom-10 left-4 lg:left-8 w-60 lg:w-80 shadow-xl"
-        />
-      </div>
-
-      <ol class="relative flex flex-col gap-8">
-        <span
-          class="hidden sm:block absolute left-6 top-6 bottom-6 w-px bg-line-connector"
-          aria-hidden="true"></span>
-        {
-          steps.map((s) => (
-            <li class="flex gap-4 items-start relative">
-              <div
-                class="shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-primary-darker font-semibold text-lg z-10"
-                style={`background:${s.bg}`}
-              >
-                {s.n}
-              </div>
-              <div>
-                <h3 class="text-text-heading text-lg font-semibold">
-                  {s.title}
-                </h3>
-                <p class="mt-1 text-text-subtle text-sm leading-relaxed">
-                  {s.desc}
-                </p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </div>
+  <ol
+    class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
+  >
+    {
+      steps.map(({ title, desc, Picture }, i) => (
+        <li>
+          <div class="scene">
+            <Picture />
+          </div>
+          <h3 class="mt-5 text-lg font-semibold">
+            {i + 1}. {title}
+          </h3>
+          <p class="mt-1.5 text-quiet">{desc}</p>
+        </li>
+      ))
+    }
+  </ol>
 </section>
+
+<style>
+  /* The app's intro: white, with a haze of green coming down from the top. */
+  .scene {
+    display: grid;
+    place-items: center;
+    height: 15rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: radial-gradient(
+      ellipse 85% 75% at 50% 0,
+      rgb(202 232 180 / 0.8) 10%,
+      rgb(202 232 180 / 0)
+    );
+  }
+  .scene > :global(*) {
+    zoom: 0.82;
+  }
+</style>

@@ -6,7 +6,7 @@ import LegalText from "../components/LegalText.astro";
 
 // Written from what the app, the API, the auth hub and the email worker store
 // and send. A change to any of those that adds to it belongs here too.
-const updated = "27 December 2026";
+const updated = "29 December 2026";
 ---
 
 <BaseLayout
@@ -15,12 +15,10 @@ const updated = "27 December 2026";
   ogImage="/og/privacy-policy.png"
 >
   <Header />
-  <main id="main-content" class="pt-30 pb-20">
+  <main id="main-content" class="wrap reading">
     <LegalText>
-      <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-4">
-        Privacy Policy
-      </h1>
-      <p class="text-sm text-text-muted mb-10">Last updated: {updated}</p>
+      <h1 class="text-title">Privacy Policy</h1>
+      <p class="mt-4 mb-10 text-quiet">Last updated: {updated}</p>
 
       <p>
         MoniMata helps you plan your money, so it holds some of the most private
@@ -290,10 +288,10 @@ const updated = "27 December 2026";
 
       <h2>9. This website</h2>
       <p>
-        It has no ads or tracking cookies. Its fonts come from Google, the
-        pictures in its guides from Sanity and their videos from YouTube, so
-        those companies see your IP address when your browser loads them. The
-        waitlist is a form on Notion, which keeps what you type there for us.
+        It has no ads or tracking cookies. The pictures in its guides come from
+        Sanity and their videos from YouTube, so those companies see your IP
+        address when your browser loads them. The waitlist is a form on Notion,
+        which keeps what you type there for us.
         The page for
         <a href="/delete-account">deleting your account</a> sends your email and code
         to us, and nowhere else.

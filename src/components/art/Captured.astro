@@ -1,0 +1,28 @@
+---
+/** The three ways a transaction gets in without typing it. */
+import Chip from "./Chip.astro";
+---
+
+<div class="flex flex-col items-start gap-4" aria-hidden="true">
+  <Chip
+    icon="Mail01"
+    title="Alert email"
+    text="₦5,000 added"
+    tone="done"
+    turn={-4}
+  />
+  <Chip
+    icon="Receipt"
+    title="Receipt"
+    text="₦1,000 added"
+    class="ml-19"
+    turn={3}
+  />
+  <Chip
+    icon="File06"
+    title="Statement"
+    text="12 transactions added"
+    class="ml-3"
+    turn={-2}
+  />
+</div>

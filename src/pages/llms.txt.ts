@@ -17,7 +17,7 @@ MoniMata helps users practise zero-based budgeting — assigning every naira of 
 4. **Receipts** — share or upload a receipt from a bank app; MoniMata fills in the transaction for the user to check. Some banks so far.
 5. **Manual Transaction Entry** — quick-add for cash payments and anything else, with or without internet.
 6. **Transaction Categorisation** — MoniMata learns from the user's own choices and suggests a category; the user confirms it. An optional Gemini, OpenAI or Claude key of the user's own covers what it can't place.
-7. **Pidgin-Language Nudges** — culturally relevant alerts like "Oga, your food budget don finish o! 3 days remain."
+7. **Pidgin-Language Nudges** — alerts in the way Nigerians talk, like "Airtime & Data. E don pass by ₦3,000 this month."
 8. **Targets** — give a category an amount and a date (e.g. "New Phone", "Emergency Fund"), see the progress, and fill targets in one tap.
 9. **Repeating Transactions** — set up rent, subscriptions and other repeats once; MoniMata adds each one and shows what's next.
 10. **Partly Offline** — the plan, accounts and transactions can be read without internet, and a transaction added offline is sent later. Other changes need a connection.

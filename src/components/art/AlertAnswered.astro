@@ -1,0 +1,152 @@
+---
+/**
+ * The first picture on the page: a bank's alert lands, then MoniMata says what
+ * it means. It plays once. Day 19 of the example month.
+ */
+import AlertCard from "./AlertCard.astro";
+import Coin from "./Coin.astro";
+import Notification from "./Notification.astro";
+---
+
+<div
+  class="answered"
+  role="img"
+  aria-label="A bank alert says ₦5,000 has gone. MoniMata answers: Food & Groceries? ₦35,000 left this month."
+>
+  <Coin
+    name="top-left"
+    class="hidden w-26 lg:block lg:-top-4 lg:-left-10"
+    turn={24}
+    float={3.4}
+  />
+  <Coin
+    name="far-1"
+    class="top-1 right-3 w-8 lg:top-1 lg:right-8 lg:w-10"
+    turn={-24}
+    float={3}
+  />
+  <Coin
+    name="far-2"
+    class="hidden w-11 lg:block lg:top-83 lg:-left-1"
+    turn={30}
+    float={3.8}
+  />
+
+  <div class="card alert">
+    <AlertCard
+      kind="Debit alert"
+      time="2:14 PM"
+      rows={[
+        ["Amount", "₦5,000.00"],
+        ["Details", "POS Mama Nkechi Stores"],
+        ["Balance", "₦179,300.00"],
+      ]}
+    />
+  </div>
+  <div class="card answer">
+    <Notification
+      title="₦5,000.00 at Mama Nkechi Stores"
+      text="Food & Groceries? ₦35,000.00 left this month."
+      actions={["Confirm", "Change"]}
+    />
+  </div>
+
+  <Coin
+    name="front-left"
+    class="hidden w-30 lg:block lg:top-99 lg:left-8"
+    turn={18}
+    float={3.6}
+  />
+  <Coin
+    name="front-right"
+    class="-right-4 -bottom-9 w-17 lg:top-91 lg:right-0 lg:bottom-auto lg:w-28"
+    turn={-20}
+    float={3.2}
+  />
+</div>
+
+<style>
+  .answered {
+    position: relative;
+    width: 100%;
+    max-width: 22rem;
+    height: 17.5rem;
+  }
+  /* The app's second glow, behind the picture. */
+  .answered::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 50% auto auto 50%;
+    width: 25rem;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(
+      circle closest-side,
+      var(--color-glow-spot) 25%,
+      rgb(208 255 149 / 0)
+    );
+  }
+
+  .card {
+    position: absolute;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-art);
+  }
+  .alert {
+    top: 0;
+    left: 0;
+    border-radius: 1rem;
+    rotate: -4deg;
+  }
+  .answer {
+    top: 9.5rem;
+    right: 0;
+    max-width: 100%;
+    rotate: 2deg;
+  }
+
+  @media (min-width: 64rem) {
+    .answered {
+      max-width: none;
+      height: 30rem;
+    }
+    .answered::before {
+      width: 47rem;
+    }
+    .card {
+      zoom: 1.22;
+    }
+    .alert {
+      top: 2.5rem;
+      left: 1.5rem;
+      rotate: -5deg;
+    }
+    .answer {
+      top: 12.75rem;
+      right: 0;
+      rotate: 2.5deg;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .alert {
+      animation: land 600ms 150ms var(--ease-out) both;
+    }
+    .answer {
+      animation: answer 600ms 900ms var(--ease-out) both;
+    }
+  }
+  @keyframes land {
+    from {
+      opacity: 0;
+      transform: translateY(-2.5rem) rotate(-6deg) scale(0.96);
+    }
+  }
+  @keyframes answer {
+    from {
+      opacity: 0;
+      transform: translateY(2rem) rotate(4deg) scale(0.95);
+    }
+  }
+</style>

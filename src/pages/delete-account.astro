@@ -2,16 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
 
+// The app's field: its label stays inside the box, over what's typed.
 const field =
-  "w-full rounded-xl border border-black/15 bg-bg-white px-4 py-3 text-base text-text-body placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition";
-const label = "block text-sm font-medium text-text-heading mb-2";
-const link =
-  "text-primary underline underline-offset-2 hover:opacity-70 transition";
-const primary =
-  "w-full rounded-xl bg-primary-darker hover:opacity-90 disabled:opacity-50 text-white font-semibold text-sm py-3.5 transition cursor-pointer disabled:cursor-default";
-const danger =
-  "w-full rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-semibold text-sm py-3.5 transition cursor-pointer disabled:cursor-default";
+  "relative flex min-h-15 flex-col justify-center gap-0.5 rounded-xl border border-line bg-white px-4 py-2 transition-colors duration-150 focus-within:border-brand";
+const label = "text-xs text-quiet";
+const input =
+  "w-full bg-transparent text-base placeholder:text-quiet focus:outline-none";
 
 // The same reasons as the app's page, in the auth hub's words.
 const reasons = [
@@ -31,12 +30,10 @@ const reasons = [
   description="Delete your MoniMata account and everything in it, with a code sent to your email. You don't need the app."
 >
   <Header />
-  <main id="main-content" class="pt-30 pb-20">
-    <div class="max-w-200 mx-auto px-8">
-      <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-4">
-        Delete your account
-      </h1>
-      <p class="text-text-body leading-[1.7] mb-10 max-w-2xl">
+  <main id="main-content">
+    <div class="wrap reading">
+      <h1 class="text-title">Delete your account</h1>
+      <p class="mt-5 mb-10 text-lead text-quiet">
         This deletes your MoniMata account and everything in it, at once. It
         can't be undone. If you have the app, you can do the same there: open
         Profile, then Delete account, where you can also export your
@@ -44,19 +41,19 @@ const reasons = [
       </p>
 
       <div
-        class="max-w-lg rounded-2xl border border-black/10 bg-bg-white p-6 mb-14"
+        class="mb-16 max-w-lg rounded-3xl border border-line bg-white p-5 sm:p-6"
       >
         <noscript>
-          <p class="text-sm text-text-body leading-[1.6] mb-4">
+          <p class="mb-4">
             This form needs JavaScript. Without it, email
-            <a href="mailto:support@monimata.ng" class={link}
+            <a href="mailto:support@monimata.ng" class="link"
               >support@monimata.ng</a
             > from the address on your account.
           </p>
         </noscript>
 
-        <form id="email-step" class="space-y-5">
-          <div>
+        <form id="email-step" class="space-y-4">
+          <div class={field}>
             <label for="email" class={label}>Your account's email</label>
             <input
               type="email"
@@ -65,18 +62,19 @@ const reasons = [
               required
               autocomplete="email"
               placeholder="you@example.com"
-              class={field}
+              class={input}
             />
           </div>
-          <button type="submit" class={primary}>Email me a code</button>
+          <Button type="submit" class="w-full">Email me a code</Button>
         </form>
 
-        <form id="code-step" class="space-y-5" hidden>
-          <p class="text-sm text-text-body leading-[1.6]">
-            If <strong id="sent-to" class="wrap-anywhere"></strong> has a MoniMata
-            account, a 6-digit code is on its way. It works for 10 minutes.
+        <form id="code-step" class="space-y-4" hidden>
+          <p>
+            If <strong id="sent-to" class="font-semibold wrap-anywhere"
+            ></strong> has a MoniMata account, a 6-digit code is on its way. It works
+            for 10 minutes.
           </p>
-          <div>
+          <div class={field}>
             <label for="code" class={label}>Code</label>
             <input
               type="text"
@@ -88,30 +86,39 @@ const reasons = [
               pattern="[0-9]{6}"
               maxlength="6"
               title="The 6 digits from the email"
-              class={field}
+              class={input}
             />
           </div>
           <div>
-            <label for="reason" class={label}>
-              Why are you leaving?
-              <span class="text-text-muted font-normal">(optional)</span>
-            </label>
-            <select id="reason" name="reason" class={field}>
-              {
-                reasons.map(([value, text]) => (
-                  <option value={value}>{text}</option>
-                ))
-              }
-            </select>
-            <p class="mt-1.5 text-xs text-text-muted">
-              We only count the answers.
-            </p>
+            <div class={field}>
+              <label for="reason" class={label}>
+                Why are you leaving? (optional)
+              </label>
+              <select
+                id="reason"
+                name="reason"
+                class={`${input} cursor-pointer appearance-none pr-8`}
+              >
+                {
+                  reasons.map(([value, text]) => (
+                    <option value={value}>{text}</option>
+                  ))
+                }
+              </select>
+              <Icon
+                name="ChevronDown"
+                class="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-quiet"
+              />
+            </div>
+            <p class="mt-2 text-sm text-quiet">We only count the answers.</p>
           </div>
-          <button type="submit" class={danger}>Delete my account</button>
+          <Button type="submit" variant="danger" class="w-full"
+            >Delete my account</Button
+          >
           <button
             type="button"
             id="start-again"
-            class={`text-sm cursor-pointer ${link}`}
+            class="link min-h-11 cursor-pointer text-sm"
           >
             Use another email, or send a new code
           </button>
@@ -121,28 +128,23 @@ const reasons = [
           <h2
             id="done-title"
             tabindex="-1"
-            class="text-xl font-semibold text-text-heading mb-2 focus:outline-none"
+            class="mb-2 text-xl font-semibold tracking-tight focus:outline-none"
           >
             Your account is deleted
           </h2>
-          <p class="text-sm text-text-body leading-[1.6]">
+          <p>
             Everything in it is gone. If you subscribed, cancel in the store
             too, and delete the Gmail filter that forwards your bank alerts. The
             steps are below, and in the email we've sent you.
           </p>
         </div>
 
-        <p
-          id="problem"
-          role="alert"
-          class="mt-4 text-sm text-red-600 leading-[1.6] empty:hidden"
-        >
-        </p>
+        <p id="problem" role="alert" class="mt-4 text-danger empty:hidden"></p>
       </div>
 
-      <div class="max-w-2xl space-y-10 text-text-body leading-[1.7]">
+      <div class="space-y-12 leading-7">
         <section>
-          <h2 class="text-xl font-semibold text-text-heading mb-3">
+          <h2 class="mb-3 text-2xl font-semibold tracking-tight">
             What gets deleted
           </h2>
           <ul class="list-disc pl-6 space-y-2">
@@ -167,9 +169,7 @@ const reasons = [
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-text-heading mb-3">
-            What stays
-          </h2>
+          <h2 class="mb-3 text-2xl font-semibold tracking-tight">What stays</h2>
           <ul class="list-disc pl-6 space-y-2">
             <li>
               A one-way fingerprint of your username, so nobody else is ever
@@ -188,35 +188,36 @@ const reasons = [
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold text-text-heading mb-3">
+          <h2 class="mb-3 text-2xl font-semibold tracking-tight">
             What only you can stop
           </h2>
           <ul class="list-disc pl-6 space-y-2">
             <li>
-              <strong>Your subscription.</strong> The store charges you until you
-              cancel it there, on
+              <strong class="font-semibold">Your subscription.</strong> The store
+              charges you until you cancel it there, on
               <a
                 href="https://play.google.com/store/account/subscriptions"
-                class={link}>Google Play</a
+                class="link">Google Play</a
               > or the <a
                 href="https://apps.apple.com/account/subscriptions"
-                class={link}>App Store</a
+                class="link">App Store</a
               >.
             </li>
             <li>
-              <strong>Your Gmail filter.</strong> If you forward bank alerts to MoniMata,
-              open Gmail on a computer, then Settings, then Filters and Blocked Addresses,
-              and delete it. We throw away any alerts that still come.
+              <strong class="font-semibold">Your Gmail filter.</strong> If you forward
+              bank alerts to MoniMata, open Gmail on a computer, then Settings, then
+              Filters and Blocked Addresses, and delete it. We throw away any alerts
+              that still come.
             </li>
           </ul>
         </section>
 
-        <p class="text-sm pt-8 border-t border-black/10">
+        <p class="border-t border-line pt-8 text-quiet">
           Can't get into that email, or stuck? Write to
-          <a href="mailto:support@monimata.ng" class={link}
+          <a href="mailto:support@monimata.ng" class="link"
             >support@monimata.ng</a
           >. More about what we keep is in our
-          <a href="/privacy-policy" class={link}>Privacy Policy</a>.
+          <a href="/privacy-policy" class="link">Privacy Policy</a>.
         </p>
       </div>
     </div>

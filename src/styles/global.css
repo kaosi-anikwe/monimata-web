@@ -1,108 +1,167 @@
 @import "tailwindcss";
 
+/*
+ * MoniMata's look. The colours, corners and shadows are the app's
+ * (apps/mobile/src/ui/tokens in its repo), and the app is right if the two
+ * disagree. The layout is the web's own: more room, bigger headlines, and none
+ * of a phone's controls.
+ */
 @theme {
-  /* ── Fonts ── */
-  --font-bricolage: "Bricolage Grotesque", sans-serif;
-  --font-inter: "Inter", sans-serif;
+  /* Only our own colours, so nothing else from Tailwind slips in. */
+  --color-*: initial;
 
-  /* ── Brand: Primary ── */
-  --color-primary: #0c3b2e;
-  --color-primary-dark: #0c251f;
-  --color-primary-darker: #0e1b14;
+  /* ── Grounds ── */
+  --color-white: #ffffff;
+  --color-subtle: #f9f9f9;
+  --color-track: #f4f4f4;
+  --color-tint: #eef9e4;
+  --color-glow: #b3e477;
+  --color-glow-spot: #d0ff95;
 
-  /* ── Brand: Accent ── */
-  --color-accent: #5fe876;
-  --color-accent-light: #72ff58;
-  --color-accent-lime: #7fac0d;
+  /* ── Words ── */
+  --color-ink: #0d1f0d;
+  --color-quiet: #535862;
+  --color-brand: #2d6a2d;
+  --color-danger: #c62f2f;
+  --color-warning: #9a6200;
 
-  /* ── Backgrounds ── */
-  --color-bg: #f1faf8;
-  --color-bg-white: #ffffff;
+  /* ── Lines ── */
+  --color-line: #e9eaeb;
+  --color-line-strong: #939393;
 
-  /* ── Text ── */
-  --color-text-dark: #01081b;
-  --color-text-heading: #222222;
-  --color-text-body: #414141;
-  --color-text-muted: #4d525f;
-  --color-text-subtle: #5a5a5a;
-  --color-text-faq: #030806;
-  --color-text-faq-answer: #08120f;
+  /* ── Fills ──
+     Lime is what's picked, done or counted, and green is the money left. Both
+     are too light to read, so they never colour words. */
+  --color-lime: #a8e063;
+  --color-lime-soft: #cae8b4;
+  --color-green: #4caf50;
+  --color-danger-tint: #fde7e7;
+  --color-warning-tint: #fdf6ea;
 
-  /* ── Cards ── */
-  --color-card-yellow: #fef289;
-  --color-card-coral: #e67f60;
-  --color-card-mint: #aef8df;
-  --color-card-pink: #ffebeb;
-  --color-card-purple: #fde8fd;
-  --color-card-lime: #fbfff1;
-  --color-card-green-light: #e5f3e8;
-  --color-card-lavender: #eee2ee;
-  --color-card-lemon: #f9fbcf;
+  /* ── Main button, top to bottom ── */
+  --color-button: #101011;
+  --color-button-end: #2b2b2c;
 
-  /* ── Gamification ── */
-  --color-gamification-pill: #8ac5a5;
+  /* ── The dark section, from deep to brand, and its quieter words ── */
+  --color-deep: #1a3a1a;
+  --color-mint: #caffc9;
 
-  /* ── Feature accents ── */
-  --color-feature-magenta: #dc19dc;
-  --color-feature-coral: #f8757b;
+  /* ── Type: headings are SemiBold, and nothing is heavier ── */
+  --text-hero: clamp(2.5rem, 1.55rem + 4.2vw, 4.5rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 600;
+  --text-title: clamp(2.125rem, 1.7rem + 2vw, 3.25rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 600;
+  --text-section: clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.02em;
+  --text-section--font-weight: 600;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-lead--line-height: 1.5;
 
-  /* ── Misc ── */
-  --color-bg-subtle: #f7f7f7;
-  --color-cta-green: #34a853;
-  --color-line-connector: #c1d5e9;
-  --color-dot-pattern: #0c251f;
+  --shadow-button: 0 6px 12px rgb(16 16 17 / 0.2);
+  --shadow-art: 0 11.5px 23px rgb(13 38 13 / 0.13);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* The width of a page, and of a page of reading. */
+  --container-page: 70rem;
+  --container-read: 45rem;
 }
 
-/* Base typography */
-html {
-  font-family: "Bricolage Grotesque", sans-serif;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme inline {
+  --font-sans: var(--font-manrope);
 }
 
-.font-inter {
-  font-family: "Inter", sans-serif;
+@layer base {
+  html {
+    /* Drawn for light only: a phone's dark mode mustn't invert it. */
+    color-scheme: only light;
+    scroll-padding-top: 6rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Every page opens with the app's lime glow, which fades into white. */
+  body {
+    --glow-from: color-mix(in srgb, var(--color-glow) 60%, var(--color-white));
+    --glow-height: 24rem;
+    background: linear-gradient(
+        180deg,
+        var(--glow-from),
+        var(--color-white) var(--glow-height)
+      )
+      no-repeat var(--color-white);
+    color: var(--color-ink);
+  }
+  body[data-glow="tall"] {
+    --glow-from: var(--color-glow);
+    --glow-height: 40rem;
+  }
+
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
-/* Scroll reveal animation */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out;
-}
-.scroll-reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Stagger children */
-.scroll-reveal:nth-child(2) {
-  transition-delay: 0.1s;
-}
-.scroll-reveal:nth-child(3) {
-  transition-delay: 0.2s;
-}
-.scroll-reveal:nth-child(4) {
-  transition-delay: 0.3s;
-}
-
-/* Active nav link indicator */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: #5fe876;
-  transition: width 0.3s ease;
-}
-.nav-link:hover::after {
+/*
+ * The page's edges. Its content is as wide as --container-page at most, or
+ * --page when that's set.
+ */
+@utility wrap {
+  --edge: 1rem;
   width: 100%;
+  max-width: calc(var(--page, var(--container-page)) + 2 * var(--edge));
+  margin-inline: auto;
+  padding-inline: var(--edge);
+  @variant sm {
+    --edge: 1.5rem;
+  }
+  @variant lg {
+    --edge: 2rem;
+  }
+}
+
+/* Goes with `wrap` on a page to read: one narrow column under its title. */
+@utility reading {
+  --page: var(--container-read);
+  padding-block: 2.5rem 3rem;
+  @variant sm {
+    padding-block: 5rem;
+  }
+}
+
+/* A link in running text. */
+@utility link {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+/* Digits of one width, for amounts under each other. */
+@utility money {
+  font-variant-numeric: tabular-nums;
 }

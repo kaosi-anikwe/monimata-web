@@ -1,0 +1,22 @@
+---
+/** Only the emails you forward go from your bank to MoniMata. */
+import Icon from "../Icon.astro";
+
+const stop =
+  "z-1 grid size-16 shrink-0 place-items-center rounded-full border border-line bg-white";
+---
+
+<div class="relative flex items-center justify-between" aria-hidden="true">
+  <i
+    class="absolute inset-x-8 top-1/2 border-t-2 border-dashed border-line-strong/50"
+  ></i>
+  <span class:list={[stop, "text-quiet"]}><Icon name="Bank" /></span>
+  <span
+    class="z-1 flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium"
+  >
+    <Icon name="Mail01" class="size-4 text-quiet" />Alert email
+  </span>
+  <span class={stop}>
+    <img src="/images/mark.svg" alt="" width="34" height="32" />
+  </span>
+</div>

@@ -1,59 +1,47 @@
 ---
-
+import { WAITLIST } from "../lib/links";
+import Coin from "./art/Coin.astro";
+import Button from "./Button.astro";
 ---
 
-<section id="cta" class="relative w-full bg-bg">
-  <!-- Styled background strip -->
-  <div class="absolute inset-x-0 bottom-0 h-64 sm:h-80 overflow-hidden">
-    <div
-      class="absolute inset-0 bg-linear-to-t from-primary-dark/80 via-primary-dark/40 to-transparent"
-    >
-    </div>
-    <div
-      class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%221.5%22%20fill%3D%22%230c251f%22%20fill-opacity%3D%220.15%22%2F%3E%3C%2Fsvg%3E')] opacity-50"
-    >
-    </div>
-  </div>
+<section id="cta" class="wrap py-8 sm:py-12">
+  <div
+    class="relative isolate overflow-hidden rounded-3xl bg-tint px-6 py-20 text-center sm:py-28"
+  >
+    <Coin
+      name="top-left"
+      class="top-4 -left-5 -z-1 w-20 sm:top-5 sm:left-[3%] sm:w-26 lg:top-12 lg:left-[8%] lg:w-30"
+      turn={24}
+      float={3.4}
+    />
+    <Coin
+      name="far-1"
+      class="top-7 right-7 -z-1 w-8 sm:top-16 sm:right-[16%] sm:w-11"
+      turn={-24}
+      float={3}
+    />
+    <Coin
+      name="far-2"
+      class="hidden -z-1 w-10 sm:bottom-14 sm:left-[20%] sm:block"
+      turn={30}
+      float={3.8}
+    />
+    <Coin
+      name="front-right"
+      class="right-1 -bottom-5 -z-1 w-22 sm:right-[7%] sm:bottom-8 sm:w-34"
+      turn={-20}
+      float={3.2}
+    />
 
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
-    <div
-      class="relative bg-primary-dark rounded-3xl overflow-hidden p-8 sm:p-12 lg:p-16 text-center text-white"
-    >
-      <!-- Decorative blurs -->
-      <div
-        class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-cta-green/30 blur-3xl"
-        aria-hidden="true"
-      >
-      </div>
-      <div
-        class="absolute -bottom-20 -right-10 w-72 h-72 rounded-full bg-primary-dark/60 blur-3xl"
-        aria-hidden="true"
-      >
-      </div>
-      <div
-        class="absolute top-10 right-10 w-40 h-40 rounded-full bg-accent/10 blur-2xl"
-        aria-hidden="true"
-      >
-      </div>
-
-      <div class="relative max-w-2xl mx-auto">
-        <h2
-          class="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight"
-        >
-          Ready to make every<br />Naira count?
-        </h2>
-        <p class="mt-5 text-base sm:text-lg opacity-90">
-          Be the first to know when MoniMata launches. Join the waitlist and
-          start giving every naira a job.
-        </p>
-        <a
-          href="https://exclusive-galliform-3ba.notion.site/33aee6ece4798024a957c16a92712fb0?pvs=105"
-          target="_blank"
-          class="inline-block mt-8 bg-accent text-black rounded-xl px-6 py-3 text-sm font-medium hover:opacity-90"
-        >
-          Join Waitlist
-        </a>
-      </div>
-    </div>
+    <h2 class="mx-auto max-w-xl text-section">
+      Ready to make every naira count?
+    </h2>
+    <p class="mx-auto mt-4 max-w-lg text-lead text-quiet">
+      Be the first to know when MoniMata launches. Join the waitlist and start
+      giving every naira a job.
+    </p>
+    <Button href={WAITLIST} target="_blank" rel="noopener" class="mt-8">
+      Join the waitlist
+    </Button>
   </div>
 </section>

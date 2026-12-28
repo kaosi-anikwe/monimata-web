@@ -1,24 +1,23 @@
 ---
-/** The words of a legal page: the privacy policy and the terms. */
+/** Long plain text: the privacy policy, the terms, and deleting an account. */
 ---
 
-<div class="legal max-w-200 mx-auto px-8 text-text-body leading-[1.7]">
+<div class="legal leading-7">
   <slot />
 </div>
 
 <style>
   .legal :global(h2) {
-    margin: 3rem 0 1rem;
+    margin: 3.5rem 0 1rem;
     font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.3;
-    color: var(--color-text-heading);
+    letter-spacing: -0.015em;
   }
   .legal :global(h3) {
-    margin: 1.75rem 0 0.75rem;
+    margin: 2rem 0 0.75rem;
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--color-text-heading);
   }
   .legal :global(p + p),
   .legal :global(ul + p),
@@ -33,17 +32,23 @@
   .legal :global(li + li) {
     margin-top: 0.5rem;
   }
+  .legal :global(li::marker) {
+    color: var(--color-line-strong);
+  }
   .legal :global(dl) {
     margin-top: 1rem;
   }
   .legal :global(dt) {
     margin-top: 0.875rem;
+  }
+  .legal :global(dt),
+  .legal :global(strong) {
     font-weight: 600;
-    color: var(--color-text-heading);
   }
   .legal :global(a) {
-    color: var(--color-primary);
+    color: var(--color-brand);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 </style>

@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a
+  {href}
+  class="-ml-3 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[15px] font-medium transition-colors duration-150 hover:bg-ink/6"
+>
+  <Icon name="ArrowLeft" class="size-4.5" />
+  {label}
+</a>
