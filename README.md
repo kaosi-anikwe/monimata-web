@@ -32,7 +32,7 @@ and zero runtime data-layer vulnerabilities.
 | Framework       | [Astro](https://astro.build/) (Static Site Generation)                   |
 | CMS             | [Sanity.io](https://www.sanity.io/) (headless, structured content)       |
 | Styling         | [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite` plugin) |
-| OG Images       | [satori](https://github.com/vercel/satori) + @resvg/resvg-js             |
+| OG Images       | [satori](https://github.com/vercel/satori) + @resvg/resvg-js + sharp     |
 | Hosting         | Cloudflare Pages (global edge CDN)                                       |
 | Rebuild Trigger | Sanity webhook → Cloudflare deploy hook on content publish               |
 
@@ -65,19 +65,20 @@ No runtime API calls. No server. Every page is pre-rendered HTML.
 ```
 monimata-web/
 ├── public/
-│   ├── images/
-│   │   ├── favicon.png
-│   │   ├── logo-full.svg
-│   │   ├── logo-full-dark.svg
-│   │   └── logo.png
+│   ├── fonts/                      # Manrope, with the ₦ it lacks
+│   ├── images/                     # The logo and the browser's icons
 │   ├── _redirects                  # Cloudflare redirect rules
 │   └── robots.txt                  # Crawl directives + AI bot rules
 ├── src/
-│   ├── assets/images/              # Local images (Astro <Image> optimisation)
+│   ├── assets/
+│   │   ├── coins/                  # The app's coins
+│   │   └── fonts/                  # Manrope again, as og.ts needs it
 │   ├── components/
+│   │   ├── art/                    # What the app shows, drawn in HTML
+│   │   ├── Button.astro
+│   │   ├── Icon.astro
 │   │   ├── Header.astro
 │   │   ├── Hero.astro
-│   │   ├── Stats.astro
 │   │   ├── WhyMonimata.astro
 │   │   ├── Features.astro
 │   │   ├── HowItWorks.astro
@@ -92,6 +93,9 @@ monimata-web/
 │   ├── lib/
 │   │   ├── sanity.ts               # Sanity client + GROQ query helpers
 │   │   ├── og.ts                   # Build-time OG image generation (satori)
+│   │   ├── icons.ts                # The app's icons
+│   │   ├── example.ts              # The made-up month in every picture
+│   │   ├── links.ts                # The waitlist and our other addresses
 │   │   └── stores.ts               # Where to get the app
 │   ├── pages/
 │   │   ├── index.astro             # Landing page
@@ -106,7 +110,7 @@ monimata-web/
 │   │   ├── llms.txt.ts             # AI crawler context (AEO)
 │   │   └── 404.astro
 │   └── styles/
-│       └── global.css              # Tailwind directives + custom properties
+│       └── global.css              # Colours, type sizes and shared styles
 ├── public/
 │   ├── .well-known/                # Lets links to articles open the mobile app
 │   └── _headers                    # Cloudflare Pages response headers
@@ -126,13 +130,22 @@ app signed with another certificate needs its SHA-256 fingerprint added to the
 first: Google Play signs with its own, shown in the Play Console under App
 integrity.
 
-### The picture on invite links
+### The look
 
-A chat shows `public/images/invite.png` with every invite link. It's a
-placeholder: to change it, replace the file with another PNG of 1200 × 630 px,
-under 300 KB so WhatsApp shows it. Apps keep a copy of the old one for links
-they've already shown. It isn't made by `og.ts`, because `robots.txt` keeps
-`/og/` from the apps that ask before showing a picture.
+The website and the app should feel made by the same team, without the website
+looking like a phone screen. They share the font, the colours, the button and
+card shapes, the icons, the coins and the way we write. The layout and the
+navigation are the website's own.
+
+- **Colours and type sizes** are in `src/styles/global.css`. Tailwind's own
+  palette is off, so a class such as `bg-red-600` does nothing.
+- **The font** is one file, `public/fonts/Manrope-MoniMata.woff2`: Manrope with
+  the ₦ it doesn't have. Our emails load it from that address, so keep it there.
+- **Pictures of the app** are components in `src/components/art/`, copied from
+  the app's intro. Their figures come from one made-up month in
+  `src/lib/example.ts`, so they agree with each other.
+- **Sharing pictures** are drawn at build time by `src/lib/og.ts`. Each has to
+  stay under 300 KB, or WhatsApp leaves it out.
 
 ---
 
