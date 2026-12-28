@@ -7,7 +7,8 @@ import Icon from "./Icon.astro";
 interface Props {
   /**
    * What stands beside the logo. The homepage asks for one thing, so it has
-   * only the button, and a page made for a post has nothing to leave by.
+   * the button, with the blog and guides only where there's room for them. A
+   * page made for a post has nothing to leave by.
    */
   beside?: "links" | "button" | "nothing";
 }
@@ -15,11 +16,16 @@ interface Props {
 const { beside = "links" } = Astro.props;
 
 const categories = await getHeaderCategories();
+const reading = categories.map((cat: any) => ({
+  label: cat.name,
+  href: `/${cat.slug}`,
+}));
 const links = [
   { label: "How it works", href: "/#how-it-works" },
   { label: "What people ask", href: "/#faqs" },
-  ...categories.map((cat: any) => ({ label: cat.name, href: `/${cat.slug}` })),
+  ...reading,
 ];
+const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
 ---
 
 <div id="page-top" class="absolute top-0 h-2 w-px" aria-hidden="true"></div>
@@ -39,9 +45,9 @@ const links = [
     </a>
 
     {
-      beside === "links" && (
+      inBar.length > 0 && (
         <ul class="mr-5 hidden items-center gap-1 text-[15px] font-medium md:flex">
-          {links.map(({ label, href }) => (
+          {inBar.map(({ label, href }) => (
             <li>
               <a
                 {href}

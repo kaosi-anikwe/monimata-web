@@ -3,11 +3,13 @@ import Forwarded from "./art/Forwarded.astro";
 import PlanCard from "./art/PlanCard.astro";
 import ReviewCard from "./art/ReviewCard.astro";
 import BankSearch from "./BankSearch.astro";
+import { ALERTS_GUIDE } from "../lib/links";
 
 const steps = [
   {
     title: "Forward your bank alerts",
     text: "We give you the Gmail filter and show you each step. You can do it on your phone. Just switch your browser to desktop mode.",
+    link: { label: "See the steps", href: ALERTS_GUIDE },
     Picture: Forwarded,
   },
   {
@@ -28,7 +30,7 @@ const steps = [
 
   <ol class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3 lg:mt-14">
     {
-      steps.map(({ title, text, Picture }, i) => (
+      steps.map(({ title, text, link, Picture }, i) => (
         <li>
           <div class="scene">
             <div>
@@ -39,6 +41,11 @@ const steps = [
             {i + 1}. {title}
           </h3>
           <p class="mt-1.5 text-quiet">{text}</p>
+          {link && (
+            <a href={link.href} class="link mt-3 inline-block font-medium">
+              {link.label}
+            </a>
+          )}
         </li>
       ))
     }
