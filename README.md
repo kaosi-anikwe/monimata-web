@@ -211,6 +211,10 @@ psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "DELETE FROM website_event WHERE w
 psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "DELETE FROM session s WHERE website_id = 'c21c5316-f13f-4c50-b59b-5cdd177a17ad' AND created_at < now() - interval '729 days' AND NOT EXISTS (SELECT FROM website_event e WHERE e.session_id = s.session_id)"
 ```
 
+The app's onboarding counts are in the same promise, and have a website of their
+own in Umami, "MoniMata app". Add both tasks again for it, with its ID in place
+of this one.
+
 If Umami shares a database server with something else, put the name of its own
 database in place of `"$POSTGRES_DB"`.
 
