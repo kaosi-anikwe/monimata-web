@@ -5,10 +5,10 @@
  * "Your figures stay on this page" is a promise. No figure may be sent, saved,
  * put in the address, or given to an event or a recording.
  */
-import { WAITLIST } from "../lib/links";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 import MoneyField from "./MoneyField.astro";
+import WaitlistForm from "./WaitlistForm.astro";
 
 const things = ["Food", "Transport", "Data and airtime", "Family"];
 const moreThings = ["Rent", "Light and fuel", "Savings", "Something else"];
@@ -120,13 +120,11 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
       <p id="answer-comfort" class="mt-5 text-quiet empty:hidden"></p>
       <div id="answer-next" class="mt-6 border-t border-line pt-6">
         <p id="answer-offer" class="text-lg font-semibold"></p>
-        <Button
-          href={WAITLIST}
-          target="_blank"
-          data-umami-event="Waitlist: quick check"
-          rel="noopener"
-          class="mt-4 w-full sm:w-auto">I want to know next time</Button
-        >
+        <WaitlistForm
+          button="I want to know next time"
+          event="Waitlist: quick check"
+          class="mt-4 max-w-sm"
+        />
       </div>
       <p class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
         <a href="#where-it-went" class={plainLink}>See how it works</a>

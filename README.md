@@ -88,6 +88,7 @@ monimata-web/
 │   │   ├── BankSearch.astro
 │   │   ├── Questions.astro
 │   │   ├── FinalAsk.astro
+│   │   ├── WaitlistForm.astro      # The same form wherever we ask
 │   │   ├── Footer.astro
 │   │   └── PortableTextRenderer.astro
 │   ├── layouts/
@@ -101,6 +102,8 @@ monimata-web/
 │   │   ├── moneyGap.ts             # The quick check's sums
 │   │   ├── banks.ts                # The banks we read, from our API
 │   │   ├── findBanks.ts            # What the bank search finds
+│   │   ├── waitlist.ts             # Someone's phone, and slips in an email
+│   │   ├── hub.ts                  # Sending a form to the auth hub
 │   │   ├── links.ts                # The waitlist and our other addresses
 │   │   └── stores.ts               # Where to get the app
 │   ├── pages/
@@ -157,6 +160,20 @@ navigation are the website's own.
 - **Sharing pictures** are drawn at build time by `src/lib/og.ts`. Each has to
   stay under 300 KB, or WhatsApp leaves it out.
 
+### The waitlist
+
+`WaitlistForm.astro` asks for an email address on the homepage's last section,
+under the quick check's answer, and when the bank search finds nothing. Other
+buttons go to the last one. It works out Android or iPhone from the browser, and
+asks on a computer.
+
+It sends both to the auth hub, which passes them to
+[Resend](https://resend.com/audience/segments). That's where the list is, and
+where the emails go from. The hub's deployment guide has what to do on launch
+day. Section 9 of the privacy policy says what we keep and until when.
+
+The form works on monimata.ng only: the hub turns previews away.
+
 ### Counting visits
 
 [Umami](https://umami.is/docs), on our own server at `https://a.monimata.ng`,
@@ -166,7 +183,9 @@ the waitlist buttons: no recordings, and no other presses. Section 9 of the
 privacy policy lists it, so change both together.
 
 - **A waitlist button** has a name for where it is, such as
-  `data-umami-event="Waitlist: footer"`. Umami shows them under Events.
+  `data-umami-event="Waitlist: footer"`. Umami shows them under Events. The top
+  bar, menu and footer only lead to the form, so someone who joins from there
+  also counts under "Waitlist: last ask". Resend has how many joined.
 - **Links in our posts and messages need a tag,** such as
   `https://monimata.ng/?utm_source=tiktok`. The app someone opens a link in often
   doesn't say where they came from. Umami shows the tags under UTM.
@@ -217,11 +236,11 @@ npm install
 cp .env.example .env
 ```
 
-| Variable            | Description                                                                                                                                                                 |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SANITY_PROJECT_ID` | Sanity project ID                                                                                                                                                           |
-| `SANITY_DATASET`    | Dataset name (e.g. `production`)                                                                                                                                            |
-| `PUBLIC_HUB_URL`    | Optional: the auth hub the delete-account page calls. Defaults to production; for a local one, `http://localhost:8001` (it must allow the site: `SITE_URL` in its settings) |
+| Variable            | Description                                                                                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SANITY_PROJECT_ID` | Sanity project ID                                                                                                                                                      |
+| `SANITY_DATASET`    | Dataset name (e.g. `production`)                                                                                                                                       |
+| `PUBLIC_HUB_URL`    | Optional: the auth hub the site's forms send to. Defaults to production; for a local one, `http://localhost:8001` (it must allow the site: `SITE_URL` in its settings) |
 
 ### 3. Start dev server
 
