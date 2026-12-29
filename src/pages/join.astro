@@ -36,20 +36,10 @@ import { APP_STORE, GOOGLE_PLAY } from "../lib/stores";
             1. Get MoniMata on your phone
           </h2>
           <div class="flex flex-col sm:flex-row gap-3 mt-4">
-            <Button
-              href={GOOGLE_PLAY}
-              data-umami-event="Store pressed"
-              data-umami-event-store="Google Play">Get it on Google Play</Button
-            >
+            <Button href={GOOGLE_PLAY}>Get it on Google Play</Button>
             {
               APP_STORE && (
-                <Button
-                  href={APP_STORE}
-                  data-umami-event="Store pressed"
-                  data-umami-event-store="App Store"
-                >
-                  Download on the App Store
-                </Button>
+                <Button href={APP_STORE}>Download on the App Store</Button>
               )
             }
           </div>
@@ -74,7 +64,6 @@ import { APP_STORE, GOOGLE_PLAY } from "../lib/stores";
             href="#"
             variant="second"
             class="mt-4 w-full sm:w-auto"
-            data-umami-event="Invite opened"
             hidden
           >
             I have MoniMata, open the invite

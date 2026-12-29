@@ -1,6 +1,5 @@
 ---
 import { Font } from "astro:assets";
-import Umami from "../components/Umami.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -94,6 +93,15 @@ const canonical = canonicalUrl || Astro.url.href;
 
     <Font cssVariable="--font-manrope" preload />
     <title>{title}</title>
+    {/* Umami, on our own server, counts visits to the live site. An invite's
+      address has its code after the "?", so that part stays out. */}
+    <script
+      is:inline
+      async
+      src="https://a.desktop.ng/script.js"
+      data-website-id="c21c5316-f13f-4c50-b59b-5cdd177a17ad"
+      data-domains="monimata.ng"
+      data-exclude-search={unlisted ? "true" : undefined}></script>
     <!-- Leaves out what can't work without scripts. -->
     <noscript>
       <style is:inline>
@@ -110,7 +118,6 @@ const canonical = canonicalUrl || Astro.url.href;
       >Skip to content</a
     >
     <slot />
-    <Umami />
 
   </body>
 </html>

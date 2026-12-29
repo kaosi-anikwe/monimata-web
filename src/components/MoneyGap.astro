@@ -22,7 +22,6 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
   id="quick-check"
   class="wrap pb-16 max-lg:-scroll-mt-4 sm:pb-24"
   data-needs-js
-  data-seen="Quick check"
 >
   <div
     class="mx-auto max-w-xl rounded-3xl border border-line bg-white px-4 py-6 sm:p-8"
@@ -94,10 +93,7 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
         <span id="check-next">Next</span>
       </Button>
       <p class="mt-5">
-        <a
-          href="#where-it-went"
-          class={plainLink}
-          data-umami-event="Skipped typing"
+        <a href="#where-it-went" class={plainLink}
           >I don't want to type. Just show me how it works.</a
         >
       </p>
@@ -128,9 +124,7 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
           href={WAITLIST}
           target="_blank"
           rel="noopener"
-          class="mt-4 w-full sm:w-auto"
-          data-umami-event="Waitlist pressed"
-          data-umami-event-place="Quick check">I want to know next time</Button
+          class="mt-4 w-full sm:w-auto">I want to know next time</Button
         >
       </div>
       <p class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
@@ -199,7 +193,6 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
 <script>
   import { naira } from "../lib/example";
   import { moneyGap } from "../lib/moneyGap";
-  import { track } from "../lib/umami";
 
   const byId = <T extends HTMLElement = HTMLElement>(id: string) =>
     document.getElementById(id) as T;
@@ -232,12 +225,9 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
   const amount = (field: HTMLInputElement) => Number(digits(field));
 
   // Puts the commas in and keeps the caret beside the digit it was at.
-  let started = false;
   form.addEventListener("input", ({ target }) => {
     const field = target as HTMLInputElement;
     if (!field.matches("[data-money]")) return;
-    if (!started) track("Started the quick check");
-    started = true;
     const end = field.selectionStart ?? field.value.length;
     let after = field.value.slice(end).replace(/\D/g, "").length;
     const text = digits(field).slice(0, 9);
@@ -384,7 +374,6 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
 
   /* ── The answer ── */
 
-  let shown = false;
   function show(
     kind: "gap" | "placed" | "tooMuch",
     wentOut: number,
@@ -426,7 +415,5 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
     form.hidden = true;
     answer.hidden = false;
     goTo(byId("answer-title"));
-    if (!shown) track("Saw their result");
-    shown = true;
   }
 </script>

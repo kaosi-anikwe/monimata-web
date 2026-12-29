@@ -13,7 +13,6 @@ const questions = await getQuestions();
 <section
   id="faqs"
   class="wrap grid gap-x-16 gap-y-8 pb-16 sm:pb-24 lg:grid-cols-[2fr_3fr]"
-  data-seen="What people ask"
 >
   <h2 class="text-section lg:sticky lg:top-32 lg:self-start">
     What people ask
@@ -42,18 +41,6 @@ const questions = await getQuestions();
     }
   </div>
 </section>
-
-<script>
-  import { track } from "../lib/umami";
-
-  document.querySelectorAll("#faqs summary").forEach((summary) => {
-    summary.addEventListener("click", () => {
-      const { open } = summary.parentElement as HTMLDetailsElement;
-      const question = summary.textContent!.trim();
-      if (!open) track("Question opened", { question });
-    });
-  });
-</script>
 
 <script
   type="application/ld+json"

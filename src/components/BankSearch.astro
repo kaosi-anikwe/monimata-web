@@ -54,8 +54,6 @@ const list = new Intl.ListFormat("en-GB").format(banks);
             target="_blank"
             rel="noopener"
             class="link mt-2 inline-block font-medium"
-            data-umami-event="Waitlist pressed"
-            data-umami-event-place="Bank search"
           >
             Tell me when my bank is added
           </a>
@@ -67,21 +65,12 @@ const list = new Intl.ListFormat("en-GB").format(banks);
 
 <script>
   import { findBanks } from "../lib/findBanks";
-  import { track } from "../lib/umami";
 
   const field = document.getElementById("bank") as HTMLInputElement | null;
   const yes = document.getElementById("bank-yes");
   const no = document.getElementById("bank-no");
   const banks: string[] = JSON.parse(field?.dataset.banks ?? "[]");
   document.getElementById("bank-list")?.setAttribute("hidden", "");
-
-  // Counts whether it was there, a second after they stop. Never what it was.
-  let pause = 0;
-  let counted = "";
-  function count(found: "yes" | "no") {
-    if (found !== counted) track("Bank searched", { found });
-    counted = found;
-  }
 
   field?.addEventListener("input", () => {
     const found = findBanks(banks, field.value);
@@ -90,8 +79,5 @@ const list = new Intl.ListFormat("en-GB").format(banks);
     // Two letters could still become a bank we have.
     const letters = field.value.replace(/bank|\W/gi, "").length;
     no!.hidden = found.length > 0 || letters < 3;
-    clearTimeout(pause);
-    if (yes!.hidden && no!.hidden) return;
-    pause = window.setTimeout(count, 1000, found.length ? "yes" : "no");
   });
 </script>
