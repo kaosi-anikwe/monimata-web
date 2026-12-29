@@ -70,6 +70,7 @@ const backLabel = category?.name ?? "Home";
   title={title.includes("MoniMata") ? title : `${title} | MoniMata`}
   description={excerpt}
   ogImage={coverUrl || `/og/${category?.slug}/${Astro.params.slug}.png`}
+  recorded
 >
   <Header />
   <main id="main-content">

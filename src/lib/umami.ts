@@ -71,3 +71,16 @@ export function startCounting() {
   });
   document.head.append(script);
 }
+
+/**
+ * Lets Umami play the rest of this visit back to us. Only call it after a yes.
+ * It leaves out anything with the class `rr-block`, and what's typed anywhere.
+ */
+export function startRecording() {
+  whenCounting(() => {
+    const script = document.createElement("script");
+    script.src = `${UMAMI}/recorder.js`;
+    script.dataset.websiteId = WEBSITE_ID;
+    document.head.append(script);
+  });
+}

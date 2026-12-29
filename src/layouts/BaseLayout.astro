@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import AskToRecord from "../components/AskToRecord.astro";
 import Umami from "../components/Umami.astro";
 import "../styles/global.css";
 
@@ -18,6 +19,11 @@ interface Props {
    * names no canonical one, which apps would open without the rest.
    */
   unlisted?: boolean;
+  /**
+   * Visits to this page can be recorded, if the visitor says yes. Never for a
+   * page that needs its address's "?", or shows something private.
+   */
+  recorded?: boolean;
 }
 
 const {
@@ -28,6 +34,7 @@ const {
   keywords = "",
   glow = "short",
   unlisted = false,
+  recorded = false,
 } = Astro.props;
 
 const siteUrl = "https://monimata.ng";
@@ -109,6 +116,7 @@ const canonical = canonicalUrl || Astro.url.href;
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-full focus:bg-button focus:px-5 focus:py-3 focus:text-white"
       >Skip to content</a
     >
+    {recorded && <AskToRecord />}
     <slot />
     <Umami />
 

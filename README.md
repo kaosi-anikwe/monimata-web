@@ -89,6 +89,7 @@ monimata-web/
 │   │   ├── Questions.astro
 │   │   ├── FinalAsk.astro
 │   │   ├── Umami.astro             # Counts visits
+│   │   ├── AskToRecord.astro       # May we record this visit?
 │   │   ├── Footer.astro
 │   │   └── PortableTextRenderer.astro
 │   ├── layouts/
@@ -103,6 +104,7 @@ monimata-web/
 │   │   ├── banks.ts                # The banks we read, from our API
 │   │   ├── findBanks.ts            # What the bank search finds
 │   │   ├── umami.ts                # What we count, and how
+│   │   ├── recording.ts            # Someone's answer about recordings
 │   │   ├── cleanAddress.ts         # An address without private parts
 │   │   ├── links.ts                # The waitlist and our other addresses
 │   │   └── stores.ts               # Where to get the app
@@ -121,6 +123,8 @@ monimata-web/
 │   │   └── 404.astro
 │   └── styles/
 │       └── global.css              # Colours, type sizes and shared styles
+├── umami/
+│   └── delete-old-visits.sql       # Keeps the privacy policy's promise
 ├── public/
 │   ├── .well-known/                # Lets links to articles open the mobile app
 │   └── _headers                    # Cloudflare Pages response headers
@@ -177,6 +181,51 @@ of the privacy policy says what it knows, so change both together.
 - **Your own visits** stop counting once you run
   `localStorage.setItem("umami.disabled", 1)` in the browser's console on
   monimata.ng.
+
+### Recording visits
+
+A page with `recorded` on its `BaseLayout` asks "Can we record where you tap and
+scroll?" After a yes, Umami can play that person's visits back to us. Nigeria's
+data protection rules shaped the question: nothing is recorded before a yes, it
+shows without scrolling, No is as easy as Yes, and section 9 of the privacy
+policy is where someone changes their answer.
+
+- **Never ask on a page with something private,** in it or in its address.
+  Invites, deleting an account and the policies don't ask.
+- **`rr-block`** on an element leaves it out of recordings. The quick check and
+  the bank search have it. Umami hides what's typed, but not what the page
+  answers.
+
+The settings are under "Replays & Heatmaps" on
+[the website's page in Umami](https://a.desktop.ng/websites/c21c5316-f13f-4c50-b59b-5cdd177a17ad/settings):
+
+| Setting                                 | Value     | Why                                                                    |
+| --------------------------------------- | --------- | ---------------------------------------------------------------------- |
+| Replays, Heatmaps                       | On        |                                                                        |
+| Heatmap sample rate, Replay sample rate | 1         | Only people who said yes are recorded                                  |
+| Mask level                              | moderate  | Hides what's typed, and still shows the page                           |
+| Max duration                            | 5 minutes | The shortest there is. A minute uploads about 500 KB of someone's data |
+
+### Deleting old visits
+
+The privacy policy promises that recordings go after 30 days and the rest within
+two years. Umami keeps everything, so its database has to do it every day:
+
+1. **Once,** run `umami/delete-old-visits.sql` in Umami's database. In Coolify,
+   open the Terminal of Umami's `postgresql` container, run
+   `psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"` and paste the file. It answers
+   `CREATE FUNCTION`.
+2. **Then** add a Scheduled Task to Umami in Coolify, with the container
+   `postgresql` and the frequency `daily`:
+
+   ```bash
+   psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT delete_old_visits()"
+   ```
+
+   Execute it once by hand. Its output says how much it deleted.
+
+If Umami shares a database server with something else, put the name of its own
+database in place of `"$POSTGRES_DB"`.
 
 ---
 

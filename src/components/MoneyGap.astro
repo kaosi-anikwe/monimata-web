@@ -3,7 +3,8 @@
  * The quick check: of someone's last money, how much can't they place?
  *
  * "Your figures stay on this page" is a promise. No figure may be sent, saved,
- * put in the address, or given to an event or a recording.
+ * put in the address, or given to an event or a recording: `rr-block` leaves
+ * the whole check out of those.
  */
 import { WAITLIST } from "../lib/links";
 import Button from "./Button.astro";
@@ -20,7 +21,7 @@ const plainLink = "link cursor-pointer text-left text-[15px]";
 
 <section
   id="quick-check"
-  class="wrap pb-16 max-lg:-scroll-mt-4 sm:pb-24"
+  class="rr-block wrap pb-16 max-lg:-scroll-mt-4 sm:pb-24"
   data-needs-js
   data-seen="Quick check"
 >

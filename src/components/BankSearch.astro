@@ -2,7 +2,8 @@
 /**
  * Says on the page whether MoniMata reads someone's bank alerts. The list is
  * there in words first, for whatever reads the page without running it, such
- * as an AI tool. The search takes its place.
+ * as an AI tool. The search takes its place, and `rr-block` leaves it out of
+ * recordings.
  */
 import { supportedBanks } from "../lib/banks";
 import { WAITLIST } from "../lib/links";
@@ -16,7 +17,7 @@ const list = new Intl.ListFormat("en-GB").format(banks);
   banks.length > 0 && (
     <div
       id="your-bank"
-      class="mt-10 grid gap-x-12 gap-y-4 rounded-3xl border border-line p-5 sm:p-8 lg:mt-14 lg:grid-cols-2 lg:items-start"
+      class="rr-block mt-10 grid gap-x-12 gap-y-4 rounded-3xl border border-line p-5 sm:p-8 lg:mt-14 lg:grid-cols-2 lg:items-start"
     >
       <div>
         <label for="bank" class="text-2xl font-semibold tracking-tight">

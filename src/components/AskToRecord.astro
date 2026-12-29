@@ -1,0 +1,112 @@
+---
+/**
+ * Asks once whether Umami may record this visit. Nigeria's data protection
+ * rules want it seen without scrolling, with a plain yes or no, so it sits at
+ * the bottom of the first screen and leaves when someone scrolls on.
+ */
+import Button from "./Button.astro";
+---
+
+<aside
+  id="ask-to-record"
+  aria-labelledby="ask-to-record-title"
+  class="fixed inset-x-1.5 bottom-1.5 z-40 rounded-3xl border border-line bg-white p-3.5 text-sm shadow-art sm:right-auto sm:bottom-5 sm:left-5 sm:w-88"
+  hidden
+>
+  <p id="ask-to-record-title" class="text-[15px]/5 font-semibold">
+    Can we record where you tap and scroll?
+  </p>
+  <p class="mt-0.5">It shows us what to fix, never what you type.</p>
+  <div class="mt-2 flex items-center gap-2">
+    <p class="mr-auto text-[13px]/4.5 text-quiet">
+      We also count visits.
+      <a href="/privacy-policy/#this-website" class="link block">
+        More, or change it later
+      </a>
+    </p>
+    {
+      ["No", "Yes"].map((answer) => (
+        <Button
+          variant="second"
+          size="sm"
+          class="min-h-11 min-w-17"
+          data-answer={answer.toLowerCase()}
+        >
+          {answer}
+        </Button>
+      ))
+    }
+  </div>
+</aside>
+
+<style>
+  aside {
+    transition:
+      opacity 200ms var(--ease-out),
+      translate 200ms var(--ease-out),
+      visibility 200ms;
+    animation: arrive 400ms 1s var(--ease-out) backwards;
+  }
+  aside[data-away] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+  @keyframes arrive {
+    from {
+      visibility: hidden;
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    aside[data-away] {
+      translate: none;
+    }
+    @keyframes arrive {
+      from {
+        visibility: hidden;
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  import { cleanAddress } from "../lib/cleanAddress";
+  import { type Answer, saveAnswer, savedAnswer } from "../lib/recording";
+  import { startRecording } from "../lib/umami";
+
+  // A recording shows the whole address, so what we don't keep comes off it
+  // first, before Umami reads it.
+  if (location.search) {
+    const address = cleanAddress(location.href) + location.hash;
+    history.replaceState(history.state, "", address);
+  }
+
+  const card = document.getElementById("ask-to-record")!;
+  const answer = savedAnswer();
+  if (answer === "yes") startRecording();
+  if (!answer) ask();
+
+  function ask() {
+    card.hidden = false;
+    // It leaves half a screen down, and comes back at the top.
+    const top = new IntersectionObserver(
+      ([{ isIntersecting }]) =>
+        card.toggleAttribute("data-away", !isIntersecting),
+      { rootMargin: "50% 0px 0px" },
+    );
+    top.observe(document.getElementById("page-top")!);
+
+    card.querySelectorAll<HTMLElement>("[data-answer]").forEach((button) => {
+      button.addEventListener("click", () => {
+        top.disconnect();
+        card.toggleAttribute("data-away", true);
+        const answer = button.dataset.answer as Answer;
+        saveAnswer(answer);
+        if (answer === "yes") startRecording();
+      });
+    });
+  }
+</script>
