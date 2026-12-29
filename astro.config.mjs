@@ -1,4 +1,5 @@
 // @ts-check
+import { readFile } from "node:fs/promises";
 import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
@@ -11,6 +12,14 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !/\/(join|where-did-my-money-go)/.test(page),
+      // Search engines come back sooner for a page that says it changed. An
+      // article's own page has the date, and is built by now.
+      async serialize(item) {
+        const page = `dist${new URL(item.url).pathname}index.html`;
+        const [, lastmod] =
+          /"dateModified":"([^"]+)"/.exec(await readFile(page, "utf8")) ?? [];
+        return { ...item, lastmod };
+      },
     }),
   ],
   fonts: [

@@ -11,15 +11,16 @@ interface Props {
   /** How far down the page its glow reaches: `tall` is for the homepage. */
   glow?: "tall" | "short";
   /**
-   * For a page whose address is private to whoever was sent it, such as an
-   * invite: search engines leave it out, other sites aren't told its address,
-   * and it names no canonical one, which apps would open without the rest.
+   * For a page nobody should find by searching: an invite, whose address is
+   * private to whoever was sent it, or the one that says nothing is here.
+   * Search engines leave it out, other sites aren't told its address, and it
+   * names no canonical one, which apps would open without the rest.
    */
   unlisted?: boolean;
 }
 
 const {
-  title = "MoniMata: See where your money goes and what's left",
+  title = "MoniMata: Budgeting app and expense tracker for Nigerians",
   description = "A budgeting app for Nigerians. It turns the bank alert emails you forward into one clear picture of where your money went and what's left.",
   ogImage = "/og/home.png",
   canonicalUrl,

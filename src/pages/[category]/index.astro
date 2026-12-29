@@ -4,7 +4,7 @@ import BackLink from "../../components/BackLink.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Tags from "../../components/Tags.astro";
-import { getCategories, getPosts, urlFor } from "../../lib/sanity";
+import { getCategories, getPosts, picture } from "../../lib/sanity";
 
 interface Category {
   name: string;
@@ -23,25 +23,40 @@ export async function getStaticPaths() {
 const category: Category = (Astro.props as any).category;
 const categorySlug = category.slug;
 const posts = await getPosts(categorySlug);
+
+// What each section is for, here and in search results.
+const about: Record<string, { title: string; intro: string }> = {
+  blog: {
+    title: "MoniMata blog: budgeting in Nigeria, in plain words",
+    intro:
+      "How to plan with the money you have, know where it went, and see what's left. Written for Nigerians, with examples in naira.",
+  },
+  guides: {
+    title: "MoniMata guides: make your plan and forward your bank alerts",
+    intro:
+      "How to make your plan, add your accounts and forward your bank alerts, one step at a time, until your transactions come in on their own.",
+  },
+};
+const title = about[categorySlug]?.title ?? `${category.name} | MoniMata`;
+const intro = about[categorySlug]?.intro;
 ---
 
 <BaseLayout
-  title={`${category.name} — MoniMata`}
-  description={`${category.name} posts from MoniMata.`}
+  title={title}
+  description={intro}
   ogImage={`/og/${category.slug}.png`}
 >
   <Header />
   <main id="main-content" class="wrap pt-4 pb-12 sm:pt-8 sm:pb-20">
     <BackLink href="/" label="Home" />
     <h1 class="mt-6 text-title">{category.name}</h1>
+    {intro && <p class="mt-5 max-w-2xl text-lead text-quiet">{intro}</p>}
 
     {
       posts.length > 0 ? (
         <ul class="mt-10 grid gap-6 sm:mt-14 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post: any) => {
-            const imgUrl = post.mainImage
-              ? urlFor(post.mainImage)?.width(800).height(450).url()
-              : null;
+            const cover = picture(post.mainImage, 16 / 9);
             const date = new Date(post.publishedAt).toLocaleDateString(
               "en-NG",
               {
@@ -53,15 +68,14 @@ const posts = await getPosts(categorySlug);
             return (
               <li>
                 <a
-                  href={`/${categorySlug}/${post.slug}`}
+                  href={`/${categorySlug}/${post.slug}/`}
                   class="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-colors duration-150 hover:border-line-strong"
                 >
-                  {imgUrl ? (
+                  {cover ? (
                     <img
-                      src={imgUrl}
-                      alt={post.mainImage?.alt || ""}
-                      width="800"
-                      height="450"
+                      {...cover}
+                      sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 50vw, 100vw"
+                      alt={post.mainImage.alt || ""}
                       class="aspect-video w-full object-cover"
                     />
                   ) : (

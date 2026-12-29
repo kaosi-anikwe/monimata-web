@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import BackLink from "../components/BackLink.astro";
-import Header from "../components/Header.astro";
+import FinalAsk from "../components/FinalAsk.astro";
 import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 import Tags from "../components/Tags.astro";
-import { urlFor } from "../lib/sanity";
+import { picture, urlFor } from "../lib/sanity";
 
 interface Heading {
   key: string;
@@ -16,6 +17,7 @@ interface Props {
   title: string;
   excerpt?: string;
   publishedAt: string;
+  updatedAt: string;
   tags?: string[];
   author?: {
     name: string;
@@ -36,6 +38,7 @@ const {
   title,
   excerpt,
   publishedAt,
+  updatedAt,
   tags = [],
   author,
   mainImage,
@@ -43,112 +46,127 @@ const {
   category,
 } = Astro.props;
 
-const formattedDate = new Date(publishedAt).toLocaleDateString("en-NG", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
+const day = (date: string) =>
+  new Date(date).toLocaleDateString("en-NG", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "Africa/Lagos",
+  });
+const updated = updatedAt > publishedAt && day(updatedAt) !== day(publishedAt);
 
 const avatarUrl = author?.avatar
   ? urlFor(author.avatar)?.width(80).height(80).url()
   : null;
+const cover = picture(mainImage, 1200 / 630);
 const coverUrl = mainImage
   ? urlFor(mainImage)?.width(1200).height(630).url()
   : null;
-const backHref = category ? `/${category.slug}` : "/";
+const backHref = category ? `/${category.slug}/` : "/";
 const backLabel = category?.name ?? "Home";
 ---
 
 <BaseLayout
-  title={`${title} — MoniMata`}
+  title={title.includes("MoniMata") ? title : `${title} | MoniMata`}
   description={excerpt}
   ogImage={coverUrl || `/og/${category?.slug}/${Astro.params.slug}.png`}
 >
   <Header />
-  <main id="main-content" class="wrap pt-4 pb-12 sm:pt-8 sm:pb-20">
-    <BackLink href={backHref} label={backLabel} />
+  <main id="main-content">
+    <div class="wrap pt-4 pb-12 sm:pt-8 sm:pb-20">
+      <BackLink href={backHref} label={backLabel} />
 
-    <header class="mt-6 max-w-3xl">
-      {tags.length > 0 && <Tags tags={tags} class="mb-5" />}
-      <h1 class="text-title">{title}</h1>
-      {excerpt && <p class="mt-5 text-lead text-quiet">{excerpt}</p>}
+      <header class="mt-6 max-w-3xl">
+        {tags.length > 0 && <Tags tags={tags} class="mb-5" />}
+        <h1 class="text-title">{title}</h1>
+        {excerpt && <p class="mt-5 text-lead text-quiet">{excerpt}</p>}
 
-      <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
-        {
-          author && (
-            <div class="flex items-center gap-3">
-              {avatarUrl ? (
-                <img
-                  src={avatarUrl}
-                  alt=""
-                  width="80"
-                  height="80"
-                  class="size-10 rounded-full object-cover"
-                />
-              ) : (
-                <span class="grid size-10 place-items-center rounded-full bg-lime font-semibold">
-                  {author.name.charAt(0)}
-                </span>
-              )}
-              <div class="leading-snug">
-                <p class="font-medium">{author.name}</p>
-                {author.role && <p class="text-sm text-quiet">{author.role}</p>}
+        <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+          {
+            author && (
+              <div class="flex items-center gap-3">
+                {avatarUrl ? (
+                  <img
+                    src={avatarUrl}
+                    alt=""
+                    width="80"
+                    height="80"
+                    class="size-10 rounded-full object-cover"
+                  />
+                ) : (
+                  <span class="grid size-10 place-items-center rounded-full bg-lime font-semibold">
+                    {author.name.charAt(0)}
+                  </span>
+                )}
+                <div class="leading-snug">
+                  <p class="font-medium">{author.name}</p>
+                  {author.role && (
+                    <p class="text-sm text-quiet">{author.role}</p>
+                  )}
+                </div>
               </div>
-            </div>
-          )
-        }
-        <time datetime={publishedAt} class="text-sm text-quiet">
-          {formattedDate}
-        </time>
-      </div>
-    </header>
+            )
+          }
+          <p class="text-sm text-quiet">
+            <time datetime={publishedAt}>{day(publishedAt)}</time>
+            {
+              updated && (
+                <>
+                  · Updated <time datetime={updatedAt}>{day(updatedAt)}</time>
+                </>
+              )
+            }
+          </p>
+        </div>
+      </header>
 
-    <div
-      class="mt-10 grid gap-16 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20"
-    >
-      <article id="article-body" class="prose-article max-w-read">
+      <div
+        class="mt-10 grid gap-16 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20"
+      >
+        <article id="article-body" class="prose-article max-w-read">
+          {
+            cover && (
+              <img
+                {...cover}
+                sizes="(min-width: 48rem) 45rem, 100vw"
+                alt={mainImage.alt || title}
+                class="cover"
+              />
+            )
+          }
+          <slot />
+        </article>
+
         {
-          coverUrl && (
-            <img
-              src={coverUrl}
-              alt={mainImage?.alt || title}
-              width="1200"
-              height="630"
-              class="cover"
-            />
+          headings.length > 0 && (
+            <aside class="hidden lg:block">
+              <nav id="toc" aria-labelledby="toc-title" class="sticky top-28">
+                <h2 id="toc-title" class="text-sm font-semibold">
+                  On this page
+                </h2>
+                <ul class="mt-3 border-l border-line">
+                  {headings.map((h: Heading) => (
+                    <li>
+                      <a
+                        href={`#${h.key}`}
+                        class:list={[
+                          "toc-link -ml-px block border-l-2 border-transparent py-1.5 text-sm text-quiet transition-colors duration-150 hover:text-ink",
+                          h.level === "h3" ? "pl-7" : "pl-4",
+                        ]}
+                        data-heading-key={h.key}
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
           )
         }
-        <slot />
-      </article>
-
-      {
-        headings.length > 0 && (
-          <aside class="hidden lg:block">
-            <nav id="toc" aria-labelledby="toc-title" class="sticky top-28">
-              <h2 id="toc-title" class="text-sm font-semibold">
-                On this page
-              </h2>
-              <ul class="mt-3 border-l border-line">
-                {headings.map((h: Heading) => (
-                  <li>
-                    <a
-                      href={`#${h.key}`}
-                      class:list={[
-                        "toc-link -ml-px block border-l-2 border-transparent py-1.5 text-sm text-quiet transition-colors duration-150 hover:text-ink",
-                        h.level === "h3" ? "pl-7" : "pl-4",
-                      ]}
-                      data-heading-key={h.key}
-                    >
-                      {h.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </aside>
-        )
-      }
+      </div>
     </div>
+    <FinalAsk />
   </main>
   <Footer />
   <script
@@ -162,6 +180,8 @@ const backLabel = category?.name ?? "Home";
         coverUrl ||
         `https://monimata.ng/og/${category?.slug}/${Astro.params.slug}.png`,
       datePublished: publishedAt,
+      dateModified: updatedAt,
+      mainEntityOfPage: Astro.url.href,
       author: author ? { "@type": "Person", name: author.name } : undefined,
       publisher: {
         "@type": "Organization",
