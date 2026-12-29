@@ -1,0 +1,74 @@
+---
+/** Says on the page whether MoniMata reads someone's bank alerts. */
+import { supportedBanks } from "../lib/banks";
+import { WAITLIST } from "../lib/links";
+import Icon from "./Icon.astro";
+
+const banks = await supportedBanks();
+---
+
+{
+  banks.length > 0 && (
+    <div
+      id="your-bank"
+      class="mt-10 grid gap-x-12 gap-y-4 rounded-3xl border border-line p-5 sm:p-8 lg:mt-14 lg:grid-cols-2 lg:items-start"
+      data-needs-js
+    >
+      <div>
+        <label for="bank" class="text-2xl font-semibold tracking-tight">
+          Is your bank there?
+        </label>
+        <span class="field mt-4 h-14 px-4 text-lg">
+          <Icon name="SearchMd" class="size-5 text-quiet" />
+          <input
+            id="bank"
+            type="search"
+            placeholder="Search your bank"
+            autocomplete="off"
+            data-banks={JSON.stringify(banks)}
+          />
+        </span>
+      </div>
+      <div role="status" class="lg:pt-12">
+        <p id="bank-yes" class="flex gap-3 text-lg leading-7" hidden>
+          <span class="grid size-7 shrink-0 place-items-center rounded-full bg-lime">
+            <Icon name="Check" class="size-4" />
+          </span>
+          <span />
+        </p>
+        <div id="bank-no" hidden>
+          <p class="text-lg leading-7">
+            Not yet. If it has a short name, try that too. You can still add
+            this account and record it yourself.
+          </p>
+          <a
+            href={WAITLIST}
+            target="_blank"
+            rel="noopener"
+            class="link mt-2 inline-block font-medium"
+          >
+            Tell me when my bank is added
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import { findBanks } from "../lib/findBanks";
+
+  const field = document.getElementById("bank") as HTMLInputElement | null;
+  const yes = document.getElementById("bank-yes");
+  const no = document.getElementById("bank-no");
+  const banks: string[] = JSON.parse(field?.dataset.banks ?? "[]");
+
+  field?.addEventListener("input", () => {
+    const found = findBanks(banks, field.value);
+    yes!.hidden = !found.length;
+    yes!.lastElementChild!.textContent = `Yes, MoniMata reads alerts from ${found.join(" and ")}.`;
+    // Two letters could still become a bank we have.
+    const letters = field.value.replace(/bank|\W/gi, "").length;
+    no!.hidden = found.length > 0 || letters < 3;
+  });
+</script>

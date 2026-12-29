@@ -13,7 +13,8 @@ globally via [Cloudflare Pages](https://pages.cloudflare.com/).
 
 | Section          | Description                                                                                |
 | ---------------- | ------------------------------------------------------------------------------------------ |
-| **Landing page** | Product positioning, feature highlights, waitlist CTA.                                     |
+| **Landing page** | The quick check, what the app does, and the waitlist.                                      |
+| **For posts**    | `/where-did-my-money-go`, a shorter landing page for links on social media.                |
 | **Blog**         | Product updates, personal finance tips, engineering deep-dives. Authored in Sanity Studio. |
 | **Guides**       | Step-by-step bank email forwarding setup, budgeting workflows. Authored in Sanity Studio.  |
 | **Legal**        | Privacy Policy, Terms of Service.                                                          |
@@ -50,7 +51,7 @@ and zero runtime data-layer vulnerabilities.
                                             monimata.ng (edge CDN)
 ```
 
-1. Content authors create or update posts/guides/FAQs in **Sanity Studio**.
+1. Content authors create or update posts and guides in **Sanity Studio**.
 2. On publish, a Sanity webhook hits the **Cloudflare Pages deploy hook**.
 3. Cloudflare triggers a fresh Astro build that fetches content via the Sanity
    SDK (`@sanity/client`) at build time — producing static HTML.
@@ -72,19 +73,21 @@ monimata-web/
 ├── src/
 │   ├── assets/
 │   │   ├── coins/                  # The app's coins
-│   │   └── fonts/                  # Manrope again, as og.ts needs it
+│   │   ├── fonts/                  # Manrope again, as og.ts needs it
+│   │   └── images/app/             # Real screens of the app
 │   ├── components/
 │   │   ├── art/                    # What the app shows, drawn in HTML
 │   │   ├── Button.astro
 │   │   ├── Icon.astro
 │   │   ├── Header.astro
 │   │   ├── Hero.astro
-│   │   ├── WhyMonimata.astro
-│   │   ├── Features.astro
+│   │   ├── MoneyGap.astro          # The quick check
+│   │   ├── WhereItWent.astro
+│   │   ├── CantTouch.astro
 │   │   ├── HowItWorks.astro
-│   │   ├── Gamification.astro
-│   │   ├── FAQ.astro
-│   │   ├── CTA.astro
+│   │   ├── BankSearch.astro
+│   │   ├── Questions.astro
+│   │   ├── FinalAsk.astro
 │   │   ├── Footer.astro
 │   │   └── PortableTextRenderer.astro
 │   ├── layouts/
@@ -95,10 +98,14 @@ monimata-web/
 │   │   ├── og.ts                   # Build-time OG image generation (satori)
 │   │   ├── icons.ts                # The app's icons
 │   │   ├── example.ts              # The made-up month in every picture
+│   │   ├── moneyGap.ts             # The quick check's sums
+│   │   ├── banks.ts                # The banks we read, from our API
+│   │   ├── findBanks.ts            # What the bank search finds
 │   │   ├── links.ts                # The waitlist and our other addresses
 │   │   └── stores.ts               # Where to get the app
 │   ├── pages/
 │   │   ├── index.astro             # Landing page
+│   │   ├── where-did-my-money-go.astro # The same in short, for posts
 │   │   ├── [category]/
 │   │   │   ├── index.astro         # Category listing (blog, guides)
 │   │   │   └── [slug].astro        # Individual post
@@ -142,8 +149,11 @@ navigation are the website's own.
 - **The font** is one file, `public/fonts/Manrope-MoniMata.woff2`: Manrope with
   the ₦ it doesn't have. Our emails load it from that address, so keep it there.
 - **Pictures of the app** are components in `src/components/art/`, copied from
-  the app's intro. Their figures come from one made-up month in
-  `src/lib/example.ts`, so they agree with each other.
+  the app's intro. The real screens are in `src/assets/images/app/`. All their
+  figures come from one made-up month in `src/lib/example.ts`, so they agree
+  with each other.
+- **The quick check** promises that a visitor's figures stay on the page. Never
+  send one anywhere, save it, or give it to an event or a recording.
 - **Sharing pictures** are drawn at build time by `src/lib/og.ts`. Each has to
   stay under 300 KB, or WhatsApp leaves it out.
 
@@ -190,6 +200,18 @@ npm run build
 npm run preview       # preview the production build locally
 ```
 
+The build asks our API which banks it reads alerts from. If the API doesn't
+answer, the site is built without the bank search.
+
+### 5. Run the tests
+
+```bash
+npm test
+```
+
+They cover the quick check's sums and the bank search, and need Node.js 22.18 or
+later.
+
 ---
 
 ## Deployment
@@ -206,7 +228,7 @@ npm run preview       # preview the production build locally
 1. In Sanity → Settings → API → Webhooks, create a new webhook.
 2. Set the URL to the **Cloudflare Pages deploy hook** (found in Pages →
    Settings → Builds & deployments → Deploy hooks).
-3. Filter: `_type in ["post", "category", "faq"]`.
+3. Filter: `_type in ["post", "category"]`.
 4. Trigger on: **Create**, **Update**, **Delete**.
 
 Every content publish now triggers a fresh static build automatically.
@@ -215,9 +237,10 @@ Every content publish now triggers a fresh static build automatically.
 
 ## Content Authoring
 
-All content is managed in **Sanity Studio** — no code changes needed for new
-posts, guides, or FAQs. The Astro build fetches content via GROQ queries at
-build time.
+Posts and guides are managed in **Sanity Studio** — no code changes needed for
+new ones. The Astro build fetches them via GROQ queries at build time. The FAQs
+there are for the app's Help. The homepage's own questions are in
+`src/components/Questions.astro`.
 
 To add a **new content type**:
 

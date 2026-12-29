@@ -4,17 +4,34 @@ import { getHeaderCategories } from "../lib/sanity";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 
+interface Props {
+  /**
+   * What stands beside the logo. The homepage asks for one thing, so it has
+   * the button, with the blog and guides only where there's room for them. A
+   * page made for a post has nothing to leave by.
+   */
+  beside?: "links" | "button" | "nothing";
+}
+
+const { beside = "links" } = Astro.props;
+
 const categories = await getHeaderCategories();
+const reading = categories.map((cat: any) => ({
+  label: cat.name,
+  href: `/${cat.slug}`,
+}));
 const links = [
   { label: "How it works", href: "/#how-it-works" },
-  { label: "FAQs", href: "/#faqs" },
-  ...categories.map((cat: any) => ({ label: cat.name, href: `/${cat.slug}` })),
+  { label: "What people ask", href: "/#faqs" },
+  ...reading,
 ];
+const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
 ---
 
 <div id="page-top" class="absolute top-0 h-2 w-px" aria-hidden="true"></div>
 <header
   id="top-bar"
+  data-wait={beside === "button"}
   class="group sticky top-0 z-50 w-full border-b border-transparent transition-colors duration-200 data-open:border-line data-open:bg-white data-scrolled:border-line data-scrolled:bg-white/90 data-scrolled:backdrop-blur-md"
 >
   <nav aria-label="Main" class="wrap flex h-16 items-center gap-3 lg:h-20">
@@ -28,85 +45,116 @@ const links = [
       />
     </a>
 
-    <ul class="mr-5 hidden items-center gap-1 text-[15px] font-medium md:flex">
-      {
-        links.map(({ label, href }) => (
-          <li>
-            <a
-              {href}
-              class="block rounded-full px-4 py-2.5 transition-colors duration-150 hover:bg-ink/6"
-            >
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      inBar.length > 0 && (
+        <ul class="mr-5 hidden items-center gap-1 text-[15px] font-medium md:flex">
+          {inBar.map(({ label, href }) => (
+            <li>
+              <a
+                {href}
+                class="block rounded-full px-4 py-2.5 transition-colors duration-150 hover:bg-ink/6"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
 
-    <Button
-      href={WAITLIST}
-      target="_blank"
-      rel="noopener"
-      size="sm"
-      class="max-[22rem]:hidden">Join the waitlist</Button
-    >
+    {
+      beside !== "nothing" && (
+        <Button
+          href={WAITLIST}
+          target="_blank"
+          rel="noopener"
+          size="sm"
+          class={
+            beside === "links"
+              ? "max-[24rem]:hidden"
+              : "max-md:group-data-wait:invisible max-md:group-data-wait:opacity-0 noscript:visible! noscript:opacity-100!"
+          }
+        >
+          Tell me when it's out
+        </Button>
+      )
+    }
 
-    <button
-      id="menu-button"
-      type="button"
-      aria-label="Menu"
-      aria-expanded="false"
-      aria-controls="menu"
-      class="-mr-2.5 grid size-11 cursor-pointer place-items-center rounded-full md:hidden"
-    >
-      <Icon name="Menu01" class="size-6 group-data-open:hidden" />
-      <Icon name="XClose" class="hidden size-6 group-data-open:block" />
-    </button>
+    {
+      beside === "links" && (
+        <button
+          id="menu-button"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="menu"
+          class="-mr-2.5 grid size-11 cursor-pointer place-items-center rounded-full md:hidden"
+        >
+          <Icon name="Menu01" class="size-6 group-data-open:hidden" />
+          <Icon name="XClose" class="hidden size-6 group-data-open:block" />
+        </button>
+      )
+    }
   </nav>
 
-  <div
-    id="menu"
-    hidden
-    class="absolute inset-x-0 top-full border-b border-line bg-white shadow-art md:hidden"
-  >
-    <ul class="wrap py-2 text-lg">
-      {
-        links.map(({ label, href }) => (
-          <li class="border-line not-first:border-t">
-            <a {href} class="block py-3.5">
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+  {
+    beside === "links" && (
+      <div
+        id="menu"
+        hidden
+        class="absolute inset-x-0 top-full border-b border-line bg-white shadow-art md:hidden"
+      >
+        <ul class="wrap py-2 text-lg">
+          {links.map(({ label, href }) => (
+            <li class="border-line not-first:border-t">
+              <a {href} class="block py-3.5">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
 </header>
 
 <script>
-  const byId = (id: string) => document.getElementById(id)!;
-  const bar = byId("top-bar");
+  const byId = (id: string) => document.getElementById(id);
+  const bar = byId("top-bar")!;
   const menu = byId("menu");
   const button = byId("menu-button");
 
   // Clear over the glow, then white once the page scrolls under it.
   new IntersectionObserver(([top]) => {
     bar.toggleAttribute("data-scrolled", !top.isIntersecting);
-  }).observe(byId("page-top"));
+  }).observe(byId("page-top")!);
 
-  function open(shown: boolean) {
-    menu.hidden = !shown;
-    bar.toggleAttribute("data-open", shown);
-    button.setAttribute("aria-expanded", String(shown));
+  // On a phone the homepage asks its question first, so there's one thing to
+  // press at a time. The button comes when the quick check has scrolled away.
+  const check = byId("quick-check");
+  if (check && bar.hasAttribute("data-wait")) {
+    new IntersectionObserver(([{ isIntersecting, boundingClientRect }]) => {
+      const passed = !isIntersecting && boundingClientRect.top < 0;
+      bar.toggleAttribute("data-wait", !passed);
+    }).observe(check);
   }
 
-  button.addEventListener("click", () => open(menu.hidden));
-  menu.addEventListener("click", (event) => {
-    if ((event.target as Element).closest("a")) open(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || menu.hidden) return;
-    open(false);
-    button.focus();
-  });
+  // Only pages with links in the bar have a menu.
+  if (menu && button) {
+    const open = (shown: boolean) => {
+      menu.hidden = !shown;
+      bar.toggleAttribute("data-open", shown);
+      button.setAttribute("aria-expanded", String(shown));
+    };
+
+    button.addEventListener("click", () => open(!!menu.hidden));
+    menu.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) open(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || menu.hidden) return;
+      open(false);
+      button.focus();
+    });
+  }
 </script>

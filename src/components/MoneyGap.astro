@@ -1,0 +1,419 @@
+---
+/**
+ * The quick check: of someone's last money, how much can't they place?
+ *
+ * "Your figures stay on this page" is a promise. No figure may be sent, saved,
+ * put in the address, or given to an event or a recording.
+ */
+import { WAITLIST } from "../lib/links";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import MoneyField from "./MoneyField.astro";
+
+const things = ["Food", "Transport", "Data and airtime", "Family"];
+const moreThings = ["Rent", "Light and fuel", "Savings", "Something else"];
+
+const chip =
+  "min-h-11 cursor-pointer rounded-full border border-line bg-white px-4 font-medium transition-colors duration-150 aria-pressed:border-lime aria-pressed:bg-lime";
+const plainLink = "link cursor-pointer text-left text-[15px]";
+---
+
+<section
+  id="quick-check"
+  class="wrap pb-16 max-lg:-scroll-mt-4 sm:pb-24"
+  data-needs-js
+>
+  <div
+    class="mx-auto max-w-xl rounded-3xl border border-line bg-white px-4 py-6 sm:p-8"
+  >
+    <form id="check" novalidate autocomplete="off">
+      <h2 id="check-opening" class="text-2xl font-semibold tracking-tight">
+        Let's check your last money
+      </h2>
+      <p class="mt-1.5 text-quiet">
+        Your figures stay on this page. Round figures are fine.
+      </p>
+
+      <div class="mt-6">
+        <MoneyField
+          id="came-in"
+          label="The last good money that entered your account, how much was it?"
+        />
+        <button type="button" id="add-other" class:list={[plainLink, "mt-3"]}>
+          Other money entered too, or you had some before? Add it.
+        </button>
+        <div id="other-step" class="mt-5" hidden>
+          <MoneyField
+            id="other"
+            label="Other money that entered, or was there before"
+          />
+        </div>
+      </div>
+
+      <div id="left-step" class="mt-6" hidden>
+        <MoneyField
+          id="left"
+          label="How much is left now, in all your accounts?"
+        />
+      </div>
+
+      <fieldset id="spent-step" class="mt-6" hidden>
+        <legend class="font-semibold">
+          What do you remember spending it on?
+        </legend>
+        <div id="things" class="mt-3 flex flex-wrap gap-2">
+          {
+            things.map((thing) => (
+              <button type="button" class={chip} data-thing={thing}>
+                {thing}
+              </button>
+            ))
+          }
+          {
+            moreThings.map((thing) => (
+              <button type="button" class={chip} data-thing={thing} hidden>
+                {thing}
+              </button>
+            ))
+          }
+          <button
+            type="button"
+            id="more-things"
+            class:list={[chip, "flex items-center gap-1.5 text-brand"]}
+          >
+            <Icon name="Plus" class="size-4" />More
+          </button>
+        </div>
+        <ul id="spent" class="mt-4 space-y-3"></ul>
+      </fieldset>
+
+      <p id="check-note" role="status" class="mt-5 font-medium empty:hidden">
+      </p>
+      <Button type="submit" class="mt-5 w-full sm:w-auto">
+        <span id="check-next">Next</span>
+      </Button>
+      <p class="mt-5">
+        <a href="#where-it-went" class={plainLink}
+          >I don't want to type. Just show me how it works.</a
+        >
+      </p>
+    </form>
+
+    <div id="answer" hidden>
+      <h2 id="answer-title" tabindex="-1" class="money text-section"></h2>
+      <p id="answer-sum" class="money mt-3 text-lead"></p>
+
+      <div id="answer-bar" class="mt-6">
+        <div class="bar" aria-hidden="true"><i></i><b></b></div>
+        <dl class="money mt-3 space-y-1">
+          <div class="flex justify-between gap-4">
+            <dt>Remembered</dt>
+            <dd id="answer-remembered"></dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt>Can't place</dt>
+            <dd id="answer-gap"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <p id="answer-comfort" class="mt-5 text-quiet empty:hidden"></p>
+      <div id="answer-next" class="mt-6 border-t border-line pt-6">
+        <p id="answer-offer" class="text-lg font-semibold"></p>
+        <Button
+          href={WAITLIST}
+          target="_blank"
+          rel="noopener"
+          class="mt-4 w-full sm:w-auto">I want to know next time</Button
+        >
+      </div>
+      <p class="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+        <a href="#where-it-went" class={plainLink}>See how it works</a>
+        <button type="button" id="check-again" class={plainLink}
+          >Change a figure</button
+        >
+      </p>
+    </div>
+  </div>
+
+  <template id="spent-row">
+    <li class="flex items-center gap-2">
+      <label class="min-w-0 flex-1 leading-5"></label>
+      <span class="field h-12 w-36 shrink-0 px-3 sm:w-44">
+        <span aria-hidden="true">₦</span>
+        <input type="text" inputmode="numeric" data-money />
+      </span>
+      <button
+        type="button"
+        class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-quiet"
+      >
+        <Icon name="XClose" class="size-5" />
+      </button>
+    </li>
+  </template>
+</section>
+
+<style>
+  /* Striped is what they remember, dashed is what they can't place. */
+  .bar {
+    display: flex;
+    gap: 4px;
+    height: 0.875rem;
+  }
+  .bar i {
+    width: var(--share);
+    border-radius: 99px;
+    background: repeating-linear-gradient(
+        135deg,
+        var(--color-green) 0 2.83px,
+        transparent 2.83px 5.66px
+      )
+      var(--color-track);
+  }
+  .bar b {
+    flex: 1;
+    border: 2px dashed var(--color-line-strong);
+    border-radius: 99px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      animation: fill 700ms 150ms var(--ease-out) both;
+    }
+  }
+  @keyframes fill {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
+
+<script>
+  import { naira } from "../lib/example";
+  import { moneyGap } from "../lib/moneyGap";
+
+  const byId = <T extends HTMLElement = HTMLElement>(id: string) =>
+    document.getElementById(id) as T;
+  const section = byId("quick-check");
+  const form = byId<HTMLFormElement>("check");
+  const answer = byId("answer");
+  const cameIn = byId<HTMLInputElement>("came-in");
+  const other = byId<HTMLInputElement>("other");
+  const left = byId<HTMLInputElement>("left");
+  const spent = byId("spent");
+  const next = byId("check-next");
+
+  const openings: Record<string, string> = {
+    all: "Okay, let's check.",
+    some: "Let's see how much.",
+    none: "You're not alone. Let's see how much.",
+  };
+  document.querySelectorAll<HTMLElement>("[data-know]").forEach((button) => {
+    button.addEventListener("click", () => {
+      byId("check-opening").textContent = openings[button.dataset.know!];
+      showForm();
+      goTo(cameIn);
+    });
+  });
+
+  /* ── Amounts ── */
+
+  const digits = (field: HTMLInputElement) =>
+    field.value.replace(/\.\d*$/, "").replace(/\D/g, "");
+  const amount = (field: HTMLInputElement) => Number(digits(field));
+
+  // Puts the commas in and keeps the caret beside the digit it was at.
+  form.addEventListener("input", ({ target }) => {
+    const field = target as HTMLInputElement;
+    if (!field.matches("[data-money]")) return;
+    const end = field.selectionStart ?? field.value.length;
+    let after = field.value.slice(end).replace(/\D/g, "").length;
+    const text = digits(field).slice(0, 9);
+    field.value = text && Number(text).toLocaleString("en-NG");
+    let caret = field.value.length;
+    while (after > 0 && caret > 0) {
+      if (/\d/.test(field.value[--caret])) after--;
+    }
+    field.setSelectionRange(caret, caret);
+  });
+
+  /* ── One question at a time ── */
+
+  /** Focus before the scroll, or a phone won't open its keyboard. */
+  function goTo(field: HTMLElement) {
+    field.focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start" });
+  }
+  function say(text: string, field?: HTMLElement) {
+    byId("check-note").textContent = text;
+    field?.focus();
+  }
+  function open(step: string, field: HTMLElement) {
+    say("");
+    byId(step).hidden = false;
+    field.focus();
+  }
+  function askForOther() {
+    byId("add-other").hidden = true;
+    byId("other-step").hidden = false;
+  }
+  function showForm() {
+    answer.hidden = true;
+    form.hidden = false;
+  }
+
+  byId("add-other").addEventListener("click", () => {
+    askForOther();
+    other.focus();
+  });
+  byId("check-again").addEventListener("click", () => {
+    showForm();
+    say("");
+    goTo(cameIn);
+  });
+
+  let askedForMore = false;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!amount(cameIn))
+      return say("How much entered? A guess is fine.", cameIn);
+    if (byId("left-step").hidden) return open("left-step", left);
+    if (!digits(left))
+      return say("How much is left? Put 0 if it has finished.", left);
+
+    const remembered = [...spent.querySelectorAll("input")];
+    const figures = {
+      cameIn: amount(cameIn),
+      other: amount(other),
+      left: amount(left),
+      remembered: remembered.reduce((sum, field) => sum + amount(field), 0),
+    };
+    const { kind, wentOut, cantPlace } = moneyGap(figures);
+    if (kind === "moreLeft") {
+      askForOther();
+      return say(
+        "You have more left than what entered. Did other money enter too, or did you have some before? Add it.",
+        other,
+      );
+    }
+    if (kind === "nothingOut") {
+      return say(
+        "Nothing has gone out yet. Try the money before it, and what was left when this one entered.",
+        cameIn,
+      );
+    }
+
+    const firstThing = byId("things").querySelector("button")!;
+    if (byId("spent-step").hidden) {
+      next.textContent = "Check am";
+      return open("spent-step", firstThing);
+    }
+    if (!figures.remembered) {
+      const empty = remembered[0] ?? firstThing;
+      return say("Tap one thing you spent on, and put a rough amount.", empty);
+    }
+    // Someone who got tired after one would see a gap we made bigger.
+    if (!askedForMore) {
+      askedForMore = true;
+      next.textContent = "That's all. Check am";
+      say("Anything else you remember? Tap it above.");
+      return next.scrollIntoView({ block: "nearest" });
+    }
+
+    say("");
+    show(kind, wentOut, figures.remembered, cantPlace);
+  });
+
+  /* ── What they remember ── */
+
+  byId("more-things").addEventListener("click", ({ currentTarget }) => {
+    const button = currentTarget as HTMLElement;
+    const rest = section.querySelectorAll<HTMLElement>("[data-thing][hidden]");
+    rest.forEach((thing) => (thing.hidden = false));
+    button.hidden = true;
+    rest[0]?.focus();
+  });
+
+  let rows = 0;
+  section.querySelectorAll<HTMLElement>("[data-thing]").forEach((button) => {
+    const thing = button.dataset.thing!;
+    // "Something else" can be more than one thing. The others are used once.
+    const once = thing !== "Something else";
+    let row: Element | undefined;
+    if (once) button.setAttribute("aria-pressed", "false");
+
+    button.addEventListener("click", () => {
+      if (once && row) return drop(row);
+      const copy = byId<HTMLTemplateElement>("spent-row").content.cloneNode(
+        true,
+      ) as DocumentFragment;
+      const added = (row = copy.firstElementChild!);
+      const field = added.querySelector("input")!;
+      const label = added.querySelector("label")!;
+      field.id = label.htmlFor = `spent-${++rows}`;
+      label.textContent = thing;
+      const remove = added.querySelector("button")!;
+      remove.setAttribute("aria-label", `Remove ${thing}`);
+      remove.addEventListener("click", () => {
+        drop(added);
+        button.focus();
+      });
+      spent.append(added);
+      if (once) button.setAttribute("aria-pressed", "true");
+      field.focus();
+    });
+
+    function drop(gone: Element) {
+      gone.remove();
+      row = undefined;
+      if (once) button.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  /* ── The answer ── */
+
+  function show(
+    kind: "gap" | "placed" | "tooMuch",
+    wentOut: number,
+    remembered: number,
+    cantPlace: number,
+  ) {
+    const words = {
+      gap: {
+        title: `${naira(cantPlace)} you can't place`,
+        sum: `${naira(wentOut)} went out. You remember ${naira(remembered)} of it.`,
+        comfort: "It's normal. Who remembers every transfer?",
+        offer: "Next time money enters, let your alerts do the writing.",
+      },
+      placed: {
+        title: `You can place ${cantPlace ? "almost " : ""}all of it`,
+        sum: `${naira(wentOut)} went out. You remember ${naira(remembered)} of it.`,
+        comfort: "",
+        offer: "MoniMata can keep it that way, without the writing.",
+      },
+      tooMuch: {
+        title: `You remember ${naira(-cantPlace)} more than went out`,
+        sum: `${naira(wentOut)} went out, but you remember ${naira(remembered)}.`,
+        comfort: "One figure may be a guess, or other money entered too.",
+        offer: "",
+      },
+    }[kind];
+    byId("answer-title").textContent = words.title;
+    byId("answer-sum").textContent = words.sum;
+    byId("answer-comfort").textContent = words.comfort;
+    byId("answer-offer").textContent = words.offer;
+    byId("answer-remembered").textContent = naira(remembered);
+    byId("answer-gap").textContent = naira(cantPlace);
+    byId("answer-bar").hidden = kind !== "gap";
+    byId("answer-next").hidden = !words.offer;
+    byId("answer-bar").style.setProperty(
+      "--share",
+      `${(remembered / wentOut) * 100}%`,
+    );
+    form.hidden = true;
+    answer.hidden = false;
+    goTo(byId("answer-title"));
+  }
+</script>

@@ -1,56 +1,52 @@
 ---
-import { WAITLIST } from "../lib/links";
 import AlertAnswered from "./art/AlertAnswered.astro";
-import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+
+// The headline asks, and these answer it: a list on a phone, pills where
+// there's room.
+const answers = [
+  { know: "all", label: "I know all of it" },
+  { know: "some", label: "I know some" },
+  { know: "none", label: "I can't even say" },
+];
 ---
 
 <section class="overflow-x-clip">
   <div
-    class="wrap relative isolate grid gap-y-12 pt-8 pb-20 sm:pt-14 lg:grid-cols-[1fr_30rem] lg:items-center lg:gap-x-12 lg:pt-10 lg:pb-24"
+    class="wrap relative isolate grid gap-y-10 pt-4 pb-16 sm:pt-12 lg:grid-cols-[1fr_30rem] lg:items-center lg:gap-x-12 lg:pt-8 lg:pb-24"
   >
     <div>
-      <h1 class="text-hero">
-        Give every <span class="kobo">kobo</span> a job.
+      <p class="font-medium">Budgeting app for Nigerians</p>
+      <h1 id="question" class="mt-2 text-hero sm:mt-3">
+        Money entered. Where did it go?
       </h1>
-      <p class="mt-6 max-w-lg text-lead">
-        The open-source budgeting app built for Nigeria. Transactions captured
-        from bank alert emails, AI categorisation, and nudges in Pidgin.
-      </p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <Button
-          href={WAITLIST}
-          target="_blank"
-          rel="noopener"
-          class="w-full sm:w-auto">Join the waitlist</Button
-        >
-        <p class="text-[15px]">Coming soon to Android and iPhone</p>
+
+      <div
+        role="group"
+        aria-labelledby="question"
+        class="mt-6 overflow-hidden rounded-3xl border border-line bg-white sm:mt-8 sm:flex sm:flex-wrap sm:gap-2 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent"
+        data-needs-js
+      >
+        {
+          answers.map(({ know, label }) => (
+            <button
+              type="button"
+              data-know={know}
+              class="flex min-h-14 w-full cursor-pointer items-center justify-between border-line bg-white px-5 text-left text-[17px] font-medium -outline-offset-4 transition-[scale,background-color] duration-150 ease-out not-first:border-t active:bg-tint sm:min-h-12 sm:w-auto sm:rounded-full sm:border sm:px-6 sm:text-base sm:outline-offset-2 sm:active:scale-[.97]"
+            >
+              {label}
+              <Icon name="ChevronRight" class="size-5 text-quiet sm:hidden" />
+            </button>
+          ))
+        }
       </div>
+
+      <p class="mt-6 max-w-xl text-lead sm:mt-8">
+        See where your money went and what's left, from your bank's alert
+        emails.
+      </p>
+      <p class="mt-3 text-[15px]">Not a loan app. It can't touch your money.</p>
     </div>
     <AlertAnswered />
   </div>
 </section>
-
-<style>
-  /* Even a kobo gets the bar a category has: striped is spent, solid is left. */
-  .kobo {
-    position: relative;
-    display: inline-block;
-  }
-  .kobo::after {
-    content: "";
-    position: absolute;
-    right: 0.02em;
-    bottom: -0.06em;
-    left: 0.04em;
-    height: 0.1em;
-    border-radius: 1em;
-    background:
-      repeating-linear-gradient(
-          135deg,
-          var(--color-brand) 0 0.045em,
-          transparent 0.045em 0.09em
-        )
-        left / 60% 100% no-repeat,
-      linear-gradient(var(--color-brand) 0 0) right / 40.5% 100% no-repeat;
-  }
-</style>

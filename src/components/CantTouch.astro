@@ -1,0 +1,43 @@
+---
+import { GITHUB } from "../lib/links";
+import Icon from "./Icon.astro";
+
+const facts = [
+  "We never ask for your bank password, PIN or card details.",
+  "We see only the emails you choose to forward. Not your inbox.",
+  "We keep the transactions, not the emails.",
+  "We don't give loans, and we don't sell your information.",
+  "You can take your data and delete your account yourself, even if you've stopped paying.",
+];
+---
+
+<section class="wrap py-16 sm:py-24">
+  <div
+    class="grid gap-x-16 gap-y-8 rounded-3xl bg-linear-to-br from-deep to-brand px-5 py-10 text-white sm:p-12 lg:grid-cols-[2fr_3fr] lg:p-16"
+  >
+    <h2 class="text-section">It can't touch your money</h2>
+    <div>
+      <ul class="space-y-4 text-lg leading-7">
+        {
+          facts.map((fact) => (
+            <li class="flex gap-3">
+              <Icon name="CheckCircle" class="mt-0.5 size-6 text-lime" />
+              {fact}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 border-t border-white/20 pt-6 text-mint">
+        Made by Desktop Technologies Limited, registered in Nigeria. Our code is
+        public, so anybody can check.
+        <a
+          href={GITHUB}
+          target="_blank"
+          rel="noopener"
+          class="font-medium whitespace-nowrap text-white underline underline-offset-3 focus-visible:outline-lime"
+          >See it on GitHub</a
+        >
+      </p>
+    </div>
+  </div>
+</section>

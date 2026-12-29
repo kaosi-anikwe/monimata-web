@@ -1,0 +1,35 @@
+---
+/**
+ * The homepage without what can wait, for links from posts and messages. It
+ * says the homepage is the one to list, so the two don't compete in search.
+ */
+import FinalAsk from "../components/FinalAsk.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import MoneyGap from "../components/MoneyGap.astro";
+import WhereItWent from "../components/WhereItWent.astro";
+import WhyWeBuiltThis from "../components/WhyWeBuiltThis.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Your last money, do you know where it went? | MoniMata"
+  description="Three quick questions, and your figures stay on the page."
+  ogImage="/og/where-did-my-money-go.png"
+  canonicalUrl="https://monimata.ng/"
+  glow="tall"
+>
+  <Header beside="nothing" />
+  <main id="main-content">
+    <Hero />
+    <MoneyGap />
+    <WhyWeBuiltThis />
+    <WhereItWent />
+    <div class="h-16 sm:h-24"></div>
+    <HowItWorks />
+    <FinalAsk />
+  </main>
+  <Footer />
+</BaseLayout>

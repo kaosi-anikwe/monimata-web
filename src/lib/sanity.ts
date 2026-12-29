@@ -109,13 +109,17 @@ export async function getPostSlugs() {
   );
 }
 
-// ─── FAQs ───
+// ─── Questions ───
 
 // Some answers are only for people already using the app, in its Help. One
-// that doesn't say is shown.
-export async function getFAQs() {
-  if (!sanityClient) return null;
+// that doesn't say is shown here too.
+export async function getQuestions() {
+  if (!sanityClient) return [];
   return sanityClient.fetch(
-    `*[_type == "faq" && showOnWebsite != false] | order(order asc){ question, answer }`
+    `*[_type == "faq" && showOnWebsite != false] | order(order asc){
+      question,
+      answer,
+      "text": pt::text(answer)
+    }`
   );
 }

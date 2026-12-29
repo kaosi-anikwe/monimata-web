@@ -1,0 +1,56 @@
+---
+/**
+ * What people ask before they join. The questions are in Sanity, each with a
+ * switch for whether it shows here.
+ */
+import { PortableText } from "astro-portabletext";
+import { getQuestions } from "../lib/sanity";
+import Icon from "./Icon.astro";
+
+const questions = await getQuestions();
+---
+
+<section
+  id="faqs"
+  class="wrap grid gap-x-16 gap-y-8 pb-16 sm:pb-24 lg:grid-cols-[2fr_3fr]"
+>
+  <h2 class="text-section lg:sticky lg:top-32 lg:self-start">
+    What people ask
+  </h2>
+  <div class="border-y border-line">
+    {
+      questions.map(({ question, answer }: any, i: number) => (
+        <details
+          name="questions"
+          open={i === 0}
+          class="group border-line not-first:border-t"
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg leading-6 font-semibold [&::-webkit-details-marker]:hidden">
+            {question}
+            <Icon name="Plus" class="size-6 text-quiet group-open:hidden" />
+            <Icon
+              name="Minus"
+              class="hidden size-6 text-quiet group-open:block"
+            />
+          </summary>
+          <div class="max-w-2xl space-y-3 pb-6 text-quiet [&_a]:link [&_ol]:list-decimal [&_ul]:list-disc [&_:is(ol,ul)]:space-y-1.5 [&_:is(ol,ul)]:pl-5">
+            <PortableText value={answer} />
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: questions.map(({ question: name, text }: any) => ({
+      "@type": "Question",
+      name,
+      acceptedAnswer: { "@type": "Answer", text },
+    })),
+  })}
+/>

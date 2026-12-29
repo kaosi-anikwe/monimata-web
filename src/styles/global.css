@@ -165,3 +165,25 @@
 @utility money {
   font-variant-numeric: tabular-nums;
 }
+
+/* A field to type in: the box is a wrapper, so a ₦ or an icon can sit in it. */
+@utility field {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.75rem;
+  background: var(--color-white);
+  &:focus-within {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  & input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    background: none;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+}

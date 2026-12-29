@@ -1,0 +1,19 @@
+---
+/** An amount in naira. Commas go in as it's typed (see MoneyGap). */
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"input"> {
+  id: string;
+  label: string;
+}
+
+const { id, label, ...rest } = Astro.props;
+---
+
+<div>
+  <label for={id} class="font-semibold">{label}</label>
+  <span class="field mt-2 h-14 px-4 text-xl">
+    <span aria-hidden="true">₦</span>
+    <input {id} type="text" inputmode="numeric" data-money {...rest} />
+  </span>
+</div>
