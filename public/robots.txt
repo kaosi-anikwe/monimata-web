@@ -1,29 +1,14 @@
+# Anyone may read this site, AI tools too. /llms.txt has it in short.
 User-agent: *
 Allow: /
 
+# Cloudflare can add rules above these that keep out what collects pages for
+# AI. A crawler named in both reads them together, and Allow wins.
 User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: AnthropicBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
+User-agent: CCBot
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://monimata.ng/sitemap-index.xml
-Llms-Txt: https://monimata.ng/llms.txt

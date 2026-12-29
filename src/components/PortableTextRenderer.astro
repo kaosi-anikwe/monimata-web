@@ -1,6 +1,6 @@
 ---
 import { PortableText } from "astro-portabletext";
-import { urlFor } from "../lib/sanity";
+import { picture } from "../lib/sanity";
 import { createHighlighter } from "shiki";
 import Icon from "./Icon.astro";
 
@@ -164,11 +164,16 @@ function renderBlockChildren(block: any): string {
 
   // ── Image ──
   if (block._type === "image") {
-    const imgUrl = urlFor(block)?.width(960).url();
-    if (!imgUrl) return null;
+    const image = picture(block);
+    if (!image) return null;
     return (
       <figure>
-        <img src={imgUrl} alt={block.alt || ""} loading="lazy" />
+        <img
+          {...image}
+          sizes="(min-width: 48rem) 45rem, 100vw"
+          alt={block.alt || ""}
+          loading="lazy"
+        />
         {block.caption && <figcaption>{block.caption}</figcaption>}
       </figure>
     );

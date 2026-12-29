@@ -10,9 +10,9 @@ const columns = [
     links: [
       { label: "How it works", href: "/#how-it-works" },
       { label: "What people ask", href: "/#faqs" },
-      ...categories.map((c: any) => ({ label: c.name, href: `/${c.slug}` })),
-      { label: "Privacy policy", href: "/privacy-policy" },
-      { label: "Terms of service", href: "/terms-of-service" },
+      ...categories.map((c: any) => ({ label: c.name, href: `/${c.slug}/` })),
+      { label: "Privacy policy", href: "/privacy-policy/" },
+      { label: "Terms of service", href: "/terms-of-service/" },
     ],
   },
   {

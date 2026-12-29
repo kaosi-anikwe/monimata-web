@@ -1,10 +1,15 @@
 ---
-/** Says on the page whether MoniMata reads someone's bank alerts. */
+/**
+ * Says on the page whether MoniMata reads someone's bank alerts. The list is
+ * there in words first, for whatever reads the page without running it, such
+ * as an AI tool. The search takes its place.
+ */
 import { supportedBanks } from "../lib/banks";
 import { WAITLIST } from "../lib/links";
 import Icon from "./Icon.astro";
 
 const banks = await supportedBanks();
+const list = new Intl.ListFormat("en-GB").format(banks);
 ---
 
 {
@@ -12,13 +17,12 @@ const banks = await supportedBanks();
     <div
       id="your-bank"
       class="mt-10 grid gap-x-12 gap-y-4 rounded-3xl border border-line p-5 sm:p-8 lg:mt-14 lg:grid-cols-2 lg:items-start"
-      data-needs-js
     >
       <div>
         <label for="bank" class="text-2xl font-semibold tracking-tight">
           Is your bank there?
         </label>
-        <span class="field mt-4 h-14 px-4 text-lg">
+        <span class="field mt-4 h-14 px-4 text-lg" data-needs-js>
           <Icon name="SearchMd" class="size-5 text-quiet" />
           <input
             id="bank"
@@ -28,6 +32,10 @@ const banks = await supportedBanks();
             data-banks={JSON.stringify(banks)}
           />
         </span>
+        <p id="bank-list" class="mt-4 text-lg">
+          MoniMata reads alerts from {list} so far. You can add an account at
+          any other bank and record it yourself.
+        </p>
       </div>
       <div role="status" class="lg:pt-12">
         <p id="bank-yes" class="flex gap-3 text-lg leading-7" hidden>
@@ -62,6 +70,7 @@ const banks = await supportedBanks();
   const yes = document.getElementById("bank-yes");
   const no = document.getElementById("bank-no");
   const banks: string[] = JSON.parse(field?.dataset.banks ?? "[]");
+  document.getElementById("bank-list")?.setAttribute("hidden", "");
 
   field?.addEventListener("input", () => {
     const found = findBanks(banks, field.value);

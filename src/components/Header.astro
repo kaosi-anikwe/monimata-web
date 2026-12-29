@@ -18,7 +18,7 @@ const { beside = "links" } = Astro.props;
 const categories = await getHeaderCategories();
 const reading = categories.map((cat: any) => ({
   label: cat.name,
-  href: `/${cat.slug}`,
+  href: `/${cat.slug}/`,
 }));
 const links = [
   { label: "How it works", href: "/#how-it-works" },
@@ -107,6 +107,11 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
               </a>
             </li>
           ))}
+          <li class="border-t border-line py-4 min-[24rem]:hidden">
+            <Button href={WAITLIST} target="_blank" rel="noopener" size="sm">
+              Tell me when it's out
+            </Button>
+          </li>
         </ul>
       </div>
     )

@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { supportedBanks } from "../lib/banks";
 import { GITHUB, INSTAGRAM, TIKTOK, X } from "../lib/links";
-import { getCategories, getPosts } from "../lib/sanity";
+import { getPosts } from "../lib/sanity";
 
 const about = (banks: string[]) => `# MoniMata
 
@@ -37,37 +37,31 @@ Desktop Technologies Limited, registered in Nigeria. The code of the app and its
 
 ## Pages
 
-- Homepage: https://monimata.ng/
-- Join the list: https://monimata.ng/#cta
-- Blog: https://monimata.ng/blog
-- Guides: https://monimata.ng/guides
-- Privacy policy: https://monimata.ng/privacy-policy
-- Terms of service: https://monimata.ng/terms-of-service
-- Instagram: ${INSTAGRAM}
-- TikTok: ${TIKTOK}
-- X: ${X}`;
+- [Homepage](https://monimata.ng/)
+- [Join the list](https://monimata.ng/#cta)
+- [Blog](https://monimata.ng/blog/)
+- [Guides](https://monimata.ng/guides/)
+- [Privacy policy](https://monimata.ng/privacy-policy/)
+- [Terms of service](https://monimata.ng/terms-of-service/)
+- [Instagram](${INSTAGRAM})
+- [TikTok](${TIKTOK})
+- [X](${X})`;
 
 export const GET: APIRoute = async () => {
-  const categories = await getCategories();
   const posts = await getPosts();
 
   const lines: string[] = [about(await supportedBanks())];
-
-  if (categories.length > 0) {
-    lines.push("", "## Categories", "");
-    for (const cat of categories) {
-      lines.push(`/${cat.slug}  ${cat.name} — articles and guides`);
-    }
-  }
 
   if (posts.length > 0) {
     lines.push("", "## Articles", "");
     for (const post of posts) {
       const catSlug = post.category?.slug || "blog";
       const excerpt = post.excerpt
-        ? post.excerpt.replace(/\n/g, " ").slice(0, 120).trim()
-        : post.title;
-      lines.push(`/${catSlug}/${post.slug}  ${excerpt}`);
+        ? `: ${post.excerpt.replace(/\s+/g, " ").trim()}`
+        : "";
+      lines.push(
+        `- [${post.title}](https://monimata.ng/${catSlug}/${post.slug}/)${excerpt}`,
+      );
     }
   }
 
