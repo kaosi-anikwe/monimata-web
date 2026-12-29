@@ -2,13 +2,13 @@
 import CantTouch from "../components/CantTouch.astro";
 import FinalAsk from "../components/FinalAsk.astro";
 import Footer from "../components/Footer.astro";
-import FounderNote from "../components/FounderNote.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import MoneyGap from "../components/MoneyGap.astro";
 import Questions from "../components/Questions.astro";
 import WhereItWent from "../components/WhereItWent.astro";
+import WhyWeBuiltThis from "../components/WhyWeBuiltThis.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { GITHUB, INSTAGRAM, TIKTOK, X } from "../lib/links";
 
@@ -26,7 +26,6 @@ const data = {
         "A budgeting app for Nigerians. It turns bank alert emails into one clear picture of where your money went and what's left.",
       address: { "@type": "PostalAddress", addressCountry: "NG" },
       areaServed: "Nigeria",
-      founder: { "@type": "Person", name: "Kaosi Anikwe" },
       sameAs: [X, INSTAGRAM, TIKTOK, GITHUB],
     },
     {
@@ -44,7 +43,7 @@ const data = {
   <main id="main-content">
     <Hero />
     <MoneyGap />
-    <FounderNote />
+    <WhyWeBuiltThis />
     <WhereItWent />
     <CantTouch />
     <HowItWorks />

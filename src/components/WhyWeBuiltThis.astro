@@ -1,0 +1,50 @@
+---
+import { Picture } from "astro:assets";
+import kaosi from "../assets/images/kaosi-anikwe.jpg";
+
+// The co-founders, each in their own words and with the same room.
+const cofounders = [
+  {
+    name: "Kaosi Anikwe",
+    photo: kaosi,
+    words: [
+      "I started making money, and I wasn't spending anyhow. But it never really added up.",
+      "I had a budget, but it was in my head. Nothing was keeping me accountable.",
+      "I needed to take my money more seriously. That's why we built MoniMata. Now my alerts do the writing.",
+    ],
+  },
+];
+---
+
+<section
+  class="wrap grid gap-x-16 gap-y-6 pb-16 sm:gap-y-8 sm:pb-24 lg:grid-cols-[2fr_3fr]"
+>
+  <h2 class="text-section">Why we built this</h2>
+  <div class="grid gap-x-12 gap-y-12">
+    {
+      cofounders.map(({ name, photo, words }) => (
+        <figure class="max-w-2xl">
+          <blockquote class="space-y-4 text-lead">
+            {words.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </blockquote>
+          <figcaption class="mt-6 flex items-center gap-3.5">
+            <Picture
+              src={photo}
+              alt=""
+              formats={["avif", "webp"]}
+              widths={[56, 112, 168]}
+              sizes="3.5rem"
+              class="size-14 rounded-full"
+            />
+            <span>
+              <span class="block font-semibold">{name}</span>
+              <span class="text-quiet">Co-founder</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
