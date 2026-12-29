@@ -1,42 +1,13 @@
 ---
+/**
+ * What people ask before they join. The questions are in Sanity, each with a
+ * switch for whether it shows here.
+ */
+import { PortableText } from "astro-portabletext";
+import { getQuestions } from "../lib/sanity";
 import Icon from "./Icon.astro";
 
-const questions = [
-  ["Is this a loan app?", "No. We don't give loans or hold your money."],
-  [
-    "Will it read all my emails?",
-    "No. We get only the bank alerts you forward.",
-  ],
-  [
-    "Can it find where my last money went?",
-    "It starts from when you start. For some banks you can upload a statement to bring in older transactions.",
-  ],
-  [
-    "I don't earn a salary. Will it work for me?",
-    "Yes. Whenever money enters, you decide what it's for. It doesn't have to be the same amount or the same day.",
-  ],
-  [
-    "My problem is that the money isn't enough.",
-    "MoniMata can't add to it. It can show you what's happening with what you have.",
-  ],
-  ["Will it tell me how to spend?", "No. You decide."],
-  [
-    "I've tried budgeting. I always stop.",
-    "You don't have to write down every bank transaction here. You check what came in and confirm it.",
-  ],
-  [
-    "Can it use my SMS alerts?",
-    "No, only email. Keep your SMS alerts on, they help you notice fraud.",
-  ],
-  [
-    "Do I need a computer to set it up?",
-    "No. You can do it on your phone, with your browser in desktop mode. We show you each step.",
-  ],
-  [
-    "Is it for Android or iPhone?",
-    "Both. Join the list and we'll tell you when it's out for your phone.",
-  ],
-];
+const questions = await getQuestions();
 ---
 
 <section
@@ -48,7 +19,7 @@ const questions = [
   </h2>
   <div class="border-y border-line">
     {
-      questions.map(([question, answer], i) => (
+      questions.map(({ question, answer }: any, i: number) => (
         <details
           name="questions"
           open={i === 0}
@@ -62,7 +33,9 @@ const questions = [
               class="hidden size-6 text-quiet group-open:block"
             />
           </summary>
-          <p class="max-w-2xl pb-6 text-quiet">{answer}</p>
+          <div class="max-w-2xl space-y-3 pb-6 text-quiet [&_a]:link [&_ol]:list-decimal [&_ul]:list-disc [&_:is(ol,ul)]:space-y-1.5 [&_:is(ol,ul)]:pl-5">
+            <PortableText value={answer} />
+          </div>
         </details>
       ))
     }
@@ -74,7 +47,7 @@ const questions = [
   set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: questions.map(([name, text]) => ({
+    mainEntity: questions.map(({ question: name, text }: any) => ({
       "@type": "Question",
       name,
       acceptedAnswer: { "@type": "Answer", text },
