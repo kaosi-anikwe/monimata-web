@@ -18,7 +18,12 @@ const columns = [
   {
     title: "Get started",
     links: [
-      { label: "Tell me when it's out", href: WAITLIST, away: true },
+      {
+        label: "Tell me when it's out",
+        href: WAITLIST,
+        away: true,
+        event: "Waitlist: footer",
+      },
       { label: "GitHub", href: GITHUB, away: true },
     ],
   },
@@ -93,12 +98,13 @@ const profiles = [
         <div>
           <h2 class="font-semibold">{title}</h2>
           <ul class="mt-2 text-quiet">
-            {links.map(({ label, href, away }) => (
+            {links.map(({ label, href, away, event }) => (
               <li>
                 <a
                   {href}
                   target={away && "_blank"}
                   rel={away && "noopener"}
+                  data-umami-event={event}
                   class="inline-block py-1.5 transition-colors duration-150 hover:text-ink"
                 >
                   {label}

@@ -157,6 +157,44 @@ navigation are the website's own.
 - **Sharing pictures** are drawn at build time by `src/lib/og.ts`. Each has to
   stay under 300 KB, or WhatsApp leaves it out.
 
+### Counting visits
+
+[Umami](https://umami.is/docs), on our own server at `https://a.monimata.ng`,
+counts visits to the live site, not to previews or your own computer. Its tag is
+in `BaseLayout.astro`. We use only what Umami counts by itself, and presses on
+the waitlist buttons: no recordings, and no other presses. Section 9 of the
+privacy policy lists it, so change both together.
+
+- **A waitlist button** has a name for where it is, such as
+  `data-umami-event="Waitlist: footer"`. Umami shows them under Events.
+- **Links in our posts and messages need a tag,** such as
+  `https://monimata.ng/?utm_source=tiktok`. The app someone opens a link in often
+  doesn't say where they came from. Umami shows the tags under UTM.
+- **A page with `unlisted`** doesn't send the part of its address after the "?".
+  That's where an invite has its code.
+- **Your own visits** stop counting once you run
+  `localStorage.setItem("umami.disabled", 1)` in the browser's console on
+  monimata.ng.
+
+### Deleting old visits
+
+The privacy policy promises that the counts go within two years, and Umami keeps
+them until someone deletes them. Before December 2028, add these to Umami in
+Coolify as two Scheduled Tasks, with the container `postgresql` and the
+frequency `daily`. The first deletes old page views, and the second the visitors
+who have none left:
+
+```bash
+psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "DELETE FROM website_event WHERE website_id = 'c21c5316-f13f-4c50-b59b-5cdd177a17ad' AND created_at < now() - interval '729 days'"
+```
+
+```bash
+psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "DELETE FROM session s WHERE website_id = 'c21c5316-f13f-4c50-b59b-5cdd177a17ad' AND created_at < now() - interval '729 days' AND NOT EXISTS (SELECT FROM website_event e WHERE e.session_id = s.session_id)"
+```
+
+If Umami shares a database server with something else, put the name of its own
+database in place of `"$POSTGRES_DB"`.
+
 ---
 
 ## Getting Started
