@@ -11,7 +11,7 @@ const { title, text, actions = [] } = Astro.props;
 ---
 
 <div
-  class="flex w-82 max-w-full gap-3 rounded-3xl border border-line bg-white px-4 py-3.5 text-sm text-ink"
+  class="flex gap-3 rounded-3xl border border-line bg-white px-4 py-3.5 text-sm text-ink"
 >
   <span
     class="grid size-9 shrink-0 place-items-center rounded-full border border-line"
@@ -23,7 +23,7 @@ const { title, text, actions = [] } = Astro.props;
     <p>{text}</p>
     {
       actions.length > 0 && (
-        <p class="mt-1.5 flex gap-5 font-medium text-brand">
+        <p class="actions mt-1.5 flex gap-5 font-medium text-brand">
           {actions.map((action) => (
             <span>{action}</span>
           ))}

@@ -1,7 +1,8 @@
 ---
 /**
  * The first picture on the page: a bank's alert lands, then MoniMata says what
- * it means. It plays once. Day 19 of the example month.
+ * it means. It plays once. A phone has only MoniMata's answer, because the
+ * words above it are enough to take in. Day 19 of the example month.
  */
 import AlertCard from "./AlertCard.astro";
 import Coin from "./Coin.astro";
@@ -21,7 +22,7 @@ import Notification from "./Notification.astro";
   />
   <Coin
     name="far-1"
-    class="top-1 right-3 w-8 lg:top-1 lg:right-8 lg:w-10"
+    class="hidden sm:top-1 sm:right-3 sm:block sm:w-8 lg:right-8 lg:w-10"
     turn={-24}
     float={3}
   />
@@ -32,7 +33,7 @@ import Notification from "./Notification.astro";
     float={3.8}
   />
 
-  <div class="card alert">
+  <div class="alert">
     <AlertCard
       kind="Debit alert"
       time="2:14 PM"
@@ -43,7 +44,7 @@ import Notification from "./Notification.astro";
       ]}
     />
   </div>
-  <div class="card answer">
+  <div class="answer">
     <Notification
       title="₦5,000.00 at Mama Nkechi Stores"
       text="Food & Groceries? ₦35,000.00 left this month."
@@ -59,51 +60,67 @@ import Notification from "./Notification.astro";
   />
   <Coin
     name="front-right"
-    class="-right-4 -bottom-9 w-17 lg:top-91 lg:right-0 lg:bottom-auto lg:w-28"
+    class="hidden sm:-right-4 sm:-bottom-9 sm:block sm:w-17 lg:top-91 lg:right-0 lg:bottom-auto lg:w-28"
     turn={-20}
     float={3.2}
   />
 </div>
 
 <style>
-  .answered {
-    position: relative;
-    width: 100%;
-    max-width: 22rem;
-    height: 17.5rem;
+  .alert,
+  .answer :global(.actions) {
+    display: none;
   }
-  /* The app's second glow, behind the picture. */
-  .answered::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 50% auto auto 50%;
-    width: 25rem;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    background: radial-gradient(
-      circle closest-side,
-      var(--color-glow-spot) 25%,
-      rgb(208 255 149 / 0)
-    );
-  }
-
-  .card {
-    position: absolute;
+  .answer {
     border-radius: 1.5rem;
     box-shadow: var(--shadow-art);
   }
-  .alert {
-    top: 0;
-    left: 0;
-    border-radius: 1rem;
-    rotate: -4deg;
+  .answer > :global(*) {
+    width: 100%;
   }
-  .answer {
-    top: 9.5rem;
-    right: 0;
-    max-width: 100%;
-    rotate: 2deg;
+
+  @media (min-width: 40rem) {
+    .answered {
+      position: relative;
+      width: 100%;
+      max-width: 22rem;
+      height: 17.5rem;
+    }
+    /* The app's second glow, behind the picture. */
+    .answered::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 50% auto auto 50%;
+      width: 25rem;
+      aspect-ratio: 1;
+      translate: -50% -50%;
+      background: radial-gradient(
+        circle closest-side,
+        var(--color-glow-spot) 25%,
+        rgb(208 255 149 / 0)
+      );
+    }
+    .alert {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 1rem;
+      box-shadow: var(--shadow-art);
+      rotate: -4deg;
+    }
+    .answer {
+      position: absolute;
+      top: 9.5rem;
+      right: 0;
+      width: 20.5rem;
+      max-width: 100%;
+      rotate: 2deg;
+    }
+    .answer :global(.actions) {
+      display: flex;
+    }
   }
 
   @media (min-width: 64rem) {
@@ -114,7 +131,8 @@ import Notification from "./Notification.astro";
     .answered::before {
       width: 47rem;
     }
-    .card {
+    .alert,
+    .answer {
       zoom: 1.22;
     }
     .alert {
@@ -124,7 +142,6 @@ import Notification from "./Notification.astro";
     }
     .answer {
       top: 12.75rem;
-      right: 0;
       rotate: 2.5deg;
     }
   }
@@ -134,7 +151,12 @@ import Notification from "./Notification.astro";
       animation: land 600ms 150ms var(--ease-out) both;
     }
     .answer {
-      animation: answer 600ms 900ms var(--ease-out) both;
+      animation: answer 600ms 300ms var(--ease-out) both;
+    }
+    @media (min-width: 40rem) {
+      .answer {
+        animation: answer-tilted 600ms 900ms var(--ease-out) both;
+      }
     }
   }
   @keyframes land {
@@ -144,6 +166,12 @@ import Notification from "./Notification.astro";
     }
   }
   @keyframes answer {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.97);
+    }
+  }
+  @keyframes answer-tilted {
     from {
       opacity: 0;
       transform: translateY(2rem) rotate(4deg) scale(0.95);

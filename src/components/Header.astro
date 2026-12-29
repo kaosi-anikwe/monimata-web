@@ -31,6 +31,7 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
 <div id="page-top" class="absolute top-0 h-2 w-px" aria-hidden="true"></div>
 <header
   id="top-bar"
+  data-wait={beside === "button"}
   class="group sticky top-0 z-50 w-full border-b border-transparent transition-colors duration-200 data-open:border-line data-open:bg-white data-scrolled:border-line data-scrolled:bg-white/90 data-scrolled:backdrop-blur-md"
 >
   <nav aria-label="Main" class="wrap flex h-16 items-center gap-3 lg:h-20">
@@ -68,7 +69,11 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
           target="_blank"
           rel="noopener"
           size="sm"
-          class={beside === "links" ? "max-[24rem]:hidden" : undefined}
+          class={
+            beside === "links"
+              ? "max-[24rem]:hidden"
+              : "max-md:group-data-wait:invisible max-md:group-data-wait:opacity-0 noscript:visible! noscript:opacity-100!"
+          }
         >
           Tell me when it's out
         </Button>
@@ -123,6 +128,16 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
   new IntersectionObserver(([top]) => {
     bar.toggleAttribute("data-scrolled", !top.isIntersecting);
   }).observe(byId("page-top")!);
+
+  // On a phone the homepage asks its question first, so there's one thing to
+  // press at a time. The button comes when the quick check has scrolled away.
+  const check = byId("quick-check");
+  if (check && bar.hasAttribute("data-wait")) {
+    new IntersectionObserver(([{ isIntersecting, boundingClientRect }]) => {
+      const passed = !isIntersecting && boundingClientRect.top < 0;
+      bar.toggleAttribute("data-wait", !passed);
+    }).observe(check);
+  }
 
   // Only pages with links in the bar have a menu.
   if (menu && button) {
