@@ -74,6 +74,8 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
               ? "max-[24rem]:hidden"
               : "max-md:group-data-wait:invisible max-md:group-data-wait:opacity-0 noscript:visible! noscript:opacity-100!"
           }
+          data-umami-event="Waitlist pressed"
+          data-umami-event-place="Top bar"
         >
           Tell me when it's out
         </Button>
@@ -113,7 +115,14 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
             </li>
           ))}
           <li class="border-t border-line py-4 min-[24rem]:hidden">
-            <Button href={WAITLIST} target="_blank" rel="noopener" size="sm">
+            <Button
+              href={WAITLIST}
+              target="_blank"
+              rel="noopener"
+              size="sm"
+              data-umami-event="Waitlist pressed"
+              data-umami-event-place="Menu"
+            >
               Tell me when it's out
             </Button>
           </li>

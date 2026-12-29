@@ -88,6 +88,7 @@ monimata-web/
 │   │   ├── BankSearch.astro
 │   │   ├── Questions.astro
 │   │   ├── FinalAsk.astro
+│   │   ├── Umami.astro             # Counts visits
 │   │   ├── Footer.astro
 │   │   └── PortableTextRenderer.astro
 │   ├── layouts/
@@ -101,6 +102,8 @@ monimata-web/
 │   │   ├── moneyGap.ts             # The quick check's sums
 │   │   ├── banks.ts                # The banks we read, from our API
 │   │   ├── findBanks.ts            # What the bank search finds
+│   │   ├── umami.ts                # What we count, and how
+│   │   ├── cleanAddress.ts         # An address without private parts
 │   │   ├── links.ts                # The waitlist and our other addresses
 │   │   └── stores.ts               # Where to get the app
 │   ├── pages/
@@ -156,6 +159,24 @@ navigation are the website's own.
   send one anywhere, save it, or give it to an event or a recording.
 - **Sharing pictures** are drawn at build time by `src/lib/og.ts`. Each has to
   stay under 300 KB, or WhatsApp leaves it out.
+
+### Counting visits
+
+[Umami](https://umami.is/docs), on our own server at `https://a.desktop.ng`,
+counts visits to the live site, not to previews or your own computer. Section 9
+of the privacy policy says what it knows, so change both together.
+
+- **A press** is counted when its button or link has a name:
+  `data-umami-event="Waitlist pressed" data-umami-event-place="Footer"`.
+- **A section** with a name in `data-seen` counts the people who got that far.
+- **Anything else** goes through `track` in `src/lib/umami.ts`. Never give it an
+  amount, an email, or anything else someone types.
+- **Our links** in posts and messages need tags to show which one brought
+  people: `?utm_source=tiktok&utm_campaign=launch`. The rest of an address after
+  the "?" is never sent, because it can hold an invite's code.
+- **Your own visits** stop counting once you run
+  `localStorage.setItem("umami.disabled", 1)` in the browser's console on
+  monimata.ng.
 
 ---
 

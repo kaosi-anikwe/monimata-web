@@ -1,0 +1,28 @@
+---
+/**
+ * Counts visits. A section with a name in `data-seen` also counts how many
+ * people got that far.
+ */
+---
+
+<script>
+  import { startCounting, track } from "../lib/umami";
+
+  startCounting();
+
+  const seen = new IntersectionObserver(
+    (sections) => {
+      for (const { isIntersecting, target } of sections) {
+        if (!isIntersecting) continue;
+        seen.unobserve(target);
+        track("Section seen", {
+          section: (target as HTMLElement).dataset.seen!,
+        });
+      }
+    },
+    { rootMargin: "0px 0px -40%" },
+  );
+  document
+    .querySelectorAll("[data-seen]")
+    .forEach((section) => seen.observe(section));
+</script>

@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import Umami from "../components/Umami.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -109,6 +110,7 @@ const canonical = canonicalUrl || Astro.url.href;
       >Skip to content</a
     >
     <slot />
+    <Umami />
 
   </body>
 </html>

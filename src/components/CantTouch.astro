@@ -11,7 +11,7 @@ const facts = [
 ];
 ---
 
-<section class="wrap py-16 sm:py-24">
+<section class="wrap py-16 sm:py-24" data-seen="It can't touch your money">
   <div
     class="grid gap-x-16 gap-y-8 rounded-3xl bg-linear-to-br from-deep to-brand px-5 py-10 text-white sm:p-12 lg:grid-cols-[2fr_3fr] lg:p-16"
   >
@@ -35,7 +35,8 @@ const facts = [
           target="_blank"
           rel="noopener"
           class="font-medium whitespace-nowrap text-white underline underline-offset-3 focus-visible:outline-lime"
-          >See it on GitHub</a
+          data-umami-event="Link pressed"
+          data-umami-event-to="GitHub">See it on GitHub</a
         >
       </p>
     </div>

@@ -4,7 +4,7 @@ import Coin from "./art/Coin.astro";
 import Button from "./Button.astro";
 ---
 
-<section id="cta" class="wrap">
+<section id="cta" class="wrap" data-seen="Last ask">
   <div
     class="relative isolate overflow-hidden rounded-3xl bg-tint px-5 pt-20 pb-24 text-center sm:py-24"
   >
@@ -42,7 +42,14 @@ import Button from "./Button.astro";
     <p class="mx-auto mt-2 max-w-2xl text-balance text-quiet">
       One person pays, and you can share your plan with three others.
     </p>
-    <Button href={WAITLIST} target="_blank" rel="noopener" class="mt-8">
+    <Button
+      href={WAITLIST}
+      target="_blank"
+      rel="noopener"
+      class="mt-8"
+      data-umami-event="Waitlist pressed"
+      data-umami-event-place="Last ask"
+    >
       Tell me when it's out
     </Button>
     <p class="mt-4 text-[15px] text-quiet">
