@@ -1,0 +1,46 @@
+---
+/**
+ * The app's pill button. One `main` button on a screen; everything else is
+ * `second`, or a link. `danger` is `second` in red, for deleting.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+type Props = {
+  variant?: "main" | "second" | "danger";
+  size?: "lg" | "sm";
+} & (
+  | ({ href: string } & HTMLAttributes<"a">)
+  | ({ href?: undefined } & HTMLAttributes<"button">)
+);
+
+const {
+  variant = "main",
+  size = "lg",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const looks = {
+  main: "border-button bg-linear-to-b from-button to-button-end text-white",
+  second: "border-line bg-white text-ink",
+  danger: "border-line bg-white text-danger",
+};
+const sizes = {
+  lg: "min-h-12 px-6 py-2 text-base",
+  sm: "min-h-10 px-4 py-1.5 text-sm",
+};
+const Tag: string = Astro.props.href === undefined ? "button" : "a";
+---
+
+<Tag
+  class:list={[
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border text-center font-medium transition-[scale,opacity] duration-150 ease-out hover:opacity-90 active:scale-[.97] disabled:cursor-default disabled:opacity-50 disabled:active:scale-100",
+    looks[variant],
+    sizes[size],
+    variant === "main" && size === "lg" && "shadow-button",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

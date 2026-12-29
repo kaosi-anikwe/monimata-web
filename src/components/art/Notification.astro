@@ -1,0 +1,34 @@
+---
+/** A notification from the app, in the words it uses. */
+interface Props {
+  title: string;
+  text: string;
+  /** Its buttons. */
+  actions?: string[];
+}
+
+const { title, text, actions = [] } = Astro.props;
+---
+
+<div
+  class="flex w-82 max-w-full gap-3 rounded-3xl border border-line bg-white px-4 py-3.5 text-sm text-ink"
+>
+  <span
+    class="grid size-9 shrink-0 place-items-center rounded-full border border-line"
+  >
+    <img src="/images/mark.svg" alt="" width="22" height="21" />
+  </span>
+  <div class="money">
+    <p class="font-semibold">{title}</p>
+    <p>{text}</p>
+    {
+      actions.length > 0 && (
+        <p class="mt-1.5 flex gap-5 font-medium text-brand">
+          {actions.map((action) => (
+            <span>{action}</span>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</div>

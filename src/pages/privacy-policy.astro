@@ -4,9 +4,10 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import LegalText from "../components/LegalText.astro";
 
-// Written from what the app, the API, the auth hub and the email worker store
-// and send. A change to any of those that adds to it belongs here too.
-const updated = "27 December 2026";
+// Written from what the app, the API, the auth hub, the email worker and this
+// website store and send. A change to any of those that adds to it belongs here
+// too.
+const updated = "29 December 2026";
 ---
 
 <BaseLayout
@@ -15,12 +16,10 @@ const updated = "27 December 2026";
   ogImage="/og/privacy-policy.png"
 >
   <Header />
-  <main id="main-content" class="pt-30 pb-20">
+  <main id="main-content" class="wrap reading">
     <LegalText>
-      <h1 class="text-[48px] font-bold leading-[1.2] text-primary-dark mb-4">
-        Privacy Policy
-      </h1>
-      <p class="text-sm text-text-muted mb-10">Last updated: {updated}</p>
+      <h1 class="text-title">Privacy Policy</h1>
+      <p class="mt-4 mb-10 text-quiet">Last updated: {updated}</p>
 
       <p>
         MoniMata helps you plan your money, so it holds some of the most private
@@ -42,6 +41,7 @@ const updated = "27 December 2026";
           You can export your transactions and delete your account at any time,
           with or without a subscription.
         </li>
+        <li>We count visits to this website, without ads or cookies.</li>
       </ul>
 
       <h2>1. Who we are</h2>
@@ -133,7 +133,7 @@ const updated = "27 December 2026";
           Your bank login, PIN, one-time codes or card details. If anyone asks
           you for these in MoniMata's name, it isn't us.
         </li>
-        <li>Your location, contacts or phone number.</li>
+        <li>Your exact location, your contacts or your phone number.</li>
       </ul>
       <p>
         If you report an alert we read wrongly, we get the bank, what was wrong
@@ -153,8 +153,13 @@ const updated = "27 December 2026";
           and ours: finding faults and stopping abuse.
         </li>
         <li>
-          <strong>With your permission,</strong> which you can take back in the app:
-          notifications, and predictions from your own AI account.
+          <strong>To see how this website is used,</strong> which is in our interest:
+          which pages help, and where people get stuck (see section 9).
+        </li>
+        <li>
+          <strong>With your permission,</strong> which you can take back: notifications
+          and predictions from your own AI account, both in the app, and recordings
+          of your visits to this website.
         </li>
         <li><strong>To follow the law,</strong> when it requires something.</li>
       </ul>
@@ -172,8 +177,8 @@ const updated = "27 December 2026";
         <dd>Runs the servers MoniMata is on, in the United Kingdom.</dd>
         <dt>Cloudflare</dt>
         <dd>
-          Receives the bank alerts you forward and passes them to us, and serves
-          this website.
+          Receives the bank alerts you forward and passes them to us. It also
+          serves this website and counts visits to it (see section 9).
         </dd>
         <dt>Hostinger</dt>
         <dd>Delivers the emails we send you.</dd>
@@ -196,10 +201,10 @@ const updated = "27 December 2026";
         <dt>Sentry</dt>
         <dd>
           Tells us when something breaks on our servers or the app crashes. We
-          leave out who you are, what you sent and what you were doing. A
-          report from the app says what failed in our code, the app's version,
-          and your phone's model and system. It can also have a random ID for
-          that copy of the app, and your phone's language and time zone.
+          leave out who you are, what you sent and what you were doing. A report
+          from the app says what failed in our code, the app's version, and your
+          phone's model and system. It can also have a random ID for that copy
+          of the app, and your phone's language and time zone.
         </dd>
         <dt>YouTube</dt>
         <dd>
@@ -290,11 +295,40 @@ const updated = "27 December 2026";
 
       <h2>9. This website</h2>
       <p>
-        It has no ads or tracking cookies. Its fonts come from Google, the
-        pictures in its guides from Sanity and their videos from YouTube, so
-        those companies see your IP address when your browser loads them. The
-        waitlist is a form on Notion, which keeps what you type there for us.
-        The page for
+        It has no ads or tracking cookies. We count visits, to see which pages
+        help and where people get stuck:
+      </p>
+      <ul>
+        <li>
+          <strong>Cloudflare,</strong> which serves this website, counts the page
+          you opened, the site you came from, your country, your browser and kind
+          of device, and how fast the page loaded. It keeps nothing on your device,
+          and doesn't try to recognise you.
+        </li>
+        <li>
+          <strong>Umami,</strong> a tool on our own server, counts the same things
+          and more: the exact link that brought you, what you press, how far down
+          a page you get, your language and screen size, and anything that breaks.
+          It works out your country and city from your IP address. To count you once,
+          it turns your IP address and browser into a code that can't be turned back
+          and changes every month. It doesn't save the address.
+        </li>
+        <li>
+          <strong>Recordings,</strong> only if you say yes. Umami can then play your
+          visit back to us: what was on the page, and where you moved, pressed and
+          scrolled. You can change your answer at any time.
+        </li>
+      </ul>
+      <p>
+        None of this includes what you type, and we don't connect it to your
+        email or your MoniMata account. We delete recordings after 30 days, and
+        the rest within two years.
+      </p>
+      <p>
+        The pictures in this website's guides come from Sanity and their videos
+        from YouTube, so those companies see your IP address when your browser
+        loads them. The waitlist is a form on Notion, which keeps what you type
+        there for us. The page for
         <a href="/delete-account">deleting your account</a> sends your email and code
         to us, and nowhere else.
       </p>

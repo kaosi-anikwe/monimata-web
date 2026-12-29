@@ -1,0 +1,103 @@
+---
+/**
+ * The example month as the app's Plan shows it. In the bar under a category,
+ * stripes are spent, solid is left, and red is what went past.
+ */
+import { month, naira } from "../../lib/example";
+
+const rows = month.map(({ emoji, name, given, spent }) => {
+  const left = given - spent;
+  return {
+    emoji,
+    name,
+    over: left < 0,
+    status:
+      left < 0
+        ? `${naira(-left)} overspent`
+        : spent > 0
+          ? `${naira(spent)} spent`
+          : "Funded",
+    left: naira(left, true),
+    striped: (Math.min(spent, given) / Math.max(spent, given)) * 100,
+  };
+});
+---
+
+<div class="rounded-2xl border border-line bg-white px-3.5 sm:px-5">
+  {
+    rows.map(({ emoji, name, over, status, left, striped }) => (
+      <div class="border-line pt-3 pb-4 not-first:border-t">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <span class="grid size-9 shrink-0 place-items-center rounded-full bg-subtle text-base leading-none max-[22rem]:hidden">
+            {emoji}
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm text-quiet">{name}</p>
+            <p
+              class:list={[
+                "money text-[15px] sm:text-base",
+                over && "text-danger",
+              ]}
+            >
+              {status}
+            </p>
+          </div>
+          <span
+            class:list={[
+              "money rounded-full px-2.5 py-1 text-sm font-medium",
+              over ? "bg-danger-tint text-danger" : "bg-lime/12 text-brand",
+            ]}
+          >
+            {left}
+          </span>
+        </div>
+        <div class:list={["bar", { over }]}>
+          <i style={{ width: `${striped}%` }} />
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .bar {
+    --fill: var(--color-green);
+    height: 6px;
+    margin-top: 0.75rem;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--fill);
+  }
+  .bar.over {
+    --fill: var(--color-danger);
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(
+        135deg,
+        var(--fill) 0 2.83px,
+        transparent 2.83px 5.66px
+      )
+      var(--color-track);
+  }
+
+  /* Each bar fills as it scrolls into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bar {
+        animation: fill linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+    }
+  }
+  @keyframes fill {
+    from {
+      clip-path: inset(0 100% 0 0 round 99px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 99px);
+    }
+  }
+</style>

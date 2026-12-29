@@ -1,134 +1,114 @@
 ---
+import { GITHUB, WAITLIST, X } from "../lib/links";
 import { getHeaderCategories } from "../lib/sanity";
 
 const categories = await getHeaderCategories();
 
-const platformLinks = [
-  "Features",
-  "How It Works",
-  "Screenshots",
-  "FAQs",
-  ...categories.map((c: any) => c.name),
-  "Privacy Policy",
-  "Terms of Service",
-];
-const platformHrefs = [
-  "/#features",
-  "/#how-it-works",
-  "/#screenshots",
-  "/#faqs",
-  ...categories.map((c: any) => `/${c.slug}`),
-  "/privacy-policy",
-  "/terms-of-service",
+const columns = [
+  {
+    title: "Platform",
+    links: [
+      { label: "Features", href: "/#features" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "FAQs", href: "/#faqs" },
+      ...categories.map((c: any) => ({ label: c.name, href: `/${c.slug}` })),
+      { label: "Privacy policy", href: "/privacy-policy" },
+      { label: "Terms of service", href: "/terms-of-service" },
+    ],
+  },
+  {
+    title: "Get started",
+    links: [
+      { label: "Join the waitlist", href: WAITLIST, away: true },
+      { label: "GitHub", href: GITHUB, away: true },
+    ],
+  },
 ];
 
-const socialIcons = [
+// Each company's own mark.
+const profiles = [
   {
-    label: "Instagram",
-    svg: `<rect width="20" height="20" rx="5" fill="none"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/><rect x="2" y="2" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.5" fill="none"/>`,
+    label: "MoniMata on X",
+    href: X,
+    mark: "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
   },
   {
-    label: "Facebook",
-    svg: `<path d="M18 2H15a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-  },
-  {
-    label: "Twitter",
-    svg: `<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-  },
-  {
-    label: "WhatsApp",
-    svg: `<path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    label: "MoniMata on GitHub",
+    href: GITHUB,
+    mark: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
   },
 ];
 ---
 
-<footer class="w-full bg-bg">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16">
-    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-      <div class="lg:col-span-2 max-w-md">
-        <a href="/#" class="flex items-center">
-          <img
-            src="/images/logo-full.svg"
-            alt="MoniMata"
-            class="h-12 sm:h-14 w-auto"
-          />
-        </a>
-        <p class="mt-5 text-black text-sm leading-relaxed">
-          Zero-based budgeting for Nigerians. Give every kobo a job, with
-          transactions from your bank alerts and nudges in Pidgin.
-        </p>
-        <div class="mt-6 flex gap-3">
-          {
-            socialIcons.map(({ label, svg }) => (
+<footer class="wrap mt-16 pb-10">
+  <div
+    class="grid gap-10 border-t border-line pt-12 sm:grid-cols-2 sm:pt-16 lg:grid-cols-[2fr_1fr_1fr]"
+  >
+    <div class="sm:col-span-2 lg:col-span-1">
+      <a href="/#" class="inline-block rounded-lg">
+        <img
+          src="/images/logo-full.svg"
+          alt="MoniMata"
+          width="1670"
+          height="363"
+          class="h-10 w-auto"
+        />
+      </a>
+      <p class="mt-5 max-w-sm text-quiet">
+        Zero-based budgeting for Nigerians. Give every kobo a job, with
+        transactions from your bank alerts and nudges in Pidgin.
+      </p>
+      <ul class="mt-6 flex gap-2">
+        {
+          profiles.map(({ label, href, mark }) => (
+            <li>
               <a
-                href="#"
-                class="w-10 h-10 rounded-lg bg-primary-darker text-white flex items-center justify-center hover:opacity-80"
+                {href}
+                target="_blank"
+                rel="noopener"
                 aria-label={label}
+                class="grid size-11 place-items-center rounded-full border border-line transition-colors duration-150 hover:bg-subtle"
               >
-                <svg
-                  class="w-4.5 h-4.5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  set:html={svg}
-                />
+                <svg viewBox="0 0 24 24" class="size-4.5" aria-hidden="true">
+                  <path d={mark} fill="currentColor" />
+                </svg>
               </a>
-            ))
-          }
-        </div>
-      </div>
-
-      {
-        [0].map(() => (
-          <div>
-            <h3 class="text-primary-darker text-base font-medium mb-4">
-              Platform
-            </h3>
-            <ul class="flex flex-col gap-3 text-sm text-black">
-              {platformLinks.map((l, i) => (
-                <li>
-                  <a href={platformHrefs[i]} class="hover:opacity-70">
-                    {l}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-
-      <div>
-        <h3 class="text-primary-darker text-base font-medium mb-4">
-          Get Started
-        </h3>
-        <ul class="flex flex-col gap-3 text-sm text-black">
-          <li>
-            <a
-              href="https://exclusive-galliform-3ba.notion.site/33aee6ece4798024a957c16a92712fb0?pvs=105"
-              target="_blank"
-              class="hover:opacity-70">Join Waitlist</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://github.com/kaosi-anikwe/monimata"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:opacity-70">GitHub</a
-            >
-          </li>
-        </ul>
-      </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <hr class="my-10 border-primary-darker" />
-    <p class="text-center text-black text-sm">
-      © {new Date().getFullYear()}
-      <a
-        href="https://desktop.ng"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:opacity-70">Desktop Technologies Limited</a
-      >. All rights reserved. Built with ❤️ for Nigerians.
-    </p>
+    {
+      columns.map(({ title, links }) => (
+        <div>
+          <h2 class="font-semibold">{title}</h2>
+          <ul class="mt-2 text-quiet">
+            {links.map(({ label, href, away }) => (
+              <li>
+                <a
+                  {href}
+                  target={away && "_blank"}
+                  rel={away && "noopener"}
+                  class="inline-block py-1.5 transition-colors duration-150 hover:text-ink"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </div>
+
+  <p class="mt-12 text-sm text-quiet">
+    © {new Date().getFullYear()}
+    <a
+      href="https://desktop.ng"
+      target="_blank"
+      rel="noopener"
+      class="hover:text-ink">Desktop Technologies Limited</a
+    >. All rights reserved. Built for Nigerians.
+  </p>
 </footer>

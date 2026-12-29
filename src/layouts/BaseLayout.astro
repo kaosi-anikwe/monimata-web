@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
   ogImage?: string;
   canonicalUrl?: string;
   keywords?: string;
+  /** How far down the page its glow reaches: `tall` is for the homepage. */
+  glow?: "tall" | "short";
   /**
    * For a page whose address is private to whoever was sent it, such as an
    * invite: search engines leave it out, other sites aren't told its address,
@@ -16,11 +19,12 @@ interface Props {
 }
 
 const {
-  title = "MoniMata — Nigeria's #1 Zero-Based Budgeting App | Give Every Kobo a Job",
-  description = "MoniMata is the open-source budgeting app built for Nigerians. Give every kobo a job with zero-based budgeting, automatic transaction capture from bank alert emails, AI categorisation, and nudges in Pidgin. Join the waitlist today.",
+  title = "MoniMata: See where your money goes and what's left",
+  description = "A budgeting app for Nigerians. It turns the bank alert emails you forward into one clear picture of where your money went and what's left.",
   ogImage = "/og/home.png",
   canonicalUrl,
   keywords = "",
+  glow = "short",
   unlisted = false,
 } = Astro.props;
 
@@ -45,20 +49,25 @@ const canonical = canonicalUrl || Astro.url.href;
         : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
     />
     {unlisted && <meta name="referrer" content="no-referrer" />}
-    <meta name="theme-color" content="#102319" />
+    <!-- The browser's bar meets the top of the glow. -->
+    <meta
+      name="theme-color"
+      content={glow === "tall" ? "#b3e477" : "#d1efad"}
+    />
     <meta name="author" content="MoniMata" />
     <meta name="geo.region" content="NG" />
     <meta name="geo.country" content="Nigeria" />
     <meta name="language" content="English" />
     {!unlisted && <link rel="canonical" href={canonical} />}
     {!unlisted && <link rel="alternate" hreflang="en-ng" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/images/mark.svg" />
     <link
       rel="icon"
       type="image/png"
-      sizes="48x48"
-      href="/images/favicon.png"
+      sizes="96x96"
+      href="/images/mark-96.png"
     />
-    <link rel="apple-touch-icon" href="/images/logo.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -81,77 +90,15 @@ const canonical = canonicalUrl || Astro.url.href;
     <meta name="twitter:image" content={fullOgImage} />
     <meta name="twitter:image:alt" content={`${title}`} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-manrope" preload />
     <title>{title}</title>
   </head>
-  <body
-    class="min-h-screen w-full bg-bg text-primary-darker antialiased"
-    style="font-family: 'Bricolage Grotesque', system-ui, sans-serif;"
-  >
+  <body data-glow={glow}>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:bg-primary-darker focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-full focus:bg-button focus:px-5 focus:py-3 focus:text-white"
       >Skip to content</a
     >
     <slot />
-
-    <!-- Smooth scroll for anchor links + Scroll reveal animations -->
-    <script is:inline>
-      // Smooth scroll for same-page anchor links
-      document.querySelectorAll('a[href*="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          const href = this.getAttribute("href");
-          // Extract the path and hash parts
-          const hashIndex = href.indexOf("#");
-          const path = href.slice(0, hashIndex);
-          const id = href.slice(hashIndex + 1);
-
-          // Only smooth-scroll if the link targets the current page
-          const isCurrentPage =
-            !path || (path === "/" && window.location.pathname === "/");
-          if (!isCurrentPage) return;
-
-          // Empty hash = scroll to top
-          if (!id) {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            return;
-          }
-
-          const target = document.getElementById(id);
-          if (target) {
-            e.preventDefault();
-            const headerOffset = 85;
-            const elementPosition = target.getBoundingClientRect().top;
-            const offsetPosition =
-              elementPosition + window.pageYOffset - headerOffset;
-            window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-          }
-        });
-      });
-
-      // Intersection Observer for scroll reveal
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("revealed");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
-      );
-
-      document
-        .querySelectorAll(".scroll-reveal")
-        .forEach((el) => observer.observe(el));
-    </script>
   </body>
 </html>
