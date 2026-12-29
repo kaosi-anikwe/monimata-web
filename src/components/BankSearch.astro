@@ -5,8 +5,8 @@
  * as an AI tool. The search takes its place.
  */
 import { supportedBanks } from "../lib/banks";
-import { WAITLIST } from "../lib/links";
 import Icon from "./Icon.astro";
+import WaitlistForm from "./WaitlistForm.astro";
 
 const banks = await supportedBanks();
 const list = new Intl.ListFormat("en-GB").format(banks);
@@ -37,27 +37,26 @@ const list = new Intl.ListFormat("en-GB").format(banks);
           any other bank and record it yourself.
         </p>
       </div>
-      <div role="status" class="lg:pt-12">
-        <p id="bank-yes" class="flex gap-3 text-lg leading-7" hidden>
-          <span class="grid size-7 shrink-0 place-items-center rounded-full bg-lime">
-            <Icon name="Check" class="size-4" />
-          </span>
-          <span />
-        </p>
-        <div id="bank-no" hidden>
-          <p class="text-lg leading-7">
+      <div class="lg:pt-12">
+        <div role="status" class="text-lg leading-7">
+          <p id="bank-yes" class="flex gap-3" hidden>
+            <span class="grid size-7 shrink-0 place-items-center rounded-full bg-lime">
+              <Icon name="Check" class="size-4" />
+            </span>
+            <span />
+          </p>
+          <p id="bank-no" hidden>
             Not yet. If it has a short name, try that too. You can still add
             this account and record it yourself.
           </p>
-          <a
-            href={WAITLIST}
-            target="_blank"
-            data-umami-event="Waitlist: bank search"
-            rel="noopener"
-            class="link mt-2 inline-block font-medium"
-          >
-            Tell me when my bank is added
-          </a>
+        </div>
+        <div id="bank-ask" hidden>
+          <WaitlistForm
+            button="Tell me when my bank is added"
+            event="Waitlist: bank search"
+            after="Check your email, then reply with your bank's name so we can tell you when it's added."
+            class="mt-4 max-w-sm"
+          />
         </div>
       </div>
     </div>
@@ -70,6 +69,7 @@ const list = new Intl.ListFormat("en-GB").format(banks);
   const field = document.getElementById("bank") as HTMLInputElement | null;
   const yes = document.getElementById("bank-yes");
   const no = document.getElementById("bank-no");
+  const ask = document.getElementById("bank-ask");
   const banks: string[] = JSON.parse(field?.dataset.banks ?? "[]");
   document.getElementById("bank-list")?.setAttribute("hidden", "");
 
@@ -79,6 +79,6 @@ const list = new Intl.ListFormat("en-GB").format(banks);
     yes!.lastElementChild!.textContent = `Yes, MoniMata reads alerts from ${found.join(" and ")}.`;
     // Two letters could still become a bank we have.
     const letters = field.value.replace(/bank|\W/gi, "").length;
-    no!.hidden = found.length > 0 || letters < 3;
+    no!.hidden = ask!.hidden = found.length > 0 || letters < 3;
   });
 </script>

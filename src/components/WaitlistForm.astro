@@ -1,0 +1,224 @@
+---
+/**
+ * Asks for an email address, to tell someone when MoniMata is out for their
+ * phone. The browser says which phone that is, and a computer asks. The auth
+ * hub passes both to Resend, which keeps the list and sends the emails.
+ *
+ * Nothing else goes with it: no figure from the quick check, and no bank from
+ * the search. Umami is told that a button was pressed, and not by whom. The
+ * form says `post` so that a browser without our script can't put the address
+ * in the page's own. Only a bot fills in `website`.
+ */
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  button: string;
+  /** What Umami calls a press on it. */
+  event: string;
+  /** What to do once they're on the list. */
+  after?: string;
+  class?: string;
+}
+
+const {
+  button,
+  event,
+  after = "Check your email, we've sent you one small thing to do before it's out.",
+  class: className,
+} = Astro.props;
+
+const phones = [
+  ["android", "Android"],
+  ["iphone", "iPhone"],
+];
+---
+
+<div class={className}>
+  <noscript>
+    <p>
+      The form needs JavaScript. Without it, write to
+      <a href="mailto:support@monimata.ng" class="link">support@monimata.ng</a>
+      and say if your phone is an Android or an iPhone.
+    </p>
+  </noscript>
+
+  <form
+    method="post"
+    novalidate
+    class="relative text-left"
+    data-waitlist
+    data-needs-js
+  >
+    <label
+      class="flex min-h-15 flex-col justify-center gap-0.5 rounded-xl border border-line-strong bg-white px-4 py-2 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand"
+    >
+      <span class="text-xs text-quiet">Your email</span>
+      <input
+        type="email"
+        name="email"
+        autocomplete="email"
+        enterkeyhint="send"
+        placeholder="you@example.com"
+        class="w-full bg-transparent text-base placeholder:text-quiet focus:outline-none"
+      />
+    </label>
+
+    <fieldset class="mt-4" data-ask-phone hidden>
+      <legend class="font-medium">Which phone do you use?</legend>
+      <div class="mt-2 flex gap-2">
+        {
+          phones.map(([value, name]) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="phone" {value} class="peer sr-only" />
+              <span class="flex min-h-11 items-center rounded-full border border-line-strong bg-white px-4 font-medium transition-colors duration-150 peer-checked:border-lime peer-checked:bg-lime peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
+                {name}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <input
+      type="text"
+      name="website"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      class="sr-only"
+    />
+
+    <div role="status" class="font-medium *:mt-3">
+      <p data-note class="empty:hidden"></p>
+      <p data-slip hidden>
+        Did you mean <strong class="font-semibold wrap-anywhere"></strong>?
+        <button type="button" class="link min-h-11 cursor-pointer">
+          Yes, use that
+        </button>
+      </p>
+    </div>
+
+    <Button type="submit" class="mt-4 w-full" data-umami-event={event}>
+      {button}
+    </Button>
+    <p class="mt-3 text-[15px] text-quiet">
+      Joining the list is free. One email now, one when it's out.
+    </p>
+  </form>
+
+  <div
+    tabindex="-1"
+    class="flex gap-3 text-left text-lg leading-7 focus:outline-none"
+    hidden
+  >
+    <span class="grid size-7 shrink-0 place-items-center rounded-full bg-lime">
+      <Icon name="Check" class="size-4" />
+    </span>
+    <p><strong class="font-semibold">You're on the list.</strong> {after}</p>
+  </div>
+</div>
+
+<script>
+  import { sendToHub } from "../lib/hub";
+  import { isEmail, likelyMeant, phoneFrom, type Phone } from "../lib/waitlist";
+
+  const forms = [
+    ...document.querySelectorAll<HTMLFormElement>("[data-waitlist]"),
+  ];
+  const onPhone = phoneFrom(navigator.userAgent);
+
+  const refusals: Record<number, string> = {
+    0: "Couldn't reach us. Check your network and press again.",
+    422: "That address can't get email. Check the part after the @.",
+    429: "Too many people are joining from your network now. Try again in a little while.",
+  };
+
+  /** Someone on the list is on it in every form on the page. */
+  function joined(here: HTMLFormElement) {
+    for (const form of forms) {
+      const answer = form.nextElementSibling as HTMLElement;
+      form.hidden = true;
+      answer.hidden = false;
+      if (form === here) answer.focus();
+    }
+  }
+
+  for (const form of forms) {
+    const find = <T extends Element = HTMLElement>(what: string) =>
+      form.querySelector<T>(what)!;
+    const email = find<HTMLInputElement>("[name=email]");
+    const button = find<HTMLButtonElement>("[type=submit]");
+    const slip = find("[data-slip]");
+    find("[data-ask-phone]").hidden = !!onPhone;
+
+    const say = (words: string, field?: HTMLElement) => {
+      find("[data-note]").textContent = words;
+      field?.focus();
+    };
+
+    email.addEventListener("input", () => {
+      say("");
+      slip.hidden = true;
+    });
+
+    let askedAbout = "";
+    slip.querySelector("button")!.addEventListener("click", () => {
+      email.value = slip.querySelector("strong")!.textContent;
+      form.requestSubmit();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const address = email.value.trim();
+      const answers = new FormData(form);
+      const phone = onPhone ?? (answers.get("phone") as Phone | null);
+
+      say("");
+      slip.hidden = true;
+      if (!address) return say("Put your email first.", email);
+      // Asked once. If they press again, they meant what they typed.
+      const meant = likelyMeant(address);
+      if (meant && askedAbout !== address) {
+        askedAbout = address;
+        slip.querySelector("strong")!.textContent = meant;
+        slip.hidden = false;
+        return;
+      }
+      if (!isEmail(address))
+        return say("That email isn't complete. Check it.", email);
+      if (!phone) return say("Pick your phone too.", find("[name=phone]"));
+
+      button.disabled = true;
+      say("Adding you…");
+      const status = await sendToHub(
+        "/waitlist",
+        { email: address, phone, website: answers.get("website") },
+        AbortSignal.timeout?.(20_000),
+      );
+      button.disabled = false;
+      say("");
+      if (status === 202) return joined(form);
+      say(
+        refusals[status] ??
+          "Something went wrong on our side. Try again in a moment.",
+        button,
+      );
+    });
+  }
+
+  // From a button elsewhere on the page, straight to typing.
+  const ask = document.getElementById("cta");
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest('a[href="/#cta"]');
+    if (!ask || !link || event.ctrlKey || event.metaKey || event.shiftKey)
+      return;
+    event.preventDefault();
+    // Focus before the scroll, or a phone won't open its keyboard.
+    ask
+      .querySelector<HTMLElement>("form:not([hidden]) input, [tabindex]")!
+      .focus({ preventScroll: true });
+    ask.scrollIntoView();
+  });
+</script>

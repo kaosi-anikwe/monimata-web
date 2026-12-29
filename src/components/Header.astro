@@ -66,9 +66,7 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
       beside !== "nothing" && (
         <Button
           href={WAITLIST}
-          target="_blank"
           data-umami-event="Waitlist: top bar"
-          rel="noopener"
           size="sm"
           class={
             beside === "links"
@@ -114,13 +112,7 @@ const inBar: typeof links = { links, button: reading, nothing: [] }[beside];
             </li>
           ))}
           <li class="border-t border-line py-4 min-[24rem]:hidden">
-            <Button
-              href={WAITLIST}
-              target="_blank"
-              rel="noopener"
-              size="sm"
-              data-umami-event="Waitlist: menu"
-            >
+            <Button href={WAITLIST} size="sm" data-umami-event="Waitlist: menu">
               Tell me when it's out
             </Button>
           </li>

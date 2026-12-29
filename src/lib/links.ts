@@ -1,6 +1,5 @@
-/** The waitlist form, until the site has its own. */
-export const WAITLIST =
-  "https://exclusive-galliform-3ba.notion.site/33aee6ece4798024a957c16a92712fb0?pvs=105";
+/** The waitlist form. On a page with one of its own, that one opens instead. */
+export const WAITLIST = "/#cta";
 
 export const GITHUB = "https://github.com/kaosi-anikwe/monimata";
 export const X = "https://x.com/monimata_ng";

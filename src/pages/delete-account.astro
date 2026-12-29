@@ -226,9 +226,7 @@ const reasons = [
 </BaseLayout>
 
 <script>
-  // MoniMata's sign-in service. Nothing here is secret: it checks the code.
-  const HUB: string =
-    import.meta.env.PUBLIC_HUB_URL ?? "https://console.monimata.ng";
+  import { sendToHub } from "../lib/hub";
 
   const byId = <T extends HTMLElement>(id: string) =>
     document.getElementById(id) as T;
@@ -253,23 +251,17 @@ const reasons = [
     body: object,
     words: Record<number, string>,
   ): Promise<string | null> {
-    try {
-      const response = await fetch(`${HUB}${path}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "omit",
-        body: JSON.stringify(body),
-      });
-      if (response.ok) return null;
-      return (
-        words[response.status] ??
-        (response.status === 429
-          ? "That's too many tries. Wait an hour, then try again."
-          : "Something went wrong on our side. Try again in a moment.")
-      );
-    } catch {
-      return "We couldn't reach MoniMata. Check your connection and try again.";
-    }
+    const status = await sendToHub(path, body);
+    if (status >= 200 && status < 300) return null;
+    const usual: typeof words = {
+      0: "We couldn't reach MoniMata. Check your connection and try again.",
+      429: "That's too many tries. Wait an hour, then try again.",
+    };
+    return (
+      words[status] ??
+      usual[status] ??
+      "Something went wrong on our side. Try again in a moment."
+    );
   }
 
   /** Runs a step once at a time, and says what went wrong with it. */
