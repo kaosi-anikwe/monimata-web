@@ -159,12 +159,14 @@ navigation are the website's own.
 
 ### Counting visits
 
-[Umami](https://umami.is/docs), on our own server at `https://a.desktop.ng`,
+[Umami](https://umami.is/docs), on our own server at `https://a.monimata.ng`,
 counts visits to the live site, not to previews or your own computer. Its tag is
-in `BaseLayout.astro`. We use only what Umami counts by itself: no recordings,
-and no presses. Section 9 of the privacy policy lists it, so change both
-together.
+in `BaseLayout.astro`. We use only what Umami counts by itself, and presses on
+the waitlist buttons: no recordings, and no other presses. Section 9 of the
+privacy policy lists it, so change both together.
 
+- **A waitlist button** has a name for where it is, such as
+  `data-umami-event="Waitlist: footer"`. Umami shows them under Events.
 - **Links in our posts and messages need a tag,** such as
   `https://monimata.ng/?utm_source=tiktok`. The app someone opens a link in often
   doesn't say where they came from. Umami shows the tags under UTM.
